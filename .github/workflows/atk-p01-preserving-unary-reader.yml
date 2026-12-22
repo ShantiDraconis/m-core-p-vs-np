@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - atk/p01-preserving-unary-reader-20261001
+      - atk/p01-preserving-terminal-materialize-20261005
   workflow_dispatch:
 
 permissions:
@@ -39,7 +40,13 @@ jobs:
           lake build MCore.Real.P01PreservingUnaryReaderCertificate
           lake build MCore.Real.P01PreservingMarkerIteration
           lake build MCore.Real.P01WitnessIndexedReadGlobal
+          lake build MCore.Real.P01PreservingUnaryPhysicalRuns
+          lake build MCore.Real.P01PreservingUnaryReaderMaterial
           lake build MCore.Real.P01PreservingUnaryReaderFrontier
+          if grep -En '(^|[[:space:]])(sorry|admit|sorryAx)([[:space:]]|$)|^[[:space:]]*axiom[[:space:]]' lean/MCore/Real/P01PreservingUnaryReaderFrontier.lean; then
+            exit 1
+          fi
+          echo FRONTIER_HYGIENE_GREEN
           bash audit/p01_external_submission_gate.sh
       - name: Axiom / placeholder hygiene
         shell: bash
