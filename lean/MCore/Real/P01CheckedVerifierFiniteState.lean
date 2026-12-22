@@ -1,4 +1,4 @@
-import MCore.Real.P01CheckedVerifierCompositeNTM
+import MCore.Real.P01CheckedVerifierStateCodec
 import MCore.Real.P01IntegratedAssembly
 
 namespace MCore
@@ -7,61 +7,38 @@ namespace P01CheckedVerifierFiniteState
 
 open P01IntegratedAssembly
 open P01CheckedVerifierCompositeNTM
+open P01CheckedVerifierStateCodec
 
-deriving instance Fintype for P01EncodedStackEvaluator.EvalFrame
-deriving instance Fintype for P01InputReturnMode.InputReturnMode
-deriving instance Fintype for P01InputReturnMode.InputReturnClassifyState
-deriving instance Fintype for P01InputIndexLookahead.InputIndexLookaheadState
-deriving instance Fintype for P01WitnessIndexedReadPreserving.PreservingReadState
-deriving instance Fintype for P01InputAfterReadReturn.InputAfterReadReturnState
-deriving instance Fintype for P01InputNodeCompositeNTM.InputNodeCompositeState
-deriving instance Fintype for P01EvalCursorMachine.CursorSeekState
-deriving instance Fintype for P01EvalCursorRoundTrip.CursorReturnState
-deriving instance Fintype for P01NeedExprTagDecode.NeedExprTag
-deriving instance Fintype for P01NeedExprTagDecode.TagDecodeState
-deriving instance Fintype for P01EvalFramePushMachine.FramePushState
-deriving instance Fintype for P01EvalFramePopMachineV2.FramePopState
-deriving instance Fintype for P01NeedExprCompositeNTM.NeedExprCompositeState
-deriving instance Fintype for P01HaveValueCompositeNTM.HaveValueCompositeState
-deriving instance Fintype for P01CNFMode.SyntaxMode
-deriving instance Fintype for P01CheckedEvalRunLoopNTM.CheckedEvalRunState
-deriving instance Fintype for CheckedVerifierState
+/-- Exact explicit control count obtained from the no-Mathlib codec. -/
+def checkedVerifierStateCount : Nat := 1851
 
-/-- One spare code is intentionally left unreachable, exactly as in the
-previous verifier relabelling. -/
-def checkedVerifierStateCount : Nat :=
-  Fintype.card CheckedVerifierState
-
-noncomputable def checkedVerifierStateEquiv :
-    CheckedVerifierState ≃ Fin (Fintype.card CheckedVerifierState) :=
-  Fintype.equivFin CheckedVerifierState
-
-noncomputable def checkedVerifierStateEncode
+def checkedVerifierStateEncode
     (q : CheckedVerifierState) :
-    Fin (checkedVerifierStateCount + 1) :=
-  ⟨(checkedVerifierStateEquiv q).val,
-    Nat.lt_succ_of_lt (checkedVerifierStateEquiv q).isLt⟩
+    Fin (checkedVerifierStateCount + 1) := by
+  change Fin 1852
+  simpa [checkedVerifierStateCodec_size] using
+    checkedVerifierStateCodec.encode q
 
-noncomputable def checkedVerifierStateDecode
+def checkedVerifierStateDecode
     (q : Fin (checkedVerifierStateCount + 1)) :
-    CheckedVerifierState :=
-  if h : q.val < Fintype.card CheckedVerifierState then
-    checkedVerifierStateEquiv.symm ⟨q.val, h⟩
-  else
-    checkedVerifierMachine.initial
+    CheckedVerifierState := by
+  change Fin 1852 at q
+  exact checkedVerifierStateCodec.decode
+    (by simpa [checkedVerifierStateCodec_size] using q)
 
 theorem checkedVerifierStateDecode_encode
     (q : CheckedVerifierState) :
     checkedVerifierStateDecode (checkedVerifierStateEncode q) = q := by
-  unfold checkedVerifierStateDecode checkedVerifierStateEncode
-    checkedVerifierStateCount
-  simp [checkedVerifierStateEquiv]
+  simpa [checkedVerifierStateDecode, checkedVerifierStateEncode,
+    checkedVerifierStateCount] using
+      checkedVerifier_decode_encode q
 
-/-- Concrete Fin-indexed checked verifier, obtained only by control-state
-relabeling. No transition or tape behavior is changed. -/
-noncomputable def checkedVerifierFinMachine :
+/-- Concrete Fin-indexed checked verifier obtained only by control-state
+relabeling. No transition, tape behavior, acceptance or rejection semantics
+are changed. -/
+def checkedVerifierFinMachine :
     NTM (Fin (checkedVerifierStateCount + 1)) (Option Bool) :=
-  P01IntegratedAssembly.relabel
+  relabel
     checkedVerifierMachine
     checkedVerifierStateEncode
     checkedVerifierStateDecode
@@ -75,7 +52,7 @@ theorem checkedVerifierFinMachine_haltsWithin_iff
     checkedVerifierFinMachine.HaltsWithin n
         (P01NTMRunLaws.liftConfig checkedVerifierStateEncode c) ↔
       checkedVerifierMachine.HaltsWithin n c := by
-  exact P01IntegratedAssembly.relabel_haltsWithin_iff
+  exact relabel_haltsWithin_iff
     checkedVerifierMachine
     checkedVerifierStateEncode
     checkedVerifierStateDecode
@@ -88,7 +65,7 @@ theorem checkedVerifierFinMachine_acceptsWithin_iff
     checkedVerifierFinMachine.AcceptsWithin n
         (P01NTMRunLaws.liftConfig checkedVerifierStateEncode c) ↔
       checkedVerifierMachine.AcceptsWithin n c := by
-  exact P01IntegratedAssembly.relabel_acceptsWithin_iff
+  exact relabel_acceptsWithin_iff
     checkedVerifierMachine
     checkedVerifierStateEncode
     checkedVerifierStateDecode
