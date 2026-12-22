@@ -1,0 +1,66 @@
+name: P02 Deterministic Rejection Tableau V2
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  workflow_dispatch:
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+      - name: Resolve pinned dependencies
+        run: |
+          set -euo pipefail
+          lake update
+      - name: Build target
+        run: |
+          set -euo pipefail
+          lake build MCore.Real.P02DeterministicRejectionTableau
+          lake build MCore.Real.P02SemanticSelfSubstitution
+      - name: Axiom audit
+        run: |
+          set -euo pipefail
+          file=lean/MCore/Real/P02DeterministicRejectionTableau.lean
+          if grep -En '(^|[[:space:]])(sorry|admit)([[:space:]]|$)|^[[:space:]]*axiom[[:space:]]' "$file"; then
+            echo 'AUDIT_FAIL proof escape'
+            exit 1
+          fi
+          cat > /tmp/P02RejectAudit.lean <<'EOF'
+          import MCore.Real.P02DeterministicRejectionTableau
+          #print axioms MCore.Real.P02DeterministicRejectionTableau.complement_runBranches_to_tm_run
+          #print axioms MCore.Real.P02DeterministicRejectionTableau.complement_acceptsWithin_iff_rejects_at_fuel
+          #print axioms MCore.Real.P02DeterministicRejectionTableau.rejection_tableau_correctness
+          #print axioms MCore.Real.P02DeterministicRejectionTableau.rejection_tableau_encoded_length_poly
+          EOF
+          lake env lean /tmp/P02RejectAudit.lean 2>&1 | tee /tmp/p02-reject-v2.log
+          if grep -q 'sorryAx' /tmp/p02-reject-v2.log; then
+            echo 'AUDIT_FAIL sorryAx'
+            exit 1
+          fi
+          cat > /tmp/P02SemanticAudit.lean <<'EOF'
+          import MCore.Real.P02SemanticSelfSubstitution
+          #print axioms MCore.Real.P02SemanticSelfSubstitution.rejectCode_semantics
+          #print axioms MCore.Real.P02SemanticSelfSubstitution.correctAt_rejectCode_flip
+          #print axioms MCore.Real.P02SemanticSelfSubstitution.semantic_closure_forces_failure
+          #print axioms MCore.Real.P02SemanticSelfSubstitution.semanticCollisionProducer_implies_universal_failure
+          #print axioms MCore.Real.P02SemanticSelfSubstitution.nonhalting_input_forces_failure
+          #print axioms MCore.Real.P02SemanticSelfSubstitution.totalClockSemanticCollision_implies_universal_failure
+          #print axioms MCore.Real.P02SemanticSelfSubstitution.terminalSplit_implies_universal_failure
+          EOF
+          lake env lean /tmp/P02SemanticAudit.lean 2>&1 | tee /tmp/p02-semantic.log
+          if grep -q 'sorryAx' /tmp/p02-semantic.log; then
+            echo 'AUDIT_FAIL semantic sorryAx'
+            exit 1
+          fi
+          echo 'P02_DETERMINISTIC_REJECTION_TABLEAU_V2_GREEN'
+          echo 'P02_SEMANTIC_SELF_SUBSTITUTION_GREEN'

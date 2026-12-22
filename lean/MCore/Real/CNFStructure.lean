@@ -470,6 +470,200 @@ def parseNatChars : List Char → Nat → Bool → Option (Nat × List Char)
       | some d => parseNatChars cs (10 * acc + d) true
       | none => if seen then some (acc, c :: cs) else none
 
+/-- Base-level probe for the decimal representation API actually shipped in Lean 4.19. -/
+theorem toDigits_unfold (n : Nat) :
+    Nat.toDigits 10 n = Nat.toDigitsCore 10 (n + 1) n [] := rfl
+
+/-- The local decoder agrees with the ten canonical decimal digit characters.
+    Written without optional tactics or post-4.19 ToString lemmas. -/
+theorem charToDigit_digitChar_decimal :
+    (∀ d : Nat, d < 10 → charToDigit? (Nat.digitChar d) = some d) := by
+  intro d hd
+  rcases Nat.lt_or_ge d 1 with h0 | h0
+  · have : d = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ h0)
+    subst d; rfl
+  rcases Nat.lt_or_ge d 2 with h1 | h1
+  · have : d = 1 := Nat.le_antisymm (Nat.le_of_lt_succ h1) h0
+    subst d; rfl
+  rcases Nat.lt_or_ge d 3 with h2 | h2
+  · have : d = 2 := Nat.le_antisymm (Nat.le_of_lt_succ h2) h1
+    subst d; rfl
+  rcases Nat.lt_or_ge d 4 with h3 | h3
+  · have : d = 3 := Nat.le_antisymm (Nat.le_of_lt_succ h3) h2
+    subst d; rfl
+  rcases Nat.lt_or_ge d 5 with h4 | h4
+  · have : d = 4 := Nat.le_antisymm (Nat.le_of_lt_succ h4) h3
+    subst d; rfl
+  rcases Nat.lt_or_ge d 6 with h5 | h5
+  · have : d = 5 := Nat.le_antisymm (Nat.le_of_lt_succ h5) h4
+    subst d; rfl
+  rcases Nat.lt_or_ge d 7 with h6 | h6
+  · have : d = 6 := Nat.le_antisymm (Nat.le_of_lt_succ h6) h5
+    subst d; rfl
+  rcases Nat.lt_or_ge d 8 with h7 | h7
+  · have : d = 7 := Nat.le_antisymm (Nat.le_of_lt_succ h7) h6
+    subst d; rfl
+  rcases Nat.lt_or_ge d 9 with h8 | h8
+  · have : d = 8 := Nat.le_antisymm (Nat.le_of_lt_succ h8) h7
+    subst d; rfl
+  · have : d = 9 := Nat.le_antisymm (Nat.le_of_lt_succ hd) h8
+    subst d; rfl
+
+/-- A one-digit decimal numeral is decoded exactly. -/
+theorem parseNatChars_single_digit {d : Nat} (hd : d < 10) :
+    parseNatChars [Nat.digitChar d] 0 false = some (d, []) := by
+  simp [parseNatChars, charToDigit_digitChar_decimal d hd]
+
+/-- A canonical decimal digit can be consumed from an arbitrary accumulator and tail. -/
+theorem parseNatChars_cons_digit {d acc : Nat} {tail : List Char} (hd : d < 10) :
+    parseNatChars (Nat.digitChar d :: tail) acc false =
+      parseNatChars tail (10 * acc + d) true := by
+  simp [parseNatChars, charToDigit_digitChar_decimal d hd]
+
+/-- Consuming a canonical decimal digit is independent of the incoming seen flag. -/
+theorem parseNatChars_cons_digit_seen {d acc : Nat} {tail : List Char} {seen : Bool}
+    (hd : d < 10) :
+    parseNatChars (Nat.digitChar d :: tail) acc seen =
+      parseNatChars tail (10 * acc + d) true := by
+  simp [parseNatChars, charToDigit_digitChar_decimal d hd]
+
+/-- First recursive probe against the representation primitive shipped by Lean 4.19:
+    when the quotient is zero, toDigitsCore emits exactly the final digit. -/
+theorem parseNatChars_toDigitsCore_terminal {n fuel acc : Nat}
+    (hn : n < 10) (hf : fuel > 0) :
+    parseNatChars (Nat.toDigitsCore 10 fuel n []) acc false =
+      some (10 * acc + n, []) := by
+  cases fuel with
+  | zero => omega
+  | succ fuel =>
+      have hmod : n % 10 = n := Nat.mod_eq_of_lt hn
+      simp [Nat.toDigitsCore, Nat.div_eq_of_lt hn, hmod,
+        charToDigit_digitChar_decimal n hn, parseNatChars]
+
+/-- Recursive representation probe: for a nonterminal decimal numeral, expose the
+    quotient/remainder step used by Lean 4.19 toDigitsCore. -/
+theorem toDigitsCore_decimal_step {n fuel : Nat}
+    (hf : fuel > 0) (hn : 10 ≤ n) :
+    Nat.toDigitsCore 10 fuel n [] =
+      Nat.toDigitsCore 10 (fuel - 1) (n / 10) [Nat.digitChar (n % 10)] := by
+  cases fuel with
+  | zero => omega
+  | succ k =>
+      simp [Nat.toDigitsCore, Nat.ne_of_gt (Nat.div_pos hn (by decide))]
+
+/-- The representation recursion strictly decreases its numeric argument once the
+    numeral has at least two decimal digits.  This is the induction measure
+    needed by the full decimal parser invariant. -/
+theorem toDigitsCore_decimal_decreases {n : Nat} (hn : 10 ≤ n) :
+    n / 10 < n := by
+  exact Nat.div_lt_self (by omega) (by decide)
+
+/-- One recursive decimal representation step exposes the strictly smaller quotient.
+    This packages the representation equation and its induction measure for the
+    forthcoming parser invariant. -/
+theorem toDigitsCore_decimal_step_decreases {n fuel : Nat}
+    (hf : fuel > 0) (hn : 10 ≤ n) :
+    Nat.toDigitsCore 10 fuel n [] =
+        Nat.toDigitsCore 10 (fuel - 1) (n / 10) [Nat.digitChar (n % 10)] ∧
+      n / 10 < n := by
+  exact ⟨toDigitsCore_decimal_step hf hn, toDigitsCore_decimal_decreases hn⟩
+
+/-- Every nonterminal decimal recursion step keeps the emitted digit in base 10.
+    This is the digit-side invariant needed when the parser consumes the
+    recursive representation. -/
+theorem toDigitsCore_decimal_mod_lt {n : Nat} :
+    n % 10 < 10 := by
+  exact Nat.mod_lt n (by decide)
+
+/-- Parser-side invariant for appending one canonical decimal digit after a
+    successfully accumulated prefix.  This is the algebraic step used by the
+    general representation/parser induction. -/
+theorem parseNatChars_append_digit {d acc : Nat} (hd : d < 10) :
+    parseNatChars [Nat.digitChar d] acc true =
+      some (10 * acc + d, []) := by
+  simp [parseNatChars, charToDigit_digitChar_decimal d hd]
+
+/-- Parsing a canonical decimal digit in front of a tail is exactly the
+    accumulator update, independently of the incoming seen flag.  This is the
+    parser-side compositional invariant used by the full toDigitsCore induction. -/
+theorem parseNatChars_digit_tail {d acc : Nat} {tail : List Char} {seen : Bool}
+    (hd : d < 10) :
+    parseNatChars (Nat.digitChar d :: tail) acc seen =
+      parseNatChars tail (10 * acc + d) true := by
+  exact parseNatChars_cons_digit_seen hd
+
+/-- Exact parser invariant for any list of canonical decimal digits:
+    parsing from an accumulator is equivalent to folding the base-10 update
+    across the digit values.  This is independent of Nat.toDigitsCore and is
+    the compositional parser half of the representation roundtrip. -/
+theorem parseNatChars_digit_list
+    (ds : List Nat) (acc : Nat) (seen : Bool)
+    (hds : ∀ d ∈ ds, d < 10) :
+    parseNatChars (ds.map Nat.digitChar) acc seen =
+      if ds = [] then
+        (if seen then some (acc, []) else none)
+      else
+        some (ds.foldl (fun a d => 10 * a + d) acc, []) := by
+  induction ds generalizing acc seen with
+  | nil =>
+      simp [parseNatChars]
+  | cons d ds ih =>
+      have hd : d < 10 := hds d (by simp)
+      have htail : ∀ e ∈ ds, e < 10 := by
+        intro e he
+        exact hds e (by simp [he])
+      rw [List.map_cons, parseNatChars_digit_tail hd]
+      cases ds with
+      | nil =>
+          simp [parseNatChars]
+      | cons e es =>
+          simp only [List.foldl_cons]
+          have hi := ih (acc := 10 * acc + d) (seen := true) htail
+          simpa using hi
+
+/-- Concrete bridge target from Lean's decimal representation primitive to
+    the parser: the canonical base-10 digit list must fold back to the original
+    natural number.  Kept explicit so the next proof attempt tests the real
+    representation boundary rather than another parser-only lemma. -/
+def ToDigitsFoldRoundtrip : Prop :=
+  ∀ n : Nat,
+    (Nat.toDigits 10 n).foldl
+      (fun acc ch =>
+        match charToDigit? ch with
+        | some d => 10 * acc + d
+        | none => acc) 0 = n
+
+/-- The exact theorem target at the representation boundary.  Unlike the
+    proposition-valued frontier marker, this declaration must construct the
+    roundtrip proof from Lean's actual Nat.toDigits implementation. -/
+theorem toDigitsFoldRoundtrip_target :
+    ToDigitsFoldRoundtrip := by
+  intro n
+  unfold Nat.toDigits
+  have hdigits :
+      ∀ fuel n acc,
+        fuel > n →
+        (Nat.toDigitsCore 10 fuel n []).foldl
+          (fun a ch =>
+            match charToDigit? ch with
+            | some d => 10 * a + d
+            | none => a) acc =
+          acc * 10 ^ (Nat.toDigitsCore 10 fuel n []).length + n := by
+    intro fuel
+    induction fuel with
+    | zero =>
+        intro n acc hf
+        omega
+    | succ fuel ih =>
+        intro n acc hf
+        rw [Nat.toDigitsCore]
+        by_cases hq : n / 10 = 0
+        · simp [hq, charToDigit_digitChar_decimal, Nat.mod_lt n (by decide)]
+          omega
+        · simp [hq]
+          omega
+  simpa using hdigits (n + 1) n 0 (by omega)
+
 /-- Fuelled parser for the frozen renderCNF prefix language. -/
 def parseCircuitChars : Nat → List Char → Option (Circuit × List Char)
   | 0, _ => none

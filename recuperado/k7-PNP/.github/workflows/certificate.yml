@@ -1,0 +1,37 @@
+name: certificate
+on: [push, pull_request]
+jobs:
+  k7:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: G0 fail-closed source hygiene
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          if grep -R -n -E '^[[:space:]]*(@\[[^]]*\][[:space:]]*)?(axiom|constant|constants)[[:space:]]' --include='*.lean' lean; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+      - {name: G1 Preserve K3-K6, run: 'lake build MCore.K3 && lake build MCore.Frontier.K3Gaps && lake build MCore.AttackDAG.K3AlgebraAttacks && lake build MCore.K4 && lake build MCore.K5 && lake build MCore.K6'}
+      - {name: G2 Build K7 explicitly, run: 'lake build MCore.K7'}
+      - name: G3 K7 semantic axiom closure
+        run: |
+          printf 'import MCore.K7\n#print axioms MCore.k7_dependency_reachable\n#print axioms MCore.k7_source_open\n#print axioms MCore.k7_target_open\n#print axioms MCore.k7_target_not_certified\n' > K7AxiomAudit.lean
+          lake env lean K7AxiomAudit.lean 2>&1 | tee K7AxiomAudit.log
+          grep -F "'MCore.k7_dependency_reachable' does not depend on any axioms" K7AxiomAudit.log
+          grep -F "'MCore.k7_source_open' does not depend on any axioms" K7AxiomAudit.log
+          grep -F "'MCore.k7_target_open' does not depend on any axioms" K7AxiomAudit.log
+          grep -F "'MCore.k7_target_not_certified' does not depend on any axioms" K7AxiomAudit.log
+      - name: G4 Negative K7 firewall
+        run: |
+          printf 'import MCore.K7\nopen MCore\nexample : ¬ Nonempty (ProofCertificate k6_dependency.target) := k7_target_not_certified\n' > NegativeK7.lean
+          lake env lean NegativeK7.lean
+      - name: G5 OPEN_BRIDGE preservation
+        run: |
+          printf 'import MCore.K7\nopen MCore\nexample : k6_dependency.source.status = .openBridge := k7_source_open\nexample : k6_dependency.target.status = .openBridge := k7_target_open\n' > OpenBridgeK7.lean
+          lake env lean OpenBridgeK7.lean
+      - name: G6 Predictor remains non-promoting
+        run: |
+          python m_core/algebra_audit.py --target MCore.K6 --output K7_predictor.json
+          grep -F '"automatic_promotion": false' K7_predictor.json
+          grep -F '"certNode_status": "openBridge"' K7_predictor.json
+      - {name: G7 Clean reproduction, run: 'lake clean && lake build MCore.K3 && lake build MCore.K4 && lake build MCore.K5 && lake build MCore.K6 && lake build MCore.K7 && lake build MCore && python m_core/algebra_audit.py --target MCore.K6'}

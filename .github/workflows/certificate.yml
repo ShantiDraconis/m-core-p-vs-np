@@ -1,6 +1,12 @@
 name: certificate
-on: [push, pull_request]
-
+on:
+  push:
+    branches:
+      - main
+      - 'frozen/**'
+      - 'cert/**'
+      - 'atk/p02-universal-witness-chain'
+  pull_request:
 jobs:
   c12:
     runs-on: ubuntu-latest
@@ -8,6 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
 
       - name: Resolve pinned dependencies
         run: |
@@ -29,6 +39,38 @@ jobs:
             MCore.C9.Reuse MCore.C9.Vars MCore.C9.Mu MCore.C9.Good MCore.C9.Step \
             MCore.C10.RestrictionProgress MCore.C11.BranchingCost c11_regression
 
+      - name: C1 semantic axiom closure
+        run: |
+          set -euo pipefail
+          cat > CircuitK1AxiomAudit.lean <<'EOF'
+          import MCore.CircuitK1
+          #print axioms MCore.CircuitK1.size_restrict
+          #print axioms MCore.CircuitK1.depth_restrict
+          #print axioms MCore.CircuitK1.mu_restrict_invariant
+          #print axioms MCore.CircuitK1.raw_potential_does_not_drop
+          EOF
+          lake env lean CircuitK1AxiomAudit.lean 2>&1 | tee audit/CircuitK1-axioms.log
+          if grep -E 'sorryAx' audit/CircuitK1-axioms.log; then exit 1; fi
+          python3 - <<'PY'
+          from pathlib import Path
+          allowed = {"propext"}
+          log = Path("audit/CircuitK1-axioms.log").read_text().splitlines()
+          seen = 0
+          for line in log:
+              marker = "depends on axioms: ["
+              if marker in line:
+                  seen += 1
+                  deps = line.split(marker, 1)[1].rsplit("]", 1)[0]
+                  got = {x.strip() for x in deps.split(",") if x.strip()}
+                  bad = got - allowed
+                  if bad:
+                      raise SystemExit(f"unexpected C1 axioms: {sorted(bad)}")
+              elif "does not depend on any axioms" in line:
+                  seen += 1
+          if seen < 4:
+              raise SystemExit(f"incomplete C1 axiom audit: saw {seen}/4 theorem reports")
+          PY
+
       - name: Build C12 family layer
         run: |
           set -euo pipefail
@@ -38,7 +80,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p audit
-          lake build MCore.Real.CNFStructure 2>&1 | tee audit/PNP-CNFStructure-targeted.log
+          lake build MCore.Real.CNFStructure MCore.Research.ParallelClosure MCore.Research.ParserResidual 2>&1 | tee audit/PNP-CNFStructure-targeted.log
 
       - name: Targeted build MCore.Real.Semantics
         run: |
@@ -179,6 +221,8 @@ jobs:
           lake build MCore.Real.P01PreservingUnaryWitnessMarker \
             MCore.Real.P01InputNodePreservingPlan \
             MCore.Real.P01PreservingUnaryWitnessMachine \
+            MCore.Real.P01PreservingUnaryPhysicalAdvance \
+            MCore.Real.P01PreservingUnaryPhysicalRewind \
             MCore.Real.P01PreservingUnaryReaderCertificate \
             MCore.Real.P01PreservingMarkerIteration 2>&1 | tee audit/P01-PreservingUnaryReader-targeted.log
 
@@ -189,12 +233,16 @@ jobs:
           import MCore.Real.P01PreservingUnaryWitnessMarker
           import MCore.Real.P01InputNodePreservingPlan
           import MCore.Real.P01PreservingUnaryWitnessMachine
+          import MCore.Real.P01PreservingUnaryPhysicalAdvance
+          import MCore.Real.P01PreservingUnaryPhysicalRewind
           import MCore.Real.P01PreservingUnaryReaderCertificate
           import MCore.Real.P01PreservingMarkerIteration
           #print axioms MCore.Real.P01PreservingUnaryWitnessMarker.marker_tape_roundTrip
           #print axioms MCore.Real.P01InputNodePreservingPlan.evalStep_input_encoded
           #print axioms MCore.Real.P01PreservingUnaryWitnessMachine.preservingRead_first_true_cycle
           #print axioms MCore.Real.P01PreservingUnaryWitnessMachine.preservingRead_zero_correct
+          #print axioms MCore.Real.P01PreservingUnaryPhysicalRewind.rewind_run
+          #print axioms MCore.Real.P01PreservingUnaryPhysicalRewind.cleanup_run
           #print axioms MCore.Real.P01PreservingUnaryReaderCertificate.input_semantic_from_reader_bit
           #print axioms MCore.Real.P01PreservingMarkerIteration.advanceN_exposes_getD
           EOF

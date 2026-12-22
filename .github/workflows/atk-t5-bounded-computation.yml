@@ -1,0 +1,84 @@
+name: ATK T5 bounded computation
+
+on:
+  push:
+    branches:
+      - attack/t5-bounded-computation-20260922
+      - attack/t5-a1-transition-soundness-20260922
+      - attack/t5-a1-final-correctness-20260922
+      - attack/t5-a1-close-contract-20260922
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  t5-a1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+
+      - name: Hygiene
+        run: |
+          set -euo pipefail
+          file=lean/MCore/Real/P02BoundedComputationEncoding.lean
+          if grep -nE '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' "$file"; then exit 1; fi
+          if grep -nE '^[[:space:]]*(axiom|constant|constants)[[:space:]]' "$file"; then exit 1; fi
+          if grep -nE '(^|[^[:alnum:]_])partial([^[:alnum:]_]|$)' "$file"; then exit 1; fi
+
+      - name: Build T5 A1 source
+        run: |
+          set -euo pipefail
+          lake build MCore.Real.P02BoundedComputationEncoding MCore.Real.P02BoundedComputationLogic MCore.Real.P02BoundedComputationTape MCore.Real.P02BoundedComputationSoundness MCore.Real.P02BoundedComputationClose
+
+      - name: Axiom audit
+        run: |
+          set -euo pipefail
+          cat >/tmp/T5A1Audit.lean <<'EOF'
+          import MCore.Real.P02BoundedComputationEncoding
+          import MCore.Real.P02BoundedComputationLogic
+          import MCore.Real.P02BoundedComputationTape
+          import MCore.Real.P02BoundedComputationSoundness
+          import MCore.Real.P02BoundedComputationClose
+          #print axioms MCore.Real.P02BoundedComputationEncoding.cnfCircuit_isCNF
+          #print axioms MCore.Real.P02BoundedComputationEncoding.satLanguage_cnfCircuit_iff
+          #print axioms MCore.Real.P02BoundedComputationEncoding.boundedExecCircuit_isCNF
+          #print axioms MCore.Real.P02BoundedComputationEncoding.boundedExecBits_valid
+          #print axioms MCore.Real.P02BoundedComputationEncoding.boundedExecBits_sat_iff_circuit_sat
+          #print axioms MCore.Real.P02BoundedComputationEncoding.boundedExecCorrectness_to_bits
+          #print axioms MCore.Real.P02BoundedComputationLogic.evalCNF_member_true
+          #print axioms MCore.Real.P02BoundedComputationLogic.evalClause_append
+          #print axioms MCore.Real.P02BoundedComputationLogic.setStateClauses_forces
+          #print axioms MCore.Real.P02BoundedComputationLogic.setSymbolClauses_forces
+          #print axioms MCore.Real.P02BoundedComputationLogic.copySymbolClauses_forces
+          #print axioms MCore.Real.P02BoundedComputationTape.run_tape_length_le
+          #print axioms MCore.Real.P02BoundedComputationTape.canonical_run_left_radius_blank
+          #print axioms MCore.Real.P02BoundedComputationTape.canonical_run_right_radius_blank
+          #print axioms MCore.Real.P02BoundedComputationSoundness.initialCNF_sound
+          #print axioms MCore.Real.P02BoundedComputationClose.certificates_close_boundedExecCorrectness
+          EOF
+          lake env lean /tmp/T5A1Audit.lean 2>&1 | tee /tmp/t5-a1-audit.log
+          if grep -q 'sorryAx' /tmp/t5-a1-audit.log; then exit 1; fi
+
+      - name: Noncircularity and semantic-precompute firewall
+        run: |
+          set -euo pipefail
+          file=lean/MCore/Real/P02BoundedComputationEncoding.lean
+          if grep -nE '^import .*P02TerminalFrontier|^import .*P02G21G22Attack' "$file"; then exit 1; fi
+          python3 - <<'PY'
+          from pathlib import Path
+          text = Path("lean/MCore/Real/P02BoundedComputationEncoding.lean").read_text()
+          start = text.index("def boundedExecTableauCNF")
+          end = text.index("def boundedExecCircuit", start)
+          body = text[start:end]
+          if ".run" in body or "TM.run" in body:
+              raise SystemExit("boundedExecTableauCNF must not precompute TM.run")
+          PY
+          echo "T5_A1_BUILDER=SOURCE"
+          echo "T5_A1_CORRECTNESS=OPEN_PROOF"
+          echo "T5_A2=OPEN_MATH"

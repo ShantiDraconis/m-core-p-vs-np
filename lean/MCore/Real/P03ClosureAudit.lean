@@ -1,0 +1,125 @@
+import MCore.Real.P03ClosureKernel
+
+namespace MCore
+namespace Real
+namespace P03ClosureAudit
+
+#print axioms MCore.Real.P03ClosureOperations.eval_append_true_iff
+#print axioms MCore.Real.P03ClosureOperations.sat_restricts_to_clause_subset
+#print axioms MCore.Real.P03ClosureOperations.unsat_extends_to_clause_superset
+#print axioms MCore.Real.P03ClosureOperations.decode_outer_orbit_step
+#print axioms MCore.Real.P03ClosureOperations.deterministic_complement_entry_unique
+
+#print axioms MCore.Real.P03ClosureOperators.core_touches_iff
+#print axioms MCore.Real.P03ClosureOperators.init_terminal_disjoint_operator
+#print axioms MCore.Real.P03ClosureOperators.init_terminal_sat_operator
+#print axioms MCore.Real.P03ClosureOperators.transition_touch_operator
+#print axioms MCore.Real.P03ClosureOperators.touch_to_occurrence_operator
+
+#print axioms MCore.Real.P03ClosureLaws.interaction_exposes_transition_step
+#print axioms MCore.Real.P03ClosureLaws.interaction_exposes_state_symbol_case
+#print axioms MCore.Real.P03ClosureLaws.deterministic_complement_has_single_index
+#print axioms MCore.Real.P03ClosureLaws.deterministic_complement_has_single_entry
+
+#print axioms MCore.Real.P03OpenMathFrontier.full_run_accept_equiv_implies_obs
+#print axioms MCore.Real.P03OpenMathFrontier.producer_implies_odd_semantic_recurrence
+#print axioms MCore.Real.P03OpenMathFrontier.cross_orbit_full_input_law_implies_total_odd_recurrence
+#print axioms MCore.Real.P03OpenMathFrontier.cross_orbit_full_input_law_implies_universal_failure
+#print axioms MCore.Real.P03OpenMathFrontier.cross_orbit_full_input_law_closes_internal_endpoint
+
+
+#print axioms MCore.Real.P03CounterexampleLaws.three_revisits_force_odd_falsified
+#print axioms MCore.Real.P03CounterexampleLaws.initial_state_injects_source_falsified
+#print axioms MCore.Real.P03CounterexampleLaws.no_two_distinct_complement_entries
+#print axioms MCore.Real.P03CounterexampleLaws.no_two_distinct_complement_choice_indices
+
+#print axioms MCore.Real.P03TransitionClosure.transitionClosureWitness
+#print axioms MCore.Real.P03TransitionClosure.transitionClosureEffect
+#print axioms MCore.Real.P03TransitionClosure.deterministicTransitionClosure
+
+#print axioms MCore.Real.P03TerminalSemanticBridge.final_state_equiv_implies_accept_equiv
+#print axioms MCore.Real.P03TerminalSemanticBridge.full_run_accept_equiv_iff_obs
+#print axioms MCore.Real.P03TerminalSemanticBridge.full_run_witness_implies_odd_semantic_recurrence
+#print axioms MCore.Real.P03TerminalSemanticBridge.full_run_acceptance_law_iff_cross_orbit_law
+#print axioms MCore.Real.P03TerminalSemanticBridge.full_run_acceptance_law_implies_total_odd_recurrence
+
+
+#print axioms MCore.Real.P03CriticalHalfSymmetry.complementSymmetry_involutive
+#print axioms MCore.Real.P03CriticalHalfSymmetry.criticalReflection_involutive
+#print axioms MCore.Real.P03CriticalHalfSymmetry.criticalHalfMap_intertwines
+#print axioms MCore.Real.P03CriticalHalfSymmetry.balanced_pair_fixed
+#print axioms MCore.Real.P03CriticalHalfSymmetry.criticalHalfMap_balanced
+#print axioms MCore.Real.P03CriticalHalfSymmetry.criticalReflection_fixed_iff
+#print axioms MCore.Real.P03CriticalHalfSymmetry.canonical_symmetry_is_closed
+#print axioms MCore.Real.P03CriticalHalfSymmetry.materialBridge_iff_fullRunAcceptanceLaw
+
+
+#print axioms MCore.Real.P03PolynomialWitness.p1_p2_exact
+#print axioms MCore.Real.P03PolynomialWitness.p3_zero_iff_unit_gap
+#print axioms MCore.Real.P03PolynomialWitness.witnessEnergy_eq_zero_iff
+#print axioms MCore.Real.P03PolynomialWitness.critical_counterexample_stationary
+#print axioms MCore.Real.P03PolynomialWitness.critical_counterexample_values_differ
+#print axioms MCore.Real.P03PolynomialWitness.boolValue_injective
+#print axioms MCore.Real.P03PolynomialWitness.polynomialWitness_iff_fullRunWitness
+#print axioms MCore.Real.P03PolynomialWitness.polynomialWitnessLaw_iff_fullRunAcceptanceLaw
+
+
+#print axioms MCore.Real.P03RangeFailureFrontier.rangeFailure_to_witness
+#print axioms MCore.Real.P03RangeFailureFrontier.witness_implies_rangeFailure
+#print axioms MCore.Real.P03RangeFailureFrontier.rangeFailure_iff_fullRunWitness
+#print axioms MCore.Real.P03RangeFailureFrontier.rangeFailureLaw_iff_fullRunAcceptanceLaw
+#print axioms MCore.Real.P03RangeFailureFrontier.rangeCorrect_iff_perfectFlip
+#print axioms MCore.Real.P03RangeFailureFrontier.no_rangeFailure_iff_rangeCorrect
+#print axioms MCore.Real.P03RangeFailureFrontier.range_failure_or_range_correct
+
+
+#print axioms MCore.Real.P03PerfectFlipDichotomy.sat_realization_candidate_perfectFlip
+#print axioms MCore.Real.P03PerfectFlipDichotomy.canonicalSAT_inP_implies_existsPerfectFlip
+#print axioms MCore.Real.P03PerfectFlipDichotomy.rangeFailureLaw_implies_canonicalSAT_not_inP
+#print axioms MCore.Real.P03PerfectFlipDichotomy.existsPerfectFlip_iff_not_rangeFailureLaw
+#print axioms MCore.Real.P03PerfectFlipDichotomy.rangeFailureLaw_or_existsPerfectFlip
+#print axioms MCore.Real.P03PerfectFlipDichotomy.perfectFlip_orbit_step
+#print axioms MCore.Real.P03PerfectFlipDichotomy.perfectFlip_odd_not_equiv
+#print axioms MCore.Real.P03PerfectFlipDichotomy.perfectFlip_no_fullRunWitness
+
+#print axioms MCore.Real.P03ClosureKernel.remaining_open_math_iff_not_existsPerfectFlip
+#print axioms MCore.Real.P03ClosureKernel.remaining_open_math_or_existsPerfectFlip
+
+
+#print axioms MCore.Real.P03PerfectFlipConstruction.boundedExecTableauCNF_NTM_ne_nil
+#print axioms MCore.Real.P03PerfectFlipConstruction.boundedExecCircuit_NTM_is_and
+#print axioms MCore.Real.P03PerfectFlipConstruction.R_M_fixed_prefix
+#print axioms MCore.Real.P03PerfectFlipConstruction.range_first3_classifier_constant
+#print axioms MCore.Real.P03PerfectFlipConstruction.R_M_source_recover
+#print axioms MCore.Real.P03PerfectFlipConstruction.sourceRecursiveFlipLaw_iff_perfectFlip
+
+
+#print axioms MCore.Real.P03UniformRangeDecoder.pointwise_source_recovery
+#print axioms MCore.Real.P03UniformRangeDecoder.head_block_offset_independent
+#print axioms MCore.Real.P03UniformRangeDecoder.range_decodes_to_concrete_tableau
+#print axioms MCore.Real.P03UniformRangeDecoder.cnf_clause_count_le_circuit_size
+#print axioms MCore.Real.P03UniformRangeDecoder.source_length_le_tableau_clause_count
+#print axioms MCore.Real.P03UniformRangeDecoder.source_length_le_reduction_length
+#print axioms MCore.Real.P03UniformRangeDecoder.recoverClockFromHeadVar_correct
+#print axioms MCore.Real.P03UniformRangeDecoder.genuineSourceCandidate
+#print axioms MCore.Real.P03UniformRangeDecoder.boundedSourceUnique_gives_extensional_recovery
+
+
+#print axioms MCore.Real.P03ClosedMath.candidate_closed_dichotomy
+#print axioms MCore.Real.P03ClosedMath.no_rangeFailure_iff_perfectFlip
+#print axioms MCore.Real.P03ClosedMath.global_closed_dichotomy
+#print axioms MCore.Real.P03ClosedMath.rangeFailureLaw_iff_not_existsPerfectFlip
+#print axioms MCore.Real.P03ClosedMath.rangeFailureLaw_iff_fullRunAcceptance
+#print axioms MCore.Real.P03ClosedMath.rangeFailureLaw_closes_internal_endpoint
+#print axioms MCore.Real.P03ClosedMath.perfectFlip_refutes_rangeFailureLaw
+#print axioms MCore.Real.P03ClosedMath.perfectFlip_blocks_odd_recurrence
+#print axioms MCore.Real.P03ClosedMath.reduction_range_fixed_prefix
+#print axioms MCore.Real.P03ClosedMath.reduction_range_source_recovery
+#print axioms MCore.Real.P03ClosedMath.canonicalSAT_inP_gives_B
+#print axioms MCore.Real.P03ClosedMath.closed_math_status
+
+#print axioms MCore.Real.P03ClosureKernel.fail_closed_status_preserved
+
+end P03ClosureAudit
+end Real
+end MCore
