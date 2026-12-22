@@ -1247,6 +1247,63 @@ theorem preservingReadFuel_le (i : Nat) :
       omega
 
 
+/-- Exact fuel for a complete preserving unary-index read from the canonical
+initial layout. -/
+def preservingReadFuel : Nat → Nat
+  | 0 => 4
+  | n + 1 => 6 + preservingMovedFuel 1 n
+
+/-- Complete preserving indexed witness read for every valid index. -/
+theorem preservingRead_forall
+    (i : Nat) (witness tail : BitString)
+    (h : i < witness.length) :
+    preservingReadMachine.run (preservingReadFuel i)
+      { state := preservingReadMachine.initial,
+        tape := preservingReadTape witness i tail } =
+      { state := .halt (witness.getD i false),
+        tape :=
+          { left := witness.map some,
+            head := none,
+            right := List.replicate (i + 1) none ++ tail.map some } } := by
+  cases i with
+  | zero =>
+      cases witness with
+      | nil =>
+          simp at h
+      | cons b witnessTail =>
+          simpa [preservingReadFuel, List.getD_cons_zero] using
+            preservingRead_zero b witnessTail tail
+  | succ n =>
+      cases witness with
+      | nil =>
+          simp at h
+      | cons b witnessTail =>
+          have htail : n < witnessTail.length := by
+            simpa using h
+          rw [show preservingReadFuel (n + 1) =
+              6 + preservingMovedFuel 1 n by rfl]
+          rw [run_add]
+          rw [preservingRead_start_successor b witnessTail tail n]
+          have hm :=
+            preservingMoved_forall b [] witnessTail tail n htail
+          rw [show n + 1 + 1 = 1 + n + 1 by omega]
+          simpa [List.getD_cons_succ, List.map_append,
+            List.append_assoc] using hm
+
+theorem preservingRead_forall_value
+    (i : Nat) (witness tail : BitString)
+    (h : i < witness.length) :
+    (preservingReadMachine.run (preservingReadFuel i)
+      { state := preservingReadMachine.initial,
+        tape := preservingReadTape witness i tail }).state =
+      .halt (witness.getD i false) := by
+  rw [preservingRead_forall i witness tail h]
+
+
+#print axioms MCore.Real.P01WitnessIndexedReadPreserving.preservingRead_forall
+#print axioms MCore.Real.P01WitnessIndexedReadPreserving.preservingRead_forall_value
+#print axioms MCore.Real.P01WitnessIndexedReadPreserving.preservingMoved_forall
+#print axioms MCore.Real.P01WitnessIndexedReadPreserving.movedBits_false_finalize
 #print axioms MCore.Real.P01WitnessIndexedReadPreserving.preservingRead_start_successor
 #print axioms MCore.Real.P01WitnessIndexedReadPreserving.replicate_none_extend
 #print axioms MCore.Real.P01WitnessIndexedReadPreserving.seekMoved_over_blanks
