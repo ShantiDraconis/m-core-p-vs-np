@@ -1,4 +1,5 @@
 import MCore.Real.P02BoundedComputationLogic
+import MCore.Real.P02BoundedComputationTape
 
 namespace MCore
 namespace Real
@@ -116,7 +117,121 @@ theorem boundedExecTableau_initial_sound
   simp [boundedExecTableauCNF, hc]
 
 
+theorem snapshot_state_true
+    (sigma : Assignment)
+    (M : PolyDTMCandidate)
+    (x : BitString)
+    (t s : Nat)
+    (config : Configuration (Fin (M.stateCount + 1)) (Option Bool))
+    (hmatch : SnapshotMatches sigma M x t s config) :
+    sigma (stateVar M t s config.state) = true := by
+  simpa using hmatch.1 config.state
+
+theorem snapshot_head_true
+    (sigma : Assignment)
+    (M : PolyDTMCandidate)
+    (x : BitString)
+    (t s : Nat)
+    (config : Configuration (Fin (M.stateCount + 1)) (Option Bool))
+    (hmatch : SnapshotMatches sigma M x t s config) :
+    sigma (headVar M t s config.tape.head) = true := by
+  simpa using hmatch.2.1 config.tape.head
+
+
+theorem acceptingStateList_false_of_nonaccepting_snapshot
+    (sigma : Assignment)
+    (M : PolyDTMCandidate)
+    (t : Nat)
+    (config : Configuration (Fin (M.stateCount + 1)) (Option Bool))
+    (hstate :
+      ∀ q : Fin (M.stateCount + 1),
+        sigma (stateVar M t t q) = decide (q = config.state))
+    (haccFalse : M.accepting config.state = false) :
+    ∀ qs : List (Fin (M.stateCount + 1)),
+      evalClause sigma
+        (qs.filterMap fun q =>
+          if M.accepting q = true then
+            some (pos (stateVar M t t q))
+          else none) = false := by
+  intro qs
+  induction qs with
+  | nil =>
+      rfl
+  | cons q qs ih =>
+      by_cases hq : M.accepting q = true
+      · have hneq : q ≠ config.state := by
+          intro heq
+          subst q
+          simp [haccFalse] at hq
+        have hsigma : sigma (stateVar M t t q) = false := by
+          rw [hstate q]
+          simp [hneq]
+        simp [hq, evalClause, evalLiteral, pos, hsigma]
+        exact ih
+      · simpa [hq] using ih
+
+theorem acceptingStateLits_false_of_nonaccepting_snapshot
+    (sigma : Assignment)
+    (M : PolyDTMCandidate)
+    (t : Nat)
+    (config : Configuration (Fin (M.stateCount + 1)) (Option Bool))
+    (hstate :
+      ∀ q : Fin (M.stateCount + 1),
+        sigma (stateVar M t t q) = decide (q = config.state))
+    (haccFalse : M.accepting config.state = false) :
+    evalClause sigma (acceptingStateLits M t) = false := by
+  unfold acceptingStateLits
+  exact acceptingStateList_false_of_nonaccepting_snapshot
+    sigma M t config hstate haccFalse
+    (List.ofFn fun q : Fin (M.stateCount + 1) => q)
+
+
+theorem finalAcceptanceCNF_sound_of_snapshot
+    (sigma : Assignment)
+    (M : PolyDTMCandidate)
+    (x : BitString)
+    (t : Nat)
+    (config : Configuration (Fin (M.stateCount + 1)) (Option Bool))
+    (hmatch : SnapshotMatches sigma M x t t config)
+    (hfinal : evalCNF sigma (finalAcceptanceCNF M t) = true) :
+    M.accepting config.state = true := by
+  have hclause :
+      evalClause sigma (acceptingStateLits M t) = true := by
+    simpa [finalAcceptanceCNF, evalCNF] using hfinal
+  by_cases hacc : M.accepting config.state = true
+  · exact hacc
+  · have haccFalse : M.accepting config.state = false := by
+      cases h : M.accepting config.state <;> simp_all
+    have hallFalse :=
+      acceptingStateLits_false_of_nonaccepting_snapshot
+        sigma M t config hmatch.1 haccFalse
+    rw [hallFalse] at hclause
+    contradiction
+
+
+theorem boundedExecTableau_final_acceptance_sound
+    (sigma : Assignment)
+    (M : PolyDTMCandidate)
+    (x : BitString)
+    (t : Nat)
+    (config : Configuration (Fin (M.stateCount + 1)) (Option Bool))
+    (hmatch : SnapshotMatches sigma M x t t config)
+    (htableau : evalCNF sigma (boundedExecTableauCNF M x t) = true) :
+    M.accepting config.state = true := by
+  apply finalAcceptanceCNF_sound_of_snapshot sigma M x t config hmatch
+  apply evalCNF_subset_true sigma _ (boundedExecTableauCNF M x t) htableau
+  intro c hc
+  simp [boundedExecTableauCNF, finalAcceptanceCNF] at hc ⊢
+  exact Or.inr (Or.inr hc)
+
+
 #print axioms MCore.Real.P02BoundedComputationSoundness.snapshot_transition_guard_false
+#print axioms MCore.Real.P02BoundedComputationSoundness.acceptingStateList_false_of_nonaccepting_snapshot
+#print axioms MCore.Real.P02BoundedComputationSoundness.acceptingStateLits_false_of_nonaccepting_snapshot
+#print axioms MCore.Real.P02BoundedComputationSoundness.finalAcceptanceCNF_sound_of_snapshot
+#print axioms MCore.Real.P02BoundedComputationSoundness.boundedExecTableau_final_acceptance_sound
+#print axioms MCore.Real.P02BoundedComputationSoundness.snapshot_state_true
+#print axioms MCore.Real.P02BoundedComputationSoundness.snapshot_head_true
 #print axioms MCore.Real.P02BoundedComputationSoundness.boundedExecTableau_initial_sound
 
 
