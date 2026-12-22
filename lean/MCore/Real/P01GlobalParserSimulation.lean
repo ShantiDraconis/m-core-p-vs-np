@@ -1097,6 +1097,557 @@ theorem phaseSemantics_parseHead_none
     (fuel + 1) pad log bits steps hstate
   simp [CanonicalSATParserGlobalSpec.logParseCore, hactive, hnone]
 
+
+
+/-- One successful INPUT head step, normalized to the canonical residual fuel. -/
+theorem logParseCore_input_step_stable
+    (bits rest : BitString)
+    (log log' : SlotLog)
+    (i : Nat)
+    (hactive : activeSlots log ≠ 0)
+    (hparse : parseHead bits = some (.input i, rest))
+    (hpop : popSlot log = some log') :
+    CanonicalSATParserGlobalSpec.logParseCore
+        (bits.length + 1) log bits =
+      CanonicalSATParserGlobalSpec.logParseCore
+        (rest.length + 1) log' rest := by
+  have hlt : rest.length < bits.length :=
+    parseHead_rest_length_lt hparse
+  have hstep :
+      CanonicalSATParserGlobalSpec.logParseCore
+          (bits.length + 1) log bits =
+        CanonicalSATParserGlobalSpec.logParseCore
+          bits.length log' rest := by
+    simp [CanonicalSATParserGlobalSpec.logParseCore,
+      hactive, hparse, hpop]
+  exact hstep.trans
+    (logParseCore_fuel_stable rest log'
+      bits.length (rest.length + 1) (by omega) (by omega))
+
+/-- One successful CONST head step, normalized to the canonical residual fuel. -/
+theorem logParseCore_const_step_stable
+    (bits rest : BitString)
+    (log log' : SlotLog)
+    (b : Bool)
+    (hactive : activeSlots log ≠ 0)
+    (hparse : parseHead bits = some (.const b, rest))
+    (hpop : popSlot log = some log') :
+    CanonicalSATParserGlobalSpec.logParseCore
+        (bits.length + 1) log bits =
+      CanonicalSATParserGlobalSpec.logParseCore
+        (rest.length + 1) log' rest := by
+  have hlt : rest.length < bits.length :=
+    parseHead_rest_length_lt hparse
+  have hstep :
+      CanonicalSATParserGlobalSpec.logParseCore
+          (bits.length + 1) log bits =
+        CanonicalSATParserGlobalSpec.logParseCore
+          bits.length log' rest := by
+    simp [CanonicalSATParserGlobalSpec.logParseCore,
+      hactive, hparse, hpop]
+  exact hstep.trans
+    (logParseCore_fuel_stable rest log'
+      bits.length (rest.length + 1) (by omega) (by omega))
+
+/-- One successful NOT head step, normalized to the canonical residual fuel. -/
+theorem logParseCore_not_step_stable
+    (bits rest : BitString)
+    (log : SlotLog)
+    (hactive : activeSlots log ≠ 0)
+    (hparse : parseHead bits = some (.not, rest)) :
+    CanonicalSATParserGlobalSpec.logParseCore
+        (bits.length + 1) log bits =
+      CanonicalSATParserGlobalSpec.logParseCore
+        (rest.length + 1) log rest := by
+  have hlt : rest.length < bits.length :=
+    parseHead_rest_length_lt hparse
+  have hstep :
+      CanonicalSATParserGlobalSpec.logParseCore
+          (bits.length + 1) log bits =
+        CanonicalSATParserGlobalSpec.logParseCore
+          bits.length log rest := by
+    simp [CanonicalSATParserGlobalSpec.logParseCore,
+      hactive, hparse]
+  exact hstep.trans
+    (logParseCore_fuel_stable rest log
+      bits.length (rest.length + 1) (by omega) (by omega))
+
+/-- One successful AND head step, normalized to the canonical residual fuel. -/
+theorem logParseCore_and_step_stable
+    (bits rest : BitString)
+    (log : SlotLog)
+    (hactive : activeSlots log ≠ 0)
+    (hparse : parseHead bits = some (.and, rest)) :
+    CanonicalSATParserGlobalSpec.logParseCore
+        (bits.length + 1) log bits =
+      CanonicalSATParserGlobalSpec.logParseCore
+        (rest.length + 1) (pushSlot log) rest := by
+  have hlt : rest.length < bits.length :=
+    parseHead_rest_length_lt hparse
+  have hstep :
+      CanonicalSATParserGlobalSpec.logParseCore
+          (bits.length + 1) log bits =
+        CanonicalSATParserGlobalSpec.logParseCore
+          bits.length (pushSlot log) rest := by
+    simp [CanonicalSATParserGlobalSpec.logParseCore,
+      hactive, hparse]
+  exact hstep.trans
+    (logParseCore_fuel_stable rest (pushSlot log)
+      bits.length (rest.length + 1) (by omega) (by omega))
+
+/-- One successful OR head step, normalized to the canonical residual fuel. -/
+theorem logParseCore_or_step_stable
+    (bits rest : BitString)
+    (log : SlotLog)
+    (hactive : activeSlots log ≠ 0)
+    (hparse : parseHead bits = some (.or, rest)) :
+    CanonicalSATParserGlobalSpec.logParseCore
+        (bits.length + 1) log bits =
+      CanonicalSATParserGlobalSpec.logParseCore
+        (rest.length + 1) (pushSlot log) rest := by
+  have hlt : rest.length < bits.length :=
+    parseHead_rest_length_lt hparse
+  have hstep :
+      CanonicalSATParserGlobalSpec.logParseCore
+          (bits.length + 1) log bits =
+        CanonicalSATParserGlobalSpec.logParseCore
+          bits.length (pushSlot log) rest := by
+    simp [CanonicalSATParserGlobalSpec.logParseCore,
+      hactive, hparse]
+  exact hstep.trans
+    (logParseCore_fuel_stable rest (pushSlot log)
+      bits.length (rest.length + 1) (by omega) (by omega))
+
+
+
+/-- Generic semantic closure for a leaf after the already-certified head/work
+prefix has reached the physical pop-search configuration.  This packages all
+four leaf continuations without duplicating INPUT/CONST reasoning. -/
+theorem phaseSemantics_leaf_from_pop
+    (parentFuel parentPad leafPad prefixSteps : Nat)
+    (parentLog log' : SlotLog)
+    (parentBits rest : BitString)
+    (hpad : 0 < leafPad)
+    (hpop : popSlot parentLog = some log')
+    (hprefix :
+      parserMachine.run prefixSteps
+          (phaseConfig 4 parentPad parentBits parentLog) =
+        CanonicalSATParserWorkScanProof.afterEndMoveLeft 13
+          (none :: rest.reverse.map some ++
+            List.replicate leafPad (none : Option Bool))
+          parentLog none)
+    (habstract :
+      CanonicalSATParserGlobalSpec.logParseCore
+          parentFuel parentLog parentBits =
+        CanonicalSATParserGlobalSpec.logParseCore
+          (rest.length + 1) log' rest)
+    (hchild :
+      activeSlots log' ≠ 0 →
+      rest ≠ [] →
+      PhaseSemantics (rest.length + 1) leafPad log' rest) :
+    PhaseSemantics parentFuel parentPad parentLog parentBits := by
+  by_cases hzero : activeSlots log' = 0
+  · by_cases hrest : rest = []
+    · subst rest
+      rcases
+          leaf_afterEnd_inactive_exhausted_accepts
+            leafPad hpad parentLog log' hpop hzero with
+        ⟨leafSteps, right, hleaf⟩
+      have hrun :
+          parserMachine.run (prefixSteps + leafSteps)
+              (phaseConfig 4 parentPad parentBits parentLog) =
+            CanonicalSATParserLeafSourceProof.leafAcceptConfig
+              leafPad right := by
+        rw [MachineRunLemmas.run_add, hprefix]
+        exact hleaf
+      have hstate :
+          (parserMachine.run (prefixSteps + leafSteps)
+            (phaseConfig 4 parentPad parentBits parentLog)).state =
+            (23 : Fin 25) := by
+        rw [hrun]
+        rfl
+      have hchildTrue :
+          CanonicalSATParserGlobalSpec.logParseCore 1 log' [] = true := by
+        simp [CanonicalSATParserGlobalSpec.logParseCore, hzero]
+      have habstractTrue :
+          CanonicalSATParserGlobalSpec.logParseCore
+              parentFuel parentLog parentBits = true := by
+        exact habstract.trans hchildTrue
+      exact
+        phaseSemantics_of_accept_state
+          parentFuel parentPad parentLog parentBits
+          (prefixSteps + leafSteps) hstate habstractTrue
+    · rcases
+          leaf_afterEnd_inactive_residual_rejects
+            leafPad hpad rest hrest parentLog log' hpop hzero with
+        ⟨leafSteps, cfg, hleaf, hhalt, hreject⟩
+      have hchildFalse :
+          CanonicalSATParserGlobalSpec.logParseCore
+              (rest.length + 1) log' rest = false := by
+        rw [logParseCore_zero_slots
+          (rest.length + 1) (by omega) log' rest hzero]
+        cases rest with
+        | nil => contradiction
+        | cons b bs => rfl
+      have habstractFalse :
+          CanonicalSATParserGlobalSpec.logParseCore
+              parentFuel parentLog parentBits = false := by
+        exact habstract.trans hchildFalse
+      refine ⟨prefixSteps + leafSteps, ?_, ?_⟩
+      · rw [MachineRunLemmas.run_add, hprefix, hleaf]
+        exact hhalt
+      · rw [MachineRunLemmas.run_add, hprefix, hleaf, habstractFalse]
+        simp [hreject]
+  · have hactive : activeSlots log' ≠ 0 := hzero
+    by_cases hrest : rest = []
+    · subst rest
+      rcases
+          leaf_afterEnd_active_exhausted_rejects
+            leafPad hpad parentLog log' hpop hactive with
+        ⟨leafSteps, right, hleaf⟩
+      have hrun :
+          parserMachine.run (prefixSteps + leafSteps)
+              (phaseConfig 4 parentPad parentBits parentLog) =
+            CanonicalSATParserLeafSourceProof.leafRejectConfig
+              leafPad right := by
+        rw [MachineRunLemmas.run_add, hprefix]
+        exact hleaf
+      have hstate :
+          (parserMachine.run (prefixSteps + leafSteps)
+            (phaseConfig 4 parentPad parentBits parentLog)).state =
+            (24 : Fin 25) := by
+        rw [hrun]
+        rfl
+      have hchildFalse :
+          CanonicalSATParserGlobalSpec.logParseCore 1 log' [] = false := by
+        exact logParseCore_active_empty 1 (by omega) log' hactive
+      have habstractFalse :
+          CanonicalSATParserGlobalSpec.logParseCore
+              parentFuel parentLog parentBits = false := by
+        exact habstract.trans hchildFalse
+      exact
+        phaseSemantics_of_reject_state
+          parentFuel parentPad parentLog parentBits
+          (prefixSteps + leafSteps) hstate habstractFalse
+    · rcases
+          leaf_afterEnd_roundtrip_any_nonempty_active
+            leafPad hpad rest hrest parentLog log' hpop hactive with
+        ⟨leafSteps, hleaf⟩
+      have hcombined :
+          ConfigRightBlankEq
+            (parserMachine.run (prefixSteps + leafSteps)
+              (phaseConfig 4 parentPad parentBits parentLog))
+            (phaseConfig 4 leafPad rest log') := by
+        rw [MachineRunLemmas.run_add, hprefix]
+        exact hleaf
+      exact
+        phaseSemantics_compose_rightBlank
+          parentFuel (rest.length + 1)
+          parentPad leafPad
+          parentLog log'
+          parentBits rest
+          (prefixSteps + leafSteps)
+          hcombined habstract
+          (hchild hactive hrest)
+
+
+
+/-- Global semantic simulation for every active parser phase, strengthened
+to all unread sources of length at most n.  This permits ordinary Nat
+induction while every successful canonical head strictly shortens the source.
+No runtime bound is used here. -/
+theorem phaseSemantics_active_up_to
+    (n : Nat) :
+    ∀ (bits : BitString) (log : SlotLog) (pad : Nat),
+      bits.length ≤ n →
+      activeSlots log ≠ 0 →
+      0 < pad →
+      PhaseSemantics (bits.length + 1) pad log bits := by
+  induction n with
+  | zero =>
+      intro bits log pad hlen hactive hpad
+      have hlen0 : bits.length = 0 := Nat.eq_zero_of_le_zero hlen
+      have hbits : bits = [] := List.length_eq_zero.mp hlen0
+      subst bits
+      exact
+        phaseSemantics_parseHead_none
+          0 pad log [] hactive (by rfl)
+  | succ n ih =>
+      intro bits log pad hlen hactive hpad
+      cases hparse : parseHead bits with
+      | none =>
+          exact
+            phaseSemantics_parseHead_none
+              bits.length pad log bits hactive hparse
+      | some parsed =>
+          rcases parsed with ⟨head, rest⟩
+          have hlt : rest.length < bits.length :=
+            parseHead_rest_length_lt hparse
+          have hrestle : rest.length ≤ n := by
+            omega
+          have hshape : bits = head.encode ++ rest :=
+            parseHead_inverse bits head rest hparse
+          cases head with
+          | input i =>
+              rcases popSlot_exists_of_active log hactive with
+                ⟨log', hpop⟩
+              have habstract :=
+                logParseCore_input_step_stable
+                  bits rest log log' i hactive hparse hpop
+              have hprefix :
+                  parserMachine.run
+                      (CanonicalSATParserPhaseMacroProof.headWorkFuel
+                        (.input i) rest.length log.length)
+                      (phaseConfig 4 pad bits log) =
+                    CanonicalSATParserWorkScanProof.afterEndMoveLeft 13
+                      (none :: rest.reverse.map some ++
+                        List.replicate
+                          (pad + (Head.encode (.input i)).length)
+                          (none : Option Bool))
+                      log none := by
+                rw [hshape]
+                exact
+                  CanonicalSATParserPhaseMacroProof.input_head_to_pop_search
+                    pad i rest log
+              refine
+                phaseSemantics_leaf_from_pop
+                  (parentFuel := bits.length + 1)
+                  (parentPad := pad)
+                  (leafPad := pad + (Head.encode (.input i)).length)
+                  (prefixSteps :=
+                    CanonicalSATParserPhaseMacroProof.headWorkFuel
+                      (.input i) rest.length log.length)
+                  (parentLog := log)
+                  (log' := log')
+                  (parentBits := bits)
+                  (rest := rest)
+                  (by omega) hpop hprefix habstract ?_
+              intro hactive' hrest
+              exact
+                ih rest log'
+                  (pad + (Head.encode (.input i)).length)
+                  hrestle hactive' (by omega)
+          | const b =>
+              rcases popSlot_exists_of_active log hactive with
+                ⟨log', hpop⟩
+              have habstract :=
+                logParseCore_const_step_stable
+                  bits rest log log' b hactive hparse hpop
+              have hprefix :
+                  parserMachine.run
+                      (CanonicalSATParserPhaseMacroProof.headWorkFuel
+                        (.const b) rest.length log.length)
+                      (phaseConfig 4 pad bits log) =
+                    CanonicalSATParserWorkScanProof.afterEndMoveLeft 13
+                      (none :: rest.reverse.map some ++
+                        List.replicate
+                          (pad + (Head.encode (.const b)).length)
+                          (none : Option Bool))
+                      log none := by
+                rw [hshape]
+                exact
+                  CanonicalSATParserPhaseMacroProof.const_head_to_pop_search
+                    pad b rest log
+              refine
+                phaseSemantics_leaf_from_pop
+                  (parentFuel := bits.length + 1)
+                  (parentPad := pad)
+                  (leafPad := pad + (Head.encode (.const b)).length)
+                  (prefixSteps :=
+                    CanonicalSATParserPhaseMacroProof.headWorkFuel
+                      (.const b) rest.length log.length)
+                  (parentLog := log)
+                  (log' := log')
+                  (parentBits := bits)
+                  (rest := rest)
+                  (by omega) hpop hprefix habstract ?_
+              intro hactive' hrest
+              exact
+                ih rest log'
+                  (pad + (Head.encode (.const b)).length)
+                  hrestle hactive' (by omega)
+          | not =>
+              have habstract :=
+                logParseCore_not_step_stable
+                  bits rest log hactive hparse
+              have hprefix :
+                  parserMachine.run (Head.encode .not).length
+                      (phaseConfig 4 pad bits log) =
+                    phaseConfig 4
+                      (pad + (Head.encode .not).length) rest log := by
+                rw [hshape]
+                exact
+                  CanonicalSATParserPhaseMacroProof.not_head_roundtrip
+                    pad rest log
+              have hchild :
+                  PhaseSemantics (rest.length + 1)
+                    (pad + (Head.encode .not).length) log rest :=
+                ih rest log
+                  (pad + (Head.encode .not).length)
+                  hrestle hactive (by omega)
+              exact
+                phaseSemantics_compose_exact
+                  (bits.length + 1) (rest.length + 1)
+                  pad (pad + (Head.encode .not).length)
+                  log log bits rest
+                  (Head.encode .not).length
+                  hprefix habstract hchild
+          | and =>
+              have habstract :=
+                logParseCore_and_step_stable
+                  bits rest log hactive hparse
+              by_cases hrest : rest = []
+              · subst rest
+                have hrun :
+                    parserMachine.run
+                        (CanonicalSATParserPhaseMacroProof.headWorkFuel
+                            Head.and 0 log.length +
+                          (log.length + 2))
+                        (phaseConfig 4 pad bits log) =
+                      CanonicalSATParserLeafSourceProof.leafRejectConfig
+                        (pad + (Head.encode .and).length)
+                        ((pushSlot log).map some) := by
+                  rw [hshape]
+                  simpa using
+                    CanonicalSATParserBinaryHeadProof.and_head_exhausted_rejects
+                      pad hpad log
+                have hstate :
+                    (parserMachine.run
+                        (CanonicalSATParserPhaseMacroProof.headWorkFuel
+                            Head.and 0 log.length +
+                          (log.length + 2))
+                        (phaseConfig 4 pad bits log)).state =
+                      (24 : Fin 25) := by
+                  rw [hrun]
+                  rfl
+                have hpush : activeSlots (pushSlot log) ≠ 0 := by
+                  rw [activeSlots_pushSlot]
+                  omega
+                have hchildFalse :
+                    CanonicalSATParserGlobalSpec.logParseCore
+                        1 (pushSlot log) [] = false :=
+                  logParseCore_active_empty 1 (by omega)
+                    (pushSlot log) hpush
+                have habstractFalse :
+                    CanonicalSATParserGlobalSpec.logParseCore
+                        (bits.length + 1) log bits = false := by
+                  exact habstract.trans hchildFalse
+                exact
+                  phaseSemantics_of_reject_state
+                    (bits.length + 1) pad log bits
+                    (CanonicalSATParserPhaseMacroProof.headWorkFuel
+                        Head.and 0 log.length +
+                      (log.length + 2))
+                    hstate habstractFalse
+              · have hpush : activeSlots (pushSlot log) ≠ 0 := by
+                  rw [activeSlots_pushSlot]
+                  omega
+                rcases
+                    and_head_roundtrip_any_nonempty
+                      pad hpad rest hrest log with
+                  ⟨prefixSteps, hprefix⟩
+                have hchild :
+                    PhaseSemantics (rest.length + 1)
+                      (pad + (Head.encode .and).length)
+                      (pushSlot log) rest :=
+                  ih rest (pushSlot log)
+                    (pad + (Head.encode .and).length)
+                    hrestle hpush (by omega)
+                exact
+                  phaseSemantics_compose_exact
+                    (bits.length + 1) (rest.length + 1)
+                    pad (pad + (Head.encode .and).length)
+                    log (pushSlot log)
+                    bits rest
+                    prefixSteps
+                    (by
+                      rw [hshape]
+                      exact hprefix)
+                    habstract hchild
+          | or =>
+              have habstract :=
+                logParseCore_or_step_stable
+                  bits rest log hactive hparse
+              by_cases hrest : rest = []
+              · subst rest
+                have hrun :
+                    parserMachine.run
+                        (CanonicalSATParserPhaseMacroProof.headWorkFuel
+                            Head.or 0 log.length +
+                          (log.length + 2))
+                        (phaseConfig 4 pad bits log) =
+                      CanonicalSATParserLeafSourceProof.leafRejectConfig
+                        (pad + (Head.encode .or).length)
+                        ((pushSlot log).map some) := by
+                  rw [hshape]
+                  simpa using
+                    CanonicalSATParserBinaryHeadProof.or_head_exhausted_rejects
+                      pad hpad log
+                have hstate :
+                    (parserMachine.run
+                        (CanonicalSATParserPhaseMacroProof.headWorkFuel
+                            Head.or 0 log.length +
+                          (log.length + 2))
+                        (phaseConfig 4 pad bits log)).state =
+                      (24 : Fin 25) := by
+                  rw [hrun]
+                  rfl
+                have hpush : activeSlots (pushSlot log) ≠ 0 := by
+                  rw [activeSlots_pushSlot]
+                  omega
+                have hchildFalse :
+                    CanonicalSATParserGlobalSpec.logParseCore
+                        1 (pushSlot log) [] = false :=
+                  logParseCore_active_empty 1 (by omega)
+                    (pushSlot log) hpush
+                have habstractFalse :
+                    CanonicalSATParserGlobalSpec.logParseCore
+                        (bits.length + 1) log bits = false := by
+                  exact habstract.trans hchildFalse
+                exact
+                  phaseSemantics_of_reject_state
+                    (bits.length + 1) pad log bits
+                    (CanonicalSATParserPhaseMacroProof.headWorkFuel
+                        Head.or 0 log.length +
+                      (log.length + 2))
+                    hstate habstractFalse
+              · have hpush : activeSlots (pushSlot log) ≠ 0 := by
+                  rw [activeSlots_pushSlot]
+                  omega
+                rcases
+                    or_head_roundtrip_any_nonempty
+                      pad hpad rest hrest log with
+                  ⟨prefixSteps, hprefix⟩
+                have hchild :
+                    PhaseSemantics (rest.length + 1)
+                      (pad + (Head.encode .or).length)
+                      (pushSlot log) rest :=
+                  ih rest (pushSlot log)
+                    (pad + (Head.encode .or).length)
+                    hrestle hpush (by omega)
+                exact
+                  phaseSemantics_compose_exact
+                    (bits.length + 1) (rest.length + 1)
+                    pad (pad + (Head.encode .or).length)
+                    log (pushSlot log)
+                    bits rest
+                    prefixSteps
+                    (by
+                      rw [hshape]
+                      exact hprefix)
+                    habstract hchild
+
+/-- The active-phase theorem specialized to the exact source length. -/
+theorem phaseSemantics_active
+    (bits : BitString)
+    (log : SlotLog)
+    (pad : Nat)
+    (hactive : activeSlots log ≠ 0)
+    (hpad : 0 < pad) :
+    PhaseSemantics (bits.length + 1) pad log bits :=
+  phaseSemantics_active_up_to bits.length
+    bits log pad (by omega) hactive hpad
+
 #print axioms MCore.Real.P01GlobalParserSimulation.phaseSemantics_of_reject_state
 #print axioms MCore.Real.P01GlobalParserSimulation.phaseSemantics_of_accept_state
 #print axioms MCore.Real.P01GlobalParserSimulation.phaseSemantics_parseHead_none
