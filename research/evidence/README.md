@@ -81,3 +81,68 @@ Absent such a theorem, classification remains RESEARCH_ONLY.
 - transfer_status
 - proof_credit
 - notes
+
+
+## M-Core first indeterminate constant (conditional lane)
+
+The current conditional M-Core lane designates a first indeterminate constant
+`I₀`, intended to correspond to the project's `0/0` state and to the
+historical fingerprint `phi_11dd4ff2`. In the present repository HEAD there is
+no concrete Lean declaration named `phi_11dd4ff2`, so this identification is
+carried as explicit conditional data rather than asserted as an existing code.
+
+The semantic bottom state is represented by `c.eval 0 = ⊥ : Part Nat`. The
+bounded evaluator `c.evaln fuel 0 : Option Nat` is kept separate: if semantic
+evaluation is bottom, `evaln_sound` prevents any finite fuel from producing a
+value. Therefore the M-Core L'Hospital rule is not encoded as
+`⊥ -> eventually some v`; it is an explicit hypothesis package whose
+substantive field is the bounded diagonal witness producer required by P02.
+
+Current fail-closed status:
+
+- `MCORE_LHOSPITAL: ASSUMED / UNPROVED`
+- `FINAL_EXTERNAL: CONDITIONAL [MCoreLHospitalBound]`
+- `FINAL_PROOF: NOT_UNCONDITIONAL`
+
+The intended M-Core interpretation is that the remaining indeterminate forms
+are reduced to the first indeterminate constant `I₀`. That reduction is not
+yet a theorem in this HEAD and must be formalized separately before it can be
+used as an unconditional dependency.
+
+
+### Canonical symbolic indeterminate
+
+The M-Core symbolic indeterminate sector now has a canonical constructor
+`MIndeterminate.phi`. The first indeterminate constant is defined by
+`I₀ = phi`, with ASCII alias `I0`. This is the symbolic M-Core
+representation of the project's `0/0` indeterminate state.
+
+A separate `IndeterminateCodeRealization` structure is required to connect
+that symbol to a concrete `Nat.Partrec.Code` whose semantic evaluation is
+bottom. This keeps the symbolic constant distinct from Mathlib's computation
+semantics and prevents an unproved code realization from being silently
+assumed.
+
+
+### Provenance and lane disposition
+
+Author: **Shanti Draconis**  
+ORCID: **0009-0006-6874-3910**
+
+Historical workflow references:
+- `P02-EXACT-COMPILER` run `35907803395`: GitHub conclusion `failure`.
+- `P02-BOUNDED-LANE` run `35907803222`: GitHub conclusion `failure`.
+
+M-Core project classification:
+- exact compiler route: `FALSIFIED_BY_DESIGN`
+- intended historical label: `REFUTED_BY_PROOF @ 11dd4ff2 (I₀)`
+- kernel status of that label in this HEAD: `NOT_KERNEL_MATERIALIZED_IN_THIS_HEAD`
+- bounded lane historical run `35907803222`: **not GREEN evidence**
+
+The final external lane remains:
+`FINAL_EXTERNAL: CONDITIONAL [MCoreLHospitalBound]`
+`FINAL_PROOF: NOT_UNCONDITIONAL`
+
+This separation is intentional: workflow failure metadata is not promoted to
+a Lean theorem of `False` unless the corresponding theorem is present and
+kernel-checks successfully.
