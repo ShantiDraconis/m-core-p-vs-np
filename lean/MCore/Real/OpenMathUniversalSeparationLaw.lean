@@ -52,12 +52,13 @@ structure RepelAndPull (F : ℝ → ℝ) (mid : ℝ) where
   strict_contraction_outside :
     ∀ x ∈ Set.Icc (0 : ℝ) 1, x ≠ mid → |F x - mid| < |x - mid|
 
-def midpoint : ℝ := 1 / 2
+noncomputable def midpoint : ℝ := 1 / 2
 
-def midpointMap (x : ℝ) : ℝ := (x + midpoint) / 2
+noncomputable def midpointMap (x : ℝ) : ℝ := (x + midpoint) / 2
 
 theorem midpointMap_sub_midpoint (x : ℝ) :
     midpointMap x - midpoint = (x - midpoint) / 2 := by
+  unfold midpointMap midpoint
   ring
 
 theorem midpointMap_contraction :
@@ -69,10 +70,17 @@ theorem midpointMap_contraction :
       maps_interval := ?_
       fixes_mid := ?_ }
   · intro a b
-    simp [midpointMap, midpoint]
-    rw [show (a + 1 / 2) / 2 - (b + 1 / 2) / 2 = (a - b) / 2 by ring]
-    rw [abs_div]
-    norm_num
+    calc
+      |midpointMap a - midpointMap b|
+          = |(a - b) / 2| := by
+              congr 1
+              unfold midpointMap midpoint
+              ring
+      _ = |a - b| / 2 := by
+            rw [abs_div]
+            norm_num
+      _ = (1 / 2 : ℝ) * |a - b| := by ring
+      _ ≤ (1 / 2 : ℝ) * |a - b| := le_rfl
   · intro x hx
     rcases hx with ⟨hx0, hx1⟩
     constructor
@@ -94,18 +102,16 @@ theorem midpointMap_repelPull :
   · norm_num [midpointMap, midpoint]
   · intro x hx
     rw [midpointMap_sub_midpoint]
-    have hne : x - midpoint ≠ 0 := sub_ne_zero.mpr hx
-    positivity
+    exact abs_pos.mpr (div_ne_zero (sub_ne_zero.mpr hx) (by norm_num))
   · intro x _
     rw [midpointMap_sub_midpoint]
     rw [abs_div]
     norm_num
   · intro x _ hx
-    rw [midpointMap_sub_midpoint]
-    rw [abs_div]
+    rw [midpointMap_sub_midpoint, abs_div]
     have hpos : 0 < |x - midpoint| := abs_pos.mpr (sub_ne_zero.mpr hx)
     norm_num
-    linarith
+    simpa using (half_lt_self hpos)
 
 structure RatioTendsToOne (x y : ℕ → ℝ) : Prop where
   ratio_tends_one : Tendsto (fun n => y n / x n) atTop (𝓝 1)
@@ -117,7 +123,8 @@ def ratioLaw : RatioTendsToOne ratioX ratioY where
   ratio_tends_one := by
     have hEq : (fun n : ℕ => ratioY n / ratioX n) = fun _ => (1 : ℝ) := by
       funext n
-      simp [ratioX, ratioY]
+      have hne : (n : ℝ) + 1 ≠ 0 := by positivity
+      simp [ratioX, ratioY, hne]
     rw [hEq]
     exact tendsto_const_nhds
 
@@ -146,16 +153,46 @@ def universalLaw_to_separation
   L.separation
 
 noncomputable def UniversalSeparationLaw.toTerminalLaw
-    (L : UniversalSeparationLaw) : TotalCandidateSeparationLaw where
-  witness := fun M =>
-    if h : DeclaredClockTotal M then
-      Classical.choose (L.separation M h)
-    else
-      []
-  separates := by
-    intro M hTotal
-    simp only [dif_pos hTotal]
-    exact Classical.choose_spec (L.separation M hTotal)
+    (L : UniversalSeparationLaw) : TotalCandidateSeparationLaw := by
+  classical
+  refine
+    { witness := fun M =>
+        if h : DeclaredClockTotal M then
+          Classical.choose (L.separation M h)
+        else
+          []
+      separates := ?_ }
+  intro M hTotal
+  simp only [dif_pos hTotal]
+  exact Classical.choose_spec (L.separation M hTotal)
+
+
+/-- Converse firewall: once T5F itself is supplied, every geometric/asymptotic
+    field of UniversalSeparationLaw is already constructible.  Hence the
+    structure is not a weaker producer; its only open mathematical content is
+    exactly T5FCore. -/
+noncomputable def universalLawOfT5F
+    (h : T5FCore) : UniversalSeparationLaw where
+  mid := midpoint
+  mid_mem := by norm_num [midpoint]
+  F := midpointMap
+  q := 1 / 2
+  contraction := midpointMap_contraction
+  repelPull := midpointMap_repelPull
+  begin_closed := closedBegin_isClosed
+  mid_closed := closedMid_isClosed midpoint
+  end_closed := closedEnd_isClosed
+  interval_closed := closedInterval_isClosed
+  ratio := ratioLaw
+  separation := h
+
+theorem universalLaw_iff_t5F :
+    Nonempty UniversalSeparationLaw ↔ T5FCore := by
+  constructor
+  · rintro ⟨L⟩
+    exact L.separation
+  · intro h
+    exact ⟨universalLawOfT5F h⟩
 
 /-- Safe promotion: a law that actually carries the universal separation proof
 closes the existing fail-closed terminal gap. -/
@@ -185,6 +222,7 @@ theorem semanticDiagonal_fixedPoint_gives_mismatch
 #print axioms MCore.Real.OpenMathUniversalSeparationLaw.midpointMap_contraction
 #print axioms MCore.Real.OpenMathUniversalSeparationLaw.midpointMap_repelPull
 #print axioms MCore.Real.OpenMathUniversalSeparationLaw.ratioLaw
+#print axioms MCore.Real.OpenMathUniversalSeparationLaw.universalLaw_iff_t5F
 #print axioms MCore.Real.OpenMathUniversalSeparationLaw.universalLaw_closes_t5F
 #print axioms MCore.Real.OpenMathUniversalSeparationLaw.diagonalCompiler_closes_t5F
 
