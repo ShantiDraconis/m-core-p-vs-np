@@ -1,0 +1,353 @@
+{
+  "schema": "claim-frontier-7/v1",
+  "branch": "atk/pnp-cook-levin-material-mincut-20261001",
+  "generated_from": "source inspection and source-bound evidence only; no lake build executed",
+  "global": {
+    "green": false,
+    "build": "UNVERIFIED",
+    "static_forbidden_scan": "axiom=0 sorry=0 admit=0 opaque=0 on newly added/updated P01-P06 architecture evidence files (static source scan only)",
+    "open_problem_green_count": 0,
+    "note": "RED means the terminal endpoint is not certified. Existing CLOSED_BASE/CLOSED_BRIDGE evidence remains preserved and is not reopened.",
+    "green_gate": "FAIL_CLOSED_RED",
+    "research_claim_boundary": [
+      "Do not mark GREEN from architectural reduction alone.",
+      "Do not infer R_M injectivity from a non-involution statement.",
+      "Do not treat trivial inhabitation of legacy Yang-Mills interfaces as physical reflection positivity or a physical transfer theorem.",
+      "Do not treat a bounded zeta-zero window type as finite/effectively enumerable without a separate theorem.",
+      "Do not treat source-bound external evidence as a local Lean proof.",
+      "Do not collapse BSD to universal equality over arbitrary BSDArithmeticAnalyticData; the canonical counteraudit requires realizable elliptic-curve binding and a refined formula on the same domain."
+    ],
+    "green_definition": "terminal endpoint inhabited + required local/external bridges discharged + build/audit verified",
+    "independent_open_frontiers": 6,
+    "open_frontier_registry_commit": "8d7e30414b38d5adbeb45d0323b5474eca77076a",
+    "claim_boundary": {
+      "commit": "eb0b3a728d96077b7725df2bfc3af28464998953",
+      "theorem": "MCore.Real.SevenLaneClaimBoundary.frontier_claim_not_solution_claim",
+      "real_frontier_bound_count_theorem": "MCore.Real.SevenLaneClaimBoundary.five_open_lanes_have_real_frontier_bound",
+      "local_green_open_lane_count_theorem": "MCore.Real.SevenLaneClaimBoundary.no_open_lane_claims_local_green"
+    },
+    "mcore_integration_commit": "2ecabe88ce0583e3aa261182e8dad0786bb9749c",
+    "structural_red_cleanup": {
+      "state": "SOURCE_UPDATED_BUILD_UNVERIFIED",
+      "static_scan": "axiom=0 sorry=0 admit=0 opaque=0 on MaterialFrontierStatus + GreenCertificate + SevenLaneGreenGate",
+      "remaining_red": "material frontier / terminal endpoint only"
+    },
+    "static_scan": {
+      "proof_holes": {
+        "sorry": 0,
+        "admit": 0,
+        "note": "GitHub repository search found no Lean proof-hole tokens sorry/admit in the current branch targets; prior broad text scans produced false positives from comments/prose."
+      },
+      "declaration_scan": {
+        "axiom": "requires token-aware declaration scan; do not count #print axioms or prose",
+        "opaque": "requires token-aware declaration scan; do not count prose mentioning opaque"
+      }
+    },
+    "red_reason": "P01-P06 structural/source RED duplication is cleaned. Remaining RED is genuine: material frontier open, terminal theorem absent, and full build unverified. A Bool status or alias cannot promote GREEN.",
+    "structural_status": {
+      "state": "SOURCE_CLEAN_BUILD_UNVERIFIED",
+      "certificate_templates": "P01-P06 contain placeholder-free RED certificates",
+      "terminal_telemetry": "terminal_endpoint_closed=false",
+      "positive_terminal_certificate": "ABSENT",
+      "required_symbol": "terminal_endpoint_certified",
+      "consequence": "GREEN=false remains mandatory"
+    },
+    "material_producer_policy": {
+      "commit": "8d619c37cd5d2fe3af2e2b6c75a9ca2891243cf9",
+      "rule": "Alias/re-export/abbrev of an OPEN frontier is never a material producer.",
+      "required_chain": "NewMath concrete producer -> material_producer_closes_frontier -> terminal_endpoint_certified",
+      "current_state": "P01-P06 remain RED until this chain exists without axiom/sorry/admit/opaque."
+    },
+    "status": "RED"
+  },
+  "P01_Riemann": {
+    "closedBase": {
+      "count": 3,
+      "state": "LOCAL_SOURCE_CLOSED_BUILD_UNVERIFIED",
+      "files": [
+        {
+          "name": "ZetaAnalytic",
+          "commit": "857724f66cc1cc688ae8ecf3aca21a272b1451b1"
+        },
+        {
+          "name": "ZetaFunctionalEquation",
+          "commit": "67c594b68e80945fb54f371d5f523be73da36933"
+        },
+        {
+          "name": "ZetaEulerProduct",
+          "commit": "6404463249d03eb77f4a367bceda796c068ce150"
+        }
+      ]
+    },
+    "sourceMiddle": {
+      "count": 1,
+      "state": "TYPE_DEFINED_FINITE_WINDOW_NOT_YET_FINITE_ENUMERATION_THEOREM",
+      "file": {
+        "name": "BoundedZeroCandidate",
+        "commit": "90e9873ce6725c499d897326d1395d92c93da672"
+      }
+    },
+    "closedBridge": {
+      "count": 1,
+      "state": "SOURCE_BOUND_EXTERNAL_CLOSED_BUILD_UNVERIFIED",
+      "canonical_source": {
+        "repo": "ShantiDraconis/m-core-riemann",
+        "ref": "d6a291b4563f9021f74ab63cc983d44f079472da"
+      },
+      "name": "FiniteSpanToDNLimit"
+    },
+    "openBridge": {
+      "name": "FiniteSpanApproximatesChi concreteGeneratorFamily",
+      "state": "REAL_SOURCE_BOUND_FRONTIER",
+      "equivalent": "DNLimit = 0"
+    },
+    "materialGaps": 1,
+    "green": false,
+    "build": "UNVERIFIED",
+    "architecture_commit": "6711dd738cabb48e6f89886db12b1f805f401a1d",
+    "audit_commit": "5aa493aab794f5088ec276f1689189ccfdb755ef",
+    "frontier_status_commit": "21b5a02b35fc92ea1b9ac9847b5be2964702c62f",
+    "green_certificate_commit": "4071f8f0750efd30b721957544834c728502ece2",
+    "red_reason": "material frontier and terminal endpoint remain uncertified; structural RED duplication removed",
+    "structuralAudit": "SOURCE_CLEAN_BUILD_UNVERIFIED",
+    "terminalCertificate": "ABSENT: terminal_endpoint_certified",
+    "status": "RED",
+    "green_gate": "RED_TERMINAL_NOT_CERTIFIED"
+  },
+  "P02_YangMills": {
+    "closedBase": {
+      "count": 4,
+      "state": "SOURCE_BOUND_EXTERNAL_CLOSED_BUILD_UNVERIFIED",
+      "canonical_source": {
+        "repo": "ShantiDraconis/m-core-yang-mills",
+        "ref": "cd4bbfd348b607bd24ed0c6d605207b764286f58"
+      },
+      "files": [
+        {
+          "name": "ReflectionPositivityInterfaceTrivial",
+          "commit": "33c28ae312037895a5c55d349b552fea3ec24a64"
+        },
+        {
+          "name": "PositiveTransferInterfaceTrivial",
+          "commit": "eebd47fe7ff31924cf757307902a5866326ac9e1"
+        },
+        {
+          "name": "A1FrontierReduction",
+          "commit": "53b9a2c7b80c622bb073dc0e451a222a3261dc0a"
+        },
+        {
+          "name": "B6IsUniqueBlockingNode",
+          "commit": "92641c5be33eb28dc8691a400b87d4905555a5b2"
+        }
+      ]
+    },
+    "closedBridge": {
+      "count": 1,
+      "state": "SOURCE_BOUND_EXTERNAL_CLOSED_BUILD_UNVERIFIED",
+      "file": {
+        "name": "B60ToMassGap",
+        "commit": "1a1b45a125619d4eb45d8fd340fee4667ddb1c5e"
+      }
+    },
+    "sourceMiddle": {
+      "count": 0,
+      "state": "EMPTY"
+    },
+    "openBridge": {
+      "name": "B60ConcretePhysicalAdapter",
+      "state": "REAL_FRONTIER_IN_CANONICAL_SOURCE_NOT_YET_DECOMPOSED_TO_UNIQUE_PIVOT"
+    },
+    "materialGaps": 1,
+    "green": false,
+    "build": "UNVERIFIED",
+    "architecture_commit": "db2b8d1b3ae533ec7572d1c24e927c30cd866f9b",
+    "audit_commit": "dd79326cc4c3760c484da5f1adcd6f130566ae59",
+    "frontier_status_commit": "5433a0688883b03c1ef6c7daf61113e4bd9a248d",
+    "green_certificate_commit": "9f3aac3f5c675cd56a5d4f860711ac2a1c28b4a1",
+    "red_reason": "material frontier and terminal endpoint remain uncertified; structural RED duplication removed",
+    "structuralAudit": "SOURCE_CLEAN_BUILD_UNVERIFIED",
+    "terminalCertificate": "ABSENT: terminal_endpoint_certified",
+    "status": "RED",
+    "green_gate": "RED_TERMINAL_NOT_CERTIFIED"
+  },
+  "P03_PvsNP": {
+    "state": "REAL_ARCHITECTURE_BOUND",
+    "openBridge": "Nonempty CompleteRouteBInhabitant",
+    "components": [
+      "BoundedSourceUnique",
+      "UniformDecoderEffective",
+      "StrictRangeGrowth",
+      "DepthParityCertificate"
+    ],
+    "materialGaps": 1,
+    "green": false,
+    "build": "UNVERIFIED",
+    "complete_route_b_commit": "8efb917c1f5939b1a94a850ff0c6905ad61fc4e3",
+    "architecture_commit": "5b218e4513f02939f5863df8e0224856be1e7cf6",
+    "audit_commit": "641531d189eb925646ea2dd7e268926d79b73491",
+    "frontier_status_commit": "23672956d50d6e6486bd86f06292bd4310b233b1",
+    "green_certificate_commit": "b6893342e69e3e75898164b479dd449e56a9aa2f",
+    "red_reason": "material frontier and terminal endpoint remain uncertified; structural RED duplication removed",
+    "structuralAudit": "SOURCE_CLEAN_BUILD_UNVERIFIED",
+    "terminalCertificate": "ABSENT: terminal_endpoint_certified",
+    "status": "RED",
+    "green_gate": "RED_TERMINAL_NOT_CERTIFIED"
+  },
+  "P04_NavierStokes": {
+    "state": "REAL_FRONTIER_BOUND",
+    "closedBase": {
+      "count": 4,
+      "state": "SOURCE_BOUND_EXTERNAL_CLOSED_BUILD_UNVERIFIED",
+      "canonical_source": {
+        "repo": "ShantiDraconis/navier-stokes-critical-barrier-audit",
+        "ref": "df808543535d34d4e8c46096b3455d76b0151fa2"
+      },
+      "items": [
+        "ProducerANonnegative",
+        "EnergyCompatibleResidual",
+        "SignedGainNontriviality",
+        "SignedGainCoreEquivalence"
+      ]
+    },
+    "closedBridge": {
+      "count": 2,
+      "state": "SOURCE_BOUND_EXTERNAL_CLOSED_BUILD_UNVERIFIED",
+      "items": [
+        "CoreToCertificate",
+        "SignedGainToDifferential"
+      ]
+    },
+    "sourceMiddle": {
+      "count": 0,
+      "state": "EMPTY"
+    },
+    "openBridge": {
+      "name": "ActualNSToSignedGainCore",
+      "state": "REAL_SOURCE_BOUND_FRONTIER"
+    },
+    "materialGaps": 1,
+    "green": false,
+    "build": "UNVERIFIED",
+    "architecture_commit": "f0ce17a5",
+    "audit_commit": "ca49d938",
+    "frontier_status_commit": "151e5927a7b33fe8beb0442c000c067a45f9fda7",
+    "green_certificate_commit": "03b643c7f8a1c5056203e385cbf249d7d3614631",
+    "red_reason": "material frontier and terminal endpoint remain uncertified; structural RED duplication removed",
+    "structuralAudit": "SOURCE_CLEAN_BUILD_UNVERIFIED",
+    "terminalCertificate": "ABSENT: terminal_endpoint_certified",
+    "status": "RED",
+    "green_gate": "RED_TERMINAL_NOT_CERTIFIED"
+  },
+  "P05_Hodge": {
+    "state": "REAL_FRONTIER_BOUND",
+    "closedBase": {
+      "count": 4,
+      "state": "SOURCE_BOUND_EXTERNAL_CLOSED_BUILD_UNVERIFIED",
+      "canonical_source": {
+        "repo": "ShantiDraconis/m-core-hodge",
+        "ref": "42eaf7d4d639871f82eceb121ee525a6c4f30d84"
+      },
+      "items": [
+        "RationalHodgePointwiseReduction",
+        "HodgeDecompositionReduction",
+        "SemanticInterfaceCounteraudit",
+        "AlgebraicityFrontierStatus"
+      ]
+    },
+    "closedBridge": {
+      "count": 2,
+      "state": "SOURCE_BOUND_EXTERNAL_CLOSED_BUILD_UNVERIFIED",
+      "items": [
+        "H01ToPointwise",
+        "PointwiseToHodge"
+      ]
+    },
+    "sourceMiddle": {
+      "count": 0,
+      "state": "EMPTY"
+    },
+    "openBridge": {
+      "name": "ConcreteAlgebraicityPayload",
+      "state": "REAL_SOURCE_BOUND_FRONTIER",
+      "equivalent_regression_target": "TrivialQbarR2Payload"
+    },
+    "materialGaps": 1,
+    "green": false,
+    "build": "UNVERIFIED",
+    "architecture_commit": "d5f69759",
+    "audit_commit": "5c74d6a6",
+    "frontier_status_commit": "81cbdef9da76628a50117f2d199fae82693a60fd",
+    "green_certificate_commit": "5d4a477f737008fc204178bb60195cf71992da08",
+    "red_reason": "material frontier and terminal endpoint remain uncertified; structural RED duplication removed",
+    "structuralAudit": "SOURCE_CLEAN_BUILD_UNVERIFIED",
+    "terminalCertificate": "ABSENT: terminal_endpoint_certified",
+    "status": "RED",
+    "green_gate": "RED_TERMINAL_NOT_CERTIFIED"
+  },
+  "P06_BSD": {
+    "state": "REAL_FRONTIER_BOUND",
+    "closedBase": {
+      "count": 4,
+      "state": "SOURCE_BOUND_EXTERNAL_CLOSED_BUILD_UNVERIFIED",
+      "canonical_source": {
+        "repo": "ShantiDraconis/m-core-bsd",
+        "ref": "ed28a02170001a4afb0b3230e1bda238dcb5fa9f"
+      },
+      "items": [
+        "RankEqualityTwoDirections",
+        "ExternalInputClassification",
+        "AbstractTypeCounteraudit",
+        "OpenCoreFirewall"
+      ]
+    },
+    "closedBridge": {
+      "count": 2,
+      "state": "SOURCE_BOUND_EXTERNAL_CLOSED_BUILD_UNVERIFIED",
+      "items": [
+        "RankWitnessToOpenCore",
+        "RankPartToEquality"
+      ]
+    },
+    "sourceMiddle": {
+      "count": 0,
+      "state": "EMPTY"
+    },
+    "openBridge": {
+      "name": "RealizableBSDProducer",
+      "state": "REAL_SOURCE_BOUND_FRONTIER",
+      "target": "realizable elliptic-curve domain + universal rank equality + refined leading-coefficient identity on the same domain",
+      "firewall_ref": "c1e7b245726c4c65f5f9f878acefb86460746f4a",
+      "rejected_target": "∀ d : BSDArithmeticAnalyticData, BSDRankPart d",
+      "atomic_obligations": [
+        "universal analyticOrderAtOne = mordellWeilRank on a realizable elliptic-curve domain",
+        "refined leading-coefficient identity on the same realizable domain"
+      ],
+      "target_file_commit": "58eb58f9be23cb28541905986cc30eb76f402cf3"
+    },
+    "materialGaps": 1,
+    "green": false,
+    "build": "UNVERIFIED",
+    "architecture_commit": "b082d5bcd959a7bd5a1921f3ecaf2755b23cae6f",
+    "audit_commit": "fe28de72067b6c18fddf55fea47d99bf8236a57b",
+    "materialAtoms": 2,
+    "deduplicated": true,
+    "deleted_legacy_wrappers": [
+      "RankPartToRankEquality",
+      "NoFalseFinalCertificate",
+      "AbstractRankInterfaceCounteraudit",
+      "ExternalInputProvenance"
+    ],
+    "frontier_status_commit": "d09aa793e5306ea3f9012e264ad42aecc4b4ee37",
+    "green_certificate_commit": "b2f89924ae71950dd554985a78aee94adc6b2f92",
+    "red_reason": "material frontier and terminal endpoint remain uncertified; structural RED duplication removed",
+    "structuralAudit": "SOURCE_CLEAN_BUILD_UNVERIFIED",
+    "terminalCertificate": "ABSENT: terminal_endpoint_certified",
+    "status": "RED",
+    "green_gate": "RED_TERMINAL_NOT_CERTIFIED"
+  },
+  "P07_Poincare": {
+    "state": "HISTORICALLY_SOLVED_EXTERNALLY",
+    "green_scope": "not audited as a local proof in this branch",
+    "note": "Poincare was solved by Perelman; this manifest does not claim a local formal proof or a prize-eligible new result."
+  }
+}

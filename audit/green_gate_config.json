@@ -1,0 +1,207 @@
+{
+  "schema": "green-gate/v1",
+  "manifest": "audit/claim_manifest_7.json",
+  "build_command": [
+    "lake",
+    "build",
+    "MCore"
+  ],
+  "static_forbidden_regex": [
+    "^\\s*axiom\\b",
+    "^\\s*opaque\\b",
+    "^\\s*admit\\b",
+    "^\\s*sorry\\b",
+    "\\bby\\s+sorry\\b",
+    "\\bexact\\s+sorry\\b",
+    "\\busing\\s+sorry\\b"
+  ],
+  "globally_forbidden_frontier_names": [
+    "BoundedCycleUnique",
+    "BoundedShaUnique",
+    "BoundedGaugeUnique",
+    "BoundedFlowUnique",
+    "BoundedZeroUnique",
+    "ActualCurveToShaCore"
+  ],
+  "problems": {
+    "P01_Riemann": {
+      "directory": "lean/MCore/Real/P01_Riemann",
+      "architecture_audit": "lean/MCore/Real/P01_Riemann/ArchitectureAudit.lean",
+      "frozen_sources": [
+        {
+          "repo": "https://github.com/ShantiDraconis/m-core-riemann.git",
+          "ref": "d6a291b4563f9021f74ab63cc983d44f079472da"
+        }
+      ],
+      "required_terminal_symbols": [
+        "MCore.Real.P01_Riemann.GreenCertificate.terminal_endpoint_closed",
+        "MCore.Real.P01_Riemann.GreenCertificate.terminal_endpoint_certified"
+      ],
+      "required_bridge_markers": [
+        "FiniteSpanToDNLimit"
+      ],
+      "green_certificate": "lean/MCore/Real/P01_Riemann/GreenCertificate.lean",
+      "required_new_math_module": "lean/MCore/Real/P01_Riemann/NewMath/FiniteSpanProducer.lean",
+      "required_material_producer_symbol": "MCore.Real.P01_Riemann.NewMath.FiniteSpanProducer.material_producer",
+      "required_frontier_bridge_symbol": "MCore.Real.P01_Riemann.NewMath.FiniteSpanProducer.material_producer_closes_frontier"
+    },
+    "P02_YangMills": {
+      "directory": "lean/MCore/Real/P02_YangMills",
+      "architecture_audit": "lean/MCore/Real/P02_YangMills/ArchitectureAudit.lean",
+      "frozen_sources": [
+        {
+          "repo": "https://github.com/ShantiDraconis/m-core-yang-mills.git",
+          "ref": "cd4bbfd348b607bd24ed0c6d605207b764286f58"
+        }
+      ],
+      "required_terminal_symbols": [
+        "MCore.Real.P02_YangMills.GreenCertificate.terminal_endpoint_closed",
+        "MCore.Real.P02_YangMills.GreenCertificate.terminal_endpoint_certified"
+      ],
+      "required_bridge_markers": [
+        "B60ToMassGap",
+        "B60ConcretePhysicalAdapter"
+      ],
+      "green_certificate": "lean/MCore/Real/P02_YangMills/GreenCertificate.lean",
+      "required_new_math_module": "lean/MCore/Real/P02_YangMills/NewMath/B60PhysicalProducer.lean",
+      "required_material_producer_symbol": "MCore.Real.P02_YangMills.NewMath.B60PhysicalProducer.material_producer",
+      "required_frontier_bridge_symbol": "MCore.Real.P02_YangMills.NewMath.B60PhysicalProducer.material_producer_closes_frontier"
+    },
+    "P03_PvsNP": {
+      "directory": "lean/MCore/Real/P03",
+      "architecture_audit": "lean/MCore/Real/P03/ArchitectureAudit.lean",
+      "frozen_sources": [],
+      "required_terminal_symbols": [
+        "MCore.Real.P03.GreenCertificate.terminal_endpoint_closed",
+        "MCore.Real.P03.GreenCertificate.terminal_endpoint_certified"
+      ],
+      "required_bridge_markers": [
+        "CompleteRouteBInhabitant",
+        "completeRouteB_implies_existsPerfectFlip"
+      ],
+      "green_certificate": "lean/MCore/Real/P03/GreenCertificate.lean",
+      "required_new_math_module": "lean/MCore/Real/P03/NewMath/CompleteRouteBProducer.lean",
+      "required_material_producer_symbol": "MCore.Real.P03.NewMath.CompleteRouteBProducer.material_producer",
+      "required_frontier_bridge_symbol": "MCore.Real.P03.NewMath.CompleteRouteBProducer.material_producer_closes_frontier"
+    },
+    "P04_NavierStokes": {
+      "directory": "lean/MCore/Real/P04_NavierStokes",
+      "architecture_audit": "lean/MCore/Real/P04_NavierStokes/ArchitectureAudit.lean",
+      "frozen_sources": [
+        {
+          "repo": "https://github.com/ShantiDraconis/navier-stokes-critical-barrier-audit.git",
+          "ref": "df808543535d34d4e8c46096b3455d76b0151fa2"
+        }
+      ],
+      "required_terminal_symbols": [
+        "MCore.Real.P04_NavierStokes.GreenCertificate.terminal_endpoint_closed",
+        "MCore.Real.P04_NavierStokes.GreenCertificate.terminal_endpoint_certified"
+      ],
+      "required_bridge_markers": [
+        "ActualNSToSignedGainCore",
+        "CoreToCertificate",
+        "SignedGainToDifferential"
+      ],
+      "green_certificate": "lean/MCore/Real/P04_NavierStokes/GreenCertificate.lean",
+      "required_new_math_module": "lean/MCore/Real/P04_NavierStokes/NewMath/SignedGainCoreProducer.lean",
+      "required_material_producer_symbol": "MCore.Real.P04_NavierStokes.NewMath.SignedGainCoreProducer.material_producer",
+      "required_frontier_bridge_symbol": "MCore.Real.P04_NavierStokes.NewMath.SignedGainCoreProducer.material_producer_closes_frontier"
+    },
+    "P05_Hodge": {
+      "directory": "lean/MCore/Real/P05_Hodge",
+      "architecture_audit": "lean/MCore/Real/P05_Hodge/ArchitectureAudit.lean",
+      "frozen_sources": [
+        {
+          "repo": "https://github.com/ShantiDraconis/m-core-hodge.git",
+          "ref": "42eaf7d4d639871f82eceb121ee525a6c4f30d84"
+        }
+      ],
+      "required_terminal_symbols": [
+        "MCore.Real.P05_Hodge.GreenCertificate.terminal_endpoint_closed",
+        "MCore.Real.P05_Hodge.GreenCertificate.terminal_endpoint_certified"
+      ],
+      "required_bridge_markers": [
+        "ConcreteAlgebraicityPayload",
+        "H01ToPointwise",
+        "PointwiseToHodge"
+      ],
+      "green_certificate": "lean/MCore/Real/P05_Hodge/GreenCertificate.lean",
+      "required_new_math_module": "lean/MCore/Real/P05_Hodge/NewMath/ConcreteAlgebraicityProducer.lean",
+      "required_material_producer_symbol": "MCore.Real.P05_Hodge.NewMath.ConcreteAlgebraicityProducer.material_producer",
+      "required_frontier_bridge_symbol": "MCore.Real.P05_Hodge.NewMath.ConcreteAlgebraicityProducer.material_producer_closes_frontier"
+    },
+    "P06_BSD": {
+      "directory": "lean/MCore/Real/P06_BSD",
+      "architecture_audit": "lean/MCore/Real/P06_BSD/ArchitectureAudit.lean",
+      "frozen_sources": [
+        {
+          "repo": "https://github.com/ShantiDraconis/m-core-bsd.git",
+          "ref": "ed28a02170001a4afb0b3230e1bda238dcb5fa9f"
+        },
+        {
+          "repo": "https://github.com/ShantiDraconis/m-core-bsd.git",
+          "ref": "c1e7b245726c4c65f5f9f878acefb86460746f4a"
+        }
+      ],
+      "required_terminal_symbols": [
+        "MCore.Real.P06_BSD.GreenCertificate.terminal_endpoint_closed",
+        "MCore.Real.P06_BSD.GreenCertificate.terminal_endpoint_certified"
+      ],
+      "required_bridge_markers": [
+        "RealizableBSDProducer",
+        "RankWitnessToOpenCore",
+        "RankPartToEquality"
+      ],
+      "green_certificate": "lean/MCore/Real/P06_BSD/GreenCertificate.lean",
+      "required_new_math_module": "lean/MCore/Real/P06_BSD/NewMath/RealizableBSDProducer.lean",
+      "required_material_producer_symbol": "MCore.Real.P06_BSD.NewMath.RealizableBSDProducer.material_producer",
+      "required_frontier_bridge_symbol": "MCore.Real.P06_BSD.NewMath.RealizableBSDProducer.material_producer_closes_frontier"
+    }
+  },
+  "gate": "GREEN_GATE_FAIL_CLOSED",
+  "version": "fail-closed-green-gate-v5-genuine-producer-required",
+  "rules": [
+    "1. frozen refs correct and pinned",
+    "2. axiom declarations = 0",
+    "3. sorry proof terms = 0",
+    "4. admit proof terms = 0",
+    "5. opaque declarations = 0",
+    "6. no forbidden administrative frontier aliases",
+    "7. dedicated NewMath producer module exists",
+    "8. producer is a genuine construction, not an alias/re-export/abbrev of the frontier",
+    "9. material_producer_closes_frontier proves the real frontier from the concrete producer",
+    "10. terminal_endpoint_certified consumes the frontier closure and proves the actual endpoint",
+    "11. ArchitectureAudit.lean and lake build MCore pass",
+    "12. manifest records exact producer/frontier/terminal provenance before manual green=true promotion"
+  ],
+  "current_state": {
+    "P01-P06": {
+      "GREEN": false,
+      "BUILD": "UNVERIFIED",
+      "reason": "RED remains correct: no lane currently has the required genuine NewMath producer -> frontier -> terminal certified chain."
+    }
+  },
+  "promotion_contract": {
+    "telemetry_field": "terminal_endpoint_closed",
+    "telemetry_is_not_proof": true,
+    "required_positive_theorem": "terminal_endpoint_certified",
+    "theorem_requirement": "must be a theorem with no axiom/sorry/admit/opaque in its dependency tree and must consume the real frontier rather than an alias",
+    "automatic_promotion": false
+  },
+  "material_producer_policy": {
+    "alias_is_not_construction": true,
+    "reject_patterns": [
+      "axiom producer : Frontier",
+      "opaque producer : Frontier",
+      "def producer : Frontier := by sorry",
+      "def producer : Frontier := existingOpenFrontier",
+      "abbrev producer := Frontier"
+    ],
+    "require": [
+      "dedicated NewMath construction module",
+      "concrete producer object/theorem with axiom=0 sorry=0 admit=0 opaque=0",
+      "material_producer_closes_frontier theorem proving the real frontier from the producer",
+      "terminal_endpoint_certified theorem consuming that frontier closure"
+    ]
+  }
+}

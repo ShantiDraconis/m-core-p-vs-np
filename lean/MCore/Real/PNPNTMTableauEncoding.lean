@@ -589,6 +589,24 @@ theorem eval_ntmSetRightCell_nil_iff
   exact eval_ntmSetSymbolClauses_nil_iff
     sigma (ntmRightVar M x t 0 i) a
 
+theorem eval_ntmSetLeftCell_nil_iff_at
+    (M : PolyNTMCandidate) (x : BitString) (t s : Nat)
+    (sigma : Assignment) (i : Nat) (a : Option Bool) :
+    evalNTMCNF sigma (ntmSetLeftCell [] M x t s i a) = true <->
+      forall b : Option Bool,
+        sigma (ntmLeftVar M x t s i b) = decide (b = a) := by
+  exact eval_ntmSetSymbolClauses_nil_iff
+    sigma (ntmLeftVar M x t s i) a
+
+theorem eval_ntmSetRightCell_nil_iff_at
+    (M : PolyNTMCandidate) (x : BitString) (t s : Nat)
+    (sigma : Assignment) (i : Nat) (a : Option Bool) :
+    evalNTMCNF sigma (ntmSetRightCell [] M x t s i a) = true <->
+      forall b : Option Bool,
+        sigma (ntmRightVar M x t s i b) = decide (b = a) := by
+  exact eval_ntmSetSymbolClauses_nil_iff
+    sigma (ntmRightVar M x t s i) a
+
 theorem evalNTMCNF_flatMap_range
     (sigma : Assignment) (n : Nat) (f : Nat -> NTMCNF) :
     evalNTMCNF sigma ((List.range n).flatMap f) = true <->
@@ -2007,53 +2025,11 @@ theorem leftEffect_shiftedLeft_sat
   rcases entry with ⟨j, qNext, write, d⟩
   simp at hDir
   subst d
-  have h1 :=
-    (evalNTMCNF_append sigma
-      (ntmSetStateClauses [ntmNeg (ntmChoiceVar M x t s q a j)]
-        M t (s + 1) qNext)
-      (ntmCopySymbolClauses [ntmNeg (ntmChoiceVar M x t s q a j)]
-        (ntmLeftVar M x t s 0) (ntmHeadVar M t (s + 1)) ++
-       (List.range (ntmRadius x t - 1)).flatMap (fun k =>
-         ntmCopyLeftCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-           M x t s (k + 1) (s + 1) k) ++
-       ntmSetLeftCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-         M x t (s + 1) (ntmRadius x t - 1) M.machine.blank ++
-       ntmSetRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-         M x t (s + 1) 0 write ++
-       (List.range (ntmRadius x t - 1)).flatMap (fun k =>
-         ntmCopyRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-           M x t s k (s + 1) (k + 1)))).mp
-      (by simpa [ntmChoiceEffectCNF, ntmLeftEffectCNF, List.append_assoc] using hEff)
-  have h2 :=
-    (evalNTMCNF_append sigma
-      (ntmCopySymbolClauses [ntmNeg (ntmChoiceVar M x t s q a j)]
-        (ntmLeftVar M x t s 0) (ntmHeadVar M t (s + 1)))
-      ((List.range (ntmRadius x t - 1)).flatMap (fun k =>
-         ntmCopyLeftCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-           M x t s (k + 1) (s + 1) k) ++
-       ntmSetLeftCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-         M x t (s + 1) (ntmRadius x t - 1) M.machine.blank ++
-       ntmSetRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-         M x t (s + 1) 0 write ++
-       (List.range (ntmRadius x t - 1)).flatMap (fun k =>
-         ntmCopyRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-           M x t s k (s + 1) (k + 1)))).mp
-      (by simpa [List.append_assoc] using h1.2)
-  have h3 :=
-    (evalNTMCNF_append sigma
-      ((List.range (ntmRadius x t - 1)).flatMap (fun k =>
-         ntmCopyLeftCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-           M x t s (k + 1) (s + 1) k))
-      (ntmSetLeftCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-         M x t (s + 1) (ntmRadius x t - 1) M.machine.blank ++
-       ntmSetRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-         M x t (s + 1) 0 write ++
-       (List.range (ntmRadius x t - 1)).flatMap (fun k =>
-         ntmCopyRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-           M x t s k (s + 1) (k + 1)))).mp h2.2
+  simp [ntmChoiceEffectCNF, ntmLeftEffectCNF,
+    evalNTMCNF_append, List.append_assoc] at hEff
   exact (evalNTMCNF_flatMap_range sigma (ntmRadius x t - 1)
     (fun k => ntmCopyLeftCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-      M x t s (k + 1) (s + 1) k)).mp h3.1 i hi
+      M x t s (k + 1) (s + 1) k)).mp hEff.2.2.1 i hi
 
 theorem leftEffect_blankLeft_sat
     (M : PolyNTMCandidate) (x : BitString) (t s : Nat)
@@ -2070,7 +2046,7 @@ theorem leftEffect_blankLeft_sat
   subst d
   simp [ntmChoiceEffectCNF, ntmLeftEffectCNF,
     evalNTMCNF_append, List.append_assoc] at hEff
-  exact hEff.2.2.1
+  exact hEff.2.2.2.1
 
 theorem leftEffect_writeRight0_sat
     (M : PolyNTMCandidate) (x : BitString) (t s : Nat)
@@ -2087,7 +2063,7 @@ theorem leftEffect_writeRight0_sat
   subst d
   simp [ntmChoiceEffectCNF, ntmLeftEffectCNF,
     evalNTMCNF_append, List.append_assoc] at hEff
-  exact hEff.2.2.2.1
+  exact hEff.2.2.2.2.1
 
 
 theorem leftEffect_shiftedRight_sat
@@ -2105,65 +2081,11 @@ theorem leftEffect_shiftedRight_sat
   rcases entry with ⟨j, qNext, write, d⟩
   simp at hDir
   subst d
-  have h1 :=
-    (evalNTMCNF_append sigma
-      (ntmSetStateClauses [ntmNeg (ntmChoiceVar M x t s q a j)]
-        M t (s + 1) qNext)
-      (ntmCopySymbolClauses [ntmNeg (ntmChoiceVar M x t s q a j)]
-        (ntmLeftVar M x t s 0) (ntmHeadVar M t (s + 1)) ++
-       (List.range (ntmRadius x t - 1)).flatMap (fun k =>
-         ntmCopyLeftCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-           M x t s (k + 1) (s + 1) k) ++
-       ntmSetLeftCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-         M x t (s + 1) (ntmRadius x t - 1) M.machine.blank ++
-       ntmSetRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-         M x t (s + 1) 0 write ++
-       (List.range (ntmRadius x t - 1)).flatMap (fun k =>
-         ntmCopyRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-           M x t s k (s + 1) (k + 1)))).mp
-      (by simpa [ntmChoiceEffectCNF, ntmLeftEffectCNF, List.append_assoc] using hEff)
-  have h2 := (evalNTMCNF_append sigma
-      (ntmCopySymbolClauses [ntmNeg (ntmChoiceVar M x t s q a j)]
-        (ntmLeftVar M x t s 0) (ntmHeadVar M t (s + 1)))
-      ((List.range (ntmRadius x t - 1)).flatMap (fun k =>
-         ntmCopyLeftCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-           M x t s (k + 1) (s + 1) k) ++
-       ntmSetLeftCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-         M x t (s + 1) (ntmRadius x t - 1) M.machine.blank ++
-       ntmSetRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-         M x t (s + 1) 0 write ++
-       (List.range (ntmRadius x t - 1)).flatMap (fun k =>
-         ntmCopyRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-           M x t s k (s + 1) (k + 1)))).mp
-      (by simpa [List.append_assoc] using h1.2)
-  have h3 := (evalNTMCNF_append sigma
-      ((List.range (ntmRadius x t - 1)).flatMap (fun k =>
-         ntmCopyLeftCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-           M x t s (k + 1) (s + 1) k))
-      (ntmSetLeftCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-         M x t (s + 1) (ntmRadius x t - 1) M.machine.blank ++
-       ntmSetRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-         M x t (s + 1) 0 write ++
-       (List.range (ntmRadius x t - 1)).flatMap (fun k =>
-         ntmCopyRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-           M x t s k (s + 1) (k + 1)))).mp h2.2
-  have h4 := (evalNTMCNF_append sigma
-      (ntmSetLeftCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-        M x t (s + 1) (ntmRadius x t - 1) M.machine.blank)
-      (ntmSetRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-        M x t (s + 1) 0 write ++
-       (List.range (ntmRadius x t - 1)).flatMap (fun k =>
-         ntmCopyRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-           M x t s k (s + 1) (k + 1)))).mp h3.2
-  have h5 := (evalNTMCNF_append sigma
-      (ntmSetRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-        M x t (s + 1) 0 write)
-      ((List.range (ntmRadius x t - 1)).flatMap (fun k =>
-         ntmCopyRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-           M x t s k (s + 1) (k + 1)))).mp h4.2
+  simp [ntmChoiceEffectCNF, ntmLeftEffectCNF,
+    evalNTMCNF_append, List.append_assoc] at hEff
   exact (evalNTMCNF_flatMap_range sigma (ntmRadius x t - 1)
     (fun k => ntmCopyRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-      M x t s k (s + 1) (k + 1))).mp h5.2 i hi
+      M x t s k (s + 1) (k + 1))).mp hEff.2.2.2.2.2 i hi
 
 theorem rightEffect_writeLeft0_sat
     (M : PolyNTMCandidate) (x : BitString) (t s : Nat)
@@ -2180,7 +2102,7 @@ theorem rightEffect_writeLeft0_sat
   subst d
   simp [ntmChoiceEffectCNF, ntmRightEffectCNF,
     evalNTMCNF_append, List.append_assoc] at hEff
-  exact hEff.2.1
+  exact hEff.2.2.1
 
 theorem rightEffect_shiftedLeft_sat
     (M : PolyNTMCandidate) (x : BitString) (t s : Nat)
@@ -2201,7 +2123,7 @@ theorem rightEffect_shiftedLeft_sat
     evalNTMCNF_append, List.append_assoc] at hEff
   exact (evalNTMCNF_flatMap_range sigma (ntmRadius x t - 1)
     (fun k => ntmCopyLeftCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-      M x t s k (s + 1) (k + 1))).mp hEff.2.2.1 i hi
+      M x t s k (s + 1) (k + 1))).mp hEff.2.2.2.1 i hi
 
 theorem rightEffect_shiftedRight_sat
     (M : PolyNTMCandidate) (x : BitString) (t s : Nat)
@@ -2222,7 +2144,7 @@ theorem rightEffect_shiftedRight_sat
     evalNTMCNF_append, List.append_assoc] at hEff
   exact (evalNTMCNF_flatMap_range sigma (ntmRadius x t - 1)
     (fun k => ntmCopyRightCell [ntmNeg (ntmChoiceVar M x t s q a j)]
-      M x t s (k + 1) (s + 1) k)).mp hEff.2.2.2.1 i hi
+      M x t s (k + 1) (s + 1) k)).mp hEff.2.2.2.2.1 i hi
 
 theorem rightEffect_blankRight_sat
     (M : PolyNTMCandidate) (x : BitString) (t s : Nat)
@@ -2239,7 +2161,7 @@ theorem rightEffect_blankRight_sat
   subst d
   simp [ntmChoiceEffectCNF, ntmRightEffectCNF,
     evalNTMCNF_append, List.append_assoc] at hEff
-  exact hEff.2.2.2.2
+  exact hEff.2.2.2.2.2
 
 
 
@@ -2357,7 +2279,7 @@ theorem ntmRight_writeLeft0_exact
   have hnil := eval_setLeft_neg_guard_to_nil M x t (s + 1) 0
     (ntmChoiceVar M x t s q a j.val)
     ((M.machine.transition q a).get j).2.1 sigma hset hj
-  exact (eval_ntmSetLeftCell_nil_iff M x t sigma 0
+  exact (eval_ntmSetLeftCell_nil_iff_at M x t (s + 1) sigma 0
     ((M.machine.transition q a).get j).2.1).mp hnil
 
 theorem ntmRight_blankRight_exact
@@ -2378,7 +2300,7 @@ theorem ntmRight_blankRight_exact
     (j.val, (M.machine.transition q a).get j) sigma hEff hDir
   have hnil := eval_setRight_neg_guard_to_nil M x t (s + 1) (ntmRadius x t - 1)
     (ntmChoiceVar M x t s q a j.val) M.machine.blank sigma hset hj
-  exact (eval_ntmSetRightCell_nil_iff M x t sigma (ntmRadius x t - 1)
+  exact (eval_ntmSetRightCell_nil_iff_at M x t (s + 1) sigma (ntmRadius x t - 1)
     M.machine.blank).mp hnil
 
 
@@ -2392,11 +2314,9 @@ theorem haltedCase_sat
     evalNTMCNF sigma (ntmHaltedStutterCNF M x t s q a) = true := by
   have hStep := boundedExec_transitionStep_sat M x t s sigma hSat hs
   have hCase := transitionStep_case_sat M x t s q a sigma hStep
-  have hor : M.machine.accepting q || M.machine.rejecting q = true := by
-    rcases hHalt with ha | hr
-    · simp [ha]
-    · simp [hr]
-  simpa [ntmTransitionCaseCNF, hor] using hCase
+  rcases hHalt with ha | hr
+  · simpa [ntmTransitionCaseCNF, ha] using hCase
+  · simpa [ntmTransitionCaseCNF, hr] using hCase
 
 theorem evalNTMClause_two_neg_prefix_true
     (sigma : Assignment) (c1 c2 : Nat) (cl : NTMClause)
@@ -2426,7 +2346,11 @@ theorem eval_setState_two_neg_guard_to_nil
     apply evalNTMCNF_of_mem sigma
       (ntmSetStateClauses [ntmNeg c1, ntmNeg c2] M t s target) _
       h
-    simp [ntmSetStateClauses]
+    rw [show ntmSetStateClauses [ntmNeg c1, ntmNeg c2] M t s target =
+      List.ofFn (fun q : Fin (M.stateCount + 1) =>
+        [ntmNeg c1, ntmNeg c2] ++
+          [ntmLitFor (ntmStateVar M t s q) (decide (q = target))]) by rfl]
+    exact List.mem_ofFn.mpr ⟨r, rfl⟩
   have hunit :
       evalNTMClause sigma
         [ntmLitFor (ntmStateVar M t s r) (decide (r = target))] = true := by
@@ -2453,7 +2377,11 @@ theorem eval_copySymbol_two_neg_guard_true
     apply evalNTMCNF_of_mem sigma
       (ntmCopySymbolClauses [ntmNeg c1, ntmNeg c2] oldVar newVar) _
       h
-    cases b <;> simp [ntmCopySymbolClauses, ntmAlphabet]
+    cases b with
+    | none =>
+        simp [ntmCopySymbolClauses, ntmAlphabet]
+    | some bv =>
+        cases bv <;> simp [ntmCopySymbolClauses, ntmAlphabet]
   have hbwd :
       evalNTMClause sigma
         ([ntmNeg c1, ntmNeg c2] ++
@@ -2461,7 +2389,11 @@ theorem eval_copySymbol_two_neg_guard_true
     apply evalNTMCNF_of_mem sigma
       (ntmCopySymbolClauses [ntmNeg c1, ntmNeg c2] oldVar newVar) _
       h
-    cases b <;> simp [ntmCopySymbolClauses, ntmAlphabet]
+    cases b with
+    | none =>
+        simp [ntmCopySymbolClauses, ntmAlphabet]
+    | some bv =>
+        cases bv <;> simp [ntmCopySymbolClauses, ntmAlphabet]
   have hf :
       evalNTMClause sigma [ntmNeg (oldVar b), ntmPos (newVar b)] = true :=
     evalNTMClause_two_neg_prefix_true sigma c1 c2 _
@@ -3567,7 +3499,7 @@ theorem ntmBlankTailAt_zero
           simp [inputTape]
           have hi : bs.length <= i := by
             simpa using hxi
-          exact List.getD_eq_default _ _ hi
+          exact list_getD_eq_default_of_length_le _ _ hi
     simpa [hget] using hExact
 
 theorem ntmBlankTail_boundary
@@ -4375,9 +4307,9 @@ theorem operationalTapeBound_step
       M.machine.accepting q = true ∨ M.machine.rejecting q = true
   · refine { left_len := ?_, right_len := ?_ }
     · simpa [operationalDecodeConfig, q, a, hHalt] using
-        le_trans hB.left_len (by omega : x.length + s <= x.length + (s + 1))
+        Nat.le_trans hB.left_len (by omega : x.length + s <= x.length + (s + 1))
     · simpa [operationalDecodeConfig, q, a, hHalt] using
-        le_trans hB.right_len (by omega : x.length + s <= x.length + (s + 1))
+        Nat.le_trans hB.right_len (by omega : x.length + s <= x.length + (s + 1))
   · have hActive :
         M.machine.accepting q = false ∧ M.machine.rejecting q = false := by
       constructor
@@ -4396,44 +4328,42 @@ theorem operationalTapeBound_step
         refine { left_len := ?_, right_len := ?_ }
         · simpa [operationalDecodeConfig, q, a, hHalt, hActive, hq, ha, j,
             htr, Tape.write, Tape.move] using
-            le_trans hB.left_len (by omega : x.length + s <= x.length + (s + 1))
+            Nat.le_trans hB.left_len (by omega : x.length + s <= x.length + (s + 1))
         · simpa [operationalDecodeConfig, q, a, hHalt, hActive, hq, ha, j,
             htr, Tape.write, Tape.move] using
-            le_trans hB.right_len (by omega : x.length + s <= x.length + (s + 1))
+            Nat.le_trans hB.right_len (by omega : x.length + s <= x.length + (s + 1))
     | left =>
         have hlr := tapeMove_left_lengths M.machine.blank write
           (operationalDecodeConfig M x t sigma hSat s (by omega)).tape
         refine { left_len := ?_, right_len := ?_ }
-        · have := le_trans hlr.1 hB.left_len
+        · have := Nat.le_trans hlr.1 hB.left_len
           simpa [operationalDecodeConfig, q, a, hHalt, hActive, hq, ha, j, htr] using
-            le_trans this (by omega : x.length + s <= x.length + (s + 1))
-        · have := le_trans hlr.2 (Nat.add_le_add_right hB.right_len 1)
+            Nat.le_trans this (by omega : x.length + s <= x.length + (s + 1))
+        · have := Nat.le_trans hlr.2 (Nat.add_le_add_right hB.right_len 1)
           simpa [operationalDecodeConfig, q, a, hHalt, hActive, hq, ha, j, htr,
             Nat.add_assoc] using this
     | right =>
         have hlr := tapeMove_right_lengths M.machine.blank write
           (operationalDecodeConfig M x t sigma hSat s (by omega)).tape
         refine { left_len := ?_, right_len := ?_ }
-        · have := le_trans hlr.1 (Nat.add_le_add_right hB.left_len 1)
+        · have := Nat.le_trans hlr.1 (Nat.add_le_add_right hB.left_len 1)
           simpa [operationalDecodeConfig, q, a, hHalt, hActive, hq, ha, j, htr,
             Nat.add_assoc] using this
-        · have := le_trans hlr.2 hB.right_len
+        · have := Nat.le_trans hlr.2 hB.right_len
           simpa [operationalDecodeConfig, q, a, hHalt, hActive, hq, ha, j, htr] using
-            le_trans this (by omega : x.length + s <= x.length + (s + 1))
+            Nat.le_trans this (by omega : x.length + s <= x.length + (s + 1))
 
 theorem operationalTapeBound_all
     (M : PolyNTMCandidate) (x : BitString) (t : Nat)
     (sigma : Assignment)
     (hSat : evalNTMCNF sigma (boundedExecTableauCNF_NTM M x t) = true) :
-    forall s : Nat, s <= t ->
-      OperationalTapeBoundAt M x t sigma hSat s (by assumption) := by
-  intro s
+    ∀ (s : Nat) (hs : s <= t),
+      OperationalTapeBoundAt M x t sigma hSat s hs := by
+  intro s hs
   induction s with
   | zero =>
-      intro _
       simpa using operationalTapeBound_zero M x t sigma hSat
   | succ s ih =>
-      intro hsle
       exact operationalTapeBound_step M x t s sigma hSat (by omega) (ih (by omega))
 
 theorem operational_left_getD_outside
@@ -4444,8 +4374,8 @@ theorem operational_left_getD_outside
     (hi : x.length + s <= i) :
     (operationalDecodeConfig M x t sigma hSat s hs).tape.left.getD i M.machine.blank =
       M.machine.blank := by
-  apply List.getD_eq_default
-  exact le_trans (operationalTapeBound_all M x t sigma hSat s hs).left_len hi
+  apply list_getD_eq_default_of_length_le
+  exact Nat.le_trans (operationalTapeBound_all M x t sigma hSat s hs).left_len hi
 
 theorem operational_right_getD_outside
     (M : PolyNTMCandidate) (x : BitString) (t s i : Nat)
@@ -4455,8 +4385,8 @@ theorem operational_right_getD_outside
     (hi : x.length + s <= i) :
     (operationalDecodeConfig M x t sigma hSat s hs).tape.right.getD i M.machine.blank =
       M.machine.blank := by
-  apply List.getD_eq_default
-  exact le_trans (operationalTapeBound_all M x t sigma hSat s hs).right_len hi
+  apply list_getD_eq_default_of_length_le
+  exact Nat.le_trans (operationalTapeBound_all M x t sigma hSat s hs).right_len hi
 
 
 theorem operationalDecodeAgrees_active_step
@@ -5124,7 +5054,7 @@ theorem foldl_max_ge_acc
   | nil => simp
   | cons x xs ih =>
       simp only [List.foldl_cons]
-      exact le_trans (Nat.le_max_left acc x) (ih (Nat.max acc x))
+      exact Nat.le_trans (Nat.le_max_left acc x) (ih (Nat.max acc x))
 
 theorem foldl_max_ge_of_mem
     (xs : List Nat) (x acc : Nat)
@@ -5136,7 +5066,7 @@ theorem foldl_max_ge_of_mem
       simp only [List.mem_cons] at hx
       simp only [List.foldl_cons]
       rcases hx with rfl | hx
-      · exact le_trans (Nat.le_max_right acc y)
+      · exact Nat.le_trans (Nat.le_max_right acc y)
           (foldl_max_ge_acc ys (Nat.max acc y))
       · exact ih hx
 
@@ -6358,14 +6288,14 @@ theorem pathAssignment_haltedStutter_sat
           simpa [c, c'] using congrArg (fun z => z.tape.right) hEq
         simpa [hrEq]
       simp only [ntmHaltedStutterCNF, evalNTMCNF_append]
-      exact ⟨eval_setState_two_neg_guard_of_exact sigma M t (s + 1)
+      refine ⟨eval_setState_two_neg_guard_of_exact sigma M t (s + 1)
           (ntmStateVar M t s c.state) (ntmHeadVar M t s c.tape.head)
-          c.state hstate0 hhead0 hstateExact,
-        eval_copySymbol_two_neg_guard_of_eq sigma
+          c.state hstate0 hhead0 hstateExact, ?_⟩
+      refine ⟨eval_copySymbol_two_neg_guard_of_eq sigma
           (ntmStateVar M t s c.state) (ntmHeadVar M t s c.tape.head)
           (ntmHeadVar M t s) (ntmHeadVar M t (s + 1))
-          hstate0 hhead0 hheadEq,
-        hleft, hright⟩
+          hstate0 hhead0 hheadEq, ?_⟩
+      exact ⟨hleft, hright⟩
     · have hg := pathAssignment_case_guard_true_of_mismatch
         M x t s path hPath hs q a (Or.inr ha)
       exact eval_haltedStutter_guard_true
@@ -6391,10 +6321,10 @@ theorem pathTapeBound_zero
   have h0 := hPath.1
   change path 0 = initialNTMConfig M.machine x at h0
   refine { left_len := ?_, right_len := ?_ }
-  · have hl := congrArg (fun c => c.tape.left.length) h0
-    cases x <;> simpa [initialNTMConfig, inputTape] using hl
-  · have hr := congrArg (fun c => c.tape.right.length) h0
-    cases x <;> simpa [initialNTMConfig, inputTape] using hr
+  · rw [h0]
+    cases x <;> simp [initialNTMConfig, inputTape]
+  · rw [h0]
+    cases x <;> simp [initialNTMConfig, inputTape]
 
 theorem pathTapeBound_step
     (M : PolyNTMCandidate) (x : BitString) (t s : Nat)
@@ -6413,11 +6343,11 @@ theorem pathTapeBound_step
     · have hlen : c'.tape.left.length = c.tape.left.length := by
         simpa using congrArg (fun z => z.tape.left.length) heq
       rw [hlen]
-      exact le_trans hB.left_len (by omega)
+      exact Nat.le_trans hB.left_len (by omega)
     · have hlen : c'.tape.right.length = c.tape.right.length := by
         simpa using congrArg (fun z => z.tape.right.length) heq
       rw [hlen]
-      exact le_trans hB.right_len (by omega)
+      exact Nat.le_trans hB.right_len (by omega)
   · rcases active_step_transition_witness M c c' (Or.inr hactive)
       hactive.1 with ⟨tr, hmem, heq⟩
     rcases tr with ⟨qNext, write, d⟩
@@ -6429,11 +6359,11 @@ theorem pathTapeBound_step
         · have hl := congrArg (fun z => z.tape.left.length) heq'
           simp [NTM.stepBranch, Tape.write, Tape.move] at hl
           rw [hl]
-          exact le_trans hB.left_len (by omega)
+          exact Nat.le_trans hB.left_len (by omega)
         · have hr := congrArg (fun z => z.tape.right.length) heq'
           simp [NTM.stepBranch, Tape.write, Tape.move] at hr
           rw [hr]
-          exact le_trans hB.right_len (by omega)
+          exact Nat.le_trans hB.right_len (by omega)
     | left =>
         have heq' :
             c' = M.machine.stepBranch c (qNext, write, Direction.left) := heq
@@ -6442,11 +6372,11 @@ theorem pathTapeBound_step
         · have hlEq := congrArg (fun z => z.tape.left.length) heq'
           simp [NTM.stepBranch] at hlEq
           rw [hlEq]
-          exact le_trans hlen.1 (le_trans hB.left_len (by omega))
+          exact Nat.le_trans hlen.1 (Nat.le_trans hB.left_len (by omega))
         · have hrEq := congrArg (fun z => z.tape.right.length) heq'
           simp [NTM.stepBranch] at hrEq
           rw [hrEq]
-          exact le_trans hlen.2 (by omega)
+          exact Nat.le_trans hlen.2 (by omega)
     | right =>
         have heq' :
             c' = M.machine.stepBranch c (qNext, write, Direction.right) := heq
@@ -6455,24 +6385,22 @@ theorem pathTapeBound_step
         · have hlEq := congrArg (fun z => z.tape.left.length) heq'
           simp [NTM.stepBranch] at hlEq
           rw [hlEq]
-          exact le_trans hlen.1 (by omega)
+          exact Nat.le_trans hlen.1 (by omega)
         · have hrEq := congrArg (fun z => z.tape.right.length) heq'
           simp [NTM.stepBranch] at hrEq
           rw [hrEq]
-          exact le_trans hlen.2 (le_trans hB.right_len (by omega))
+          exact Nat.le_trans hlen.2 (Nat.le_trans hB.right_len (by omega))
 
 theorem pathTapeBound_all
     (M : PolyNTMCandidate) (x : BitString) (t : Nat)
     (path : Fin (t + 1) -> NTMConfig M)
     (hPath : NTMTableauPath M t (initialNTMConfig M.machine x) path) :
-    forall s : Nat, s <= t -> PathTapeBoundAt M x t path s (by assumption) := by
-  intro s
+    ∀ (s : Nat) (hs : s <= t), PathTapeBoundAt M x t path s hs := by
+  intro s hs
   induction s with
   | zero =>
-      intro _
       simpa using pathTapeBound_zero M x t path hPath
   | succ s ih =>
-      intro hsle
       exact pathTapeBound_step M x t s path hPath (by omega) (ih (by omega))
 
 theorem path_left_getD_outside
@@ -6481,8 +6409,8 @@ theorem path_left_getD_outside
     (hPath : NTMTableauPath M t (initialNTMConfig M.machine x) path)
     (hs : s <= t) (hi : x.length + s <= i) :
     (path ⟨s, by omega⟩).tape.left.getD i M.machine.blank = M.machine.blank := by
-  apply List.getD_eq_default
-  exact le_trans (pathTapeBound_all M x t path hPath s hs).left_len hi
+  apply list_getD_eq_default_of_length_le
+  exact Nat.le_trans (pathTapeBound_all M x t path hPath s hs).left_len hi
 
 theorem path_right_getD_outside
     (M : PolyNTMCandidate) (x : BitString) (t s i : Nat)
@@ -6490,19 +6418,16 @@ theorem path_right_getD_outside
     (hPath : NTMTableauPath M t (initialNTMConfig M.machine x) path)
     (hs : s <= t) (hi : x.length + s <= i) :
     (path ⟨s, by omega⟩).tape.right.getD i M.machine.blank = M.machine.blank := by
-  apply List.getD_eq_default
-  exact le_trans (pathTapeBound_all M x t path hPath s hs).right_len hi
+  apply list_getD_eq_default_of_length_le
+  exact Nat.le_trans (pathTapeBound_all M x t path hPath s hs).right_len hi
 
 
-theorem indexedTransitions_get_mem
+theorem indexedTransitionsAux_get_mem
     {State Symbol : Type}
     (ts : List (State × Symbol × Direction))
-    (j : Nat) (hj : j < ts.length) :
-    (j, ts.get ⟨j, hj⟩) ∈ ntmIndexedTransitions ts := by
-  unfold ntmIndexedTransitions
-  generalize hstart : 0 = start
-  subst start
-  induction ts generalizing j with
+    (start j : Nat) (hj : j < ts.length) :
+    (start + j, ts.get ⟨j, hj⟩) ∈ ntmIndexedTransitionsAux start ts := by
+  induction ts generalizing start j with
   | nil =>
       simp at hj
   | cons tr rest ih =>
@@ -6510,9 +6435,18 @@ theorem indexedTransitions_get_mem
       | zero =>
           simp [ntmIndexedTransitionsAux]
       | succ j =>
-          have hj' : j < rest.length := by omega
-          have hmem := ih j hj'
-          simpa [ntmIndexedTransitionsAux] using hmem
+          have hj' : j < rest.length := by
+            simpa using hj
+          have hmem := ih (start + 1) j hj'
+          simpa [ntmIndexedTransitionsAux, Nat.add_assoc] using hmem
+
+theorem indexedTransitions_get_mem
+    {State Symbol : Type}
+    (ts : List (State × Symbol × Direction))
+    (j : Nat) (hj : j < ts.length) :
+    (j, ts.get ⟨j, hj⟩) ∈ ntmIndexedTransitions ts := by
+  unfold ntmIndexedTransitions
+  simpa using indexedTransitionsAux_get_mem ts 0 j hj
 
 theorem eval_setState_neg_guard_of_exact
     (sigma : Assignment)
@@ -6528,8 +6462,8 @@ theorem eval_setState_neg_guard_of_exact
   unfold ntmSetStateClauses
   apply (evalNTMCNF_map_flatten_ofFn sigma
     (fun r : Fin (M.stateCount + 1) =>
-      [[ntmNeg cvar] ++
-        [ntmLitFor (ntmStateVar M t s r) (decide (r = target))])).2
+      [([ntmNeg cvar] ++
+        [ntmLitFor (ntmStateVar M t s r) (decide (r = target))])])).2
   intro r
   have hunit :
       evalNTMClause sigma
@@ -6549,7 +6483,8 @@ theorem eval_setSymbol_neg_guard_of_exact
       (ntmSetSymbolClauses [ntmNeg cvar] varAt target) = true := by
   unfold ntmSetSymbolClauses
   apply (evalNTMCNF_flatMap_list sigma ntmAlphabet
-    (fun b => [[[ntmNeg cvar] ++ [ntmLitFor (varAt b) (decide (b = target))]]])).2
+    (fun b => [([ntmNeg cvar] ++
+      [ntmLitFor (varAt b) (decide (b = target))])])).2
   intro b hb
   have hunit :
       evalNTMClause sigma [ntmLitFor (varAt b) (decide (b = target))] = true := by
@@ -8610,7 +8545,7 @@ theorem boundedExec_encoded_length_poly
         tableauEncodingCoeff M * r^4 := by
     unfold tableauEncodingCoeff
     nlinarith
-  exact le_trans henc (by
+  exact Nat.le_trans henc (by
     simpa [f, r, ntmRadius, pow_succ, pow_two] using hmain)
 
 theorem boundedExec_initial_sat
