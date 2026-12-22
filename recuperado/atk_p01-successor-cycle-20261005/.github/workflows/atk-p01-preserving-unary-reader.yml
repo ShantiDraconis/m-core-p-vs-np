@@ -1,0 +1,59 @@
+name: ATK P01 Preserving Unary Reader
+
+on:
+  push:
+    branches:
+      - atk/p01-preserving-unary-reader-20261001
+      - atk/p01-successor-cycle-20261005
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake --version
+      - name: Build preserving marker primitive
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build MCore.Real.P01PreservingUnaryWitnessMarker
+          lake build MCore.Real.P01InputNodePreservingPlan
+          lake build MCore.Real.P01PreservingUnaryWitnessMachine
+          lake build MCore.Real.P01PreservingUnaryReaderCertificate
+          lake build MCore.Real.P01PreservingMarkerIteration
+          lake build MCore.Real.P01WitnessIndexedReadGlobal
+          lake build MCore.Real.P01PreservingUnaryReaderFrontier
+          lake build MCore.Real.P01PreservingUnarySuccessorCycle
+          lake build MCore.Real.P01PreservingUnaryIteration
+          lake build MCore.Real.P01PreservingUnaryFinalRead
+          lake build MCore.Real.P01PreservingUnaryRewind
+          lake build MCore.Real.P01PreservingUnaryReaderBound
+          lake build MCore.Real.P01PreservingUnaryUniversalRun
+          lake build MCore.Real.P01PreservingUnaryReaderClose
+          bash audit/p01_external_submission_gate.sh
+      - name: Axiom / placeholder hygiene
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -nE '\b(sorry|admit|sorryAx)\b' lean/MCore/Real/P01PreservingUnary{WitnessMarker,WitnessMachine,SuccessorCycle,Iteration,FinalRead,Rewind,ReaderBound,UniversalRun,ReaderCertificate,ReaderClose}.lean; then
+            exit 1
+          fi
+          echo HYGIENE_GREEN
