@@ -1,4 +1,5 @@
 import MCore.Real.CanonicalSATParserBinaryHeadProof
+import MCore.Real.CanonicalSATParserGlobalSpec
 import MCore.Real.CanonicalSATRecursiveParserSimulation
 
 namespace MCore
@@ -257,6 +258,74 @@ theorem parseHead_rest_length_lt
       rw [hshape]
       simp [Head.encode]
       omega
+
+/-- Once fuel is at least one more than the unread source length,
+extra abstract parser fuel is semantically irrelevant.  This lets the physical
+global induction recurse with the residual fuel left by a consumed head while
+comparing against the canonical `bits.length + 1` specification. -/
+theorem logParseCore_fuel_stable
+    (bits : BitString)
+    (log : SlotLog)
+    (m n : Nat)
+    (hm : bits.length + 1 ≤ m)
+    (hn : bits.length + 1 ≤ n) :
+    CanonicalSATParserGlobalSpec.logParseCore m log bits =
+      CanonicalSATParserGlobalSpec.logParseCore n log bits := by
+  induction m generalizing n log bits with
+  | zero =>
+      omega
+  | succ m ih =>
+      cases n with
+      | zero =>
+          omega
+      | succ n =>
+          by_cases hactive : activeSlots log = 0
+          · simp [CanonicalSATParserGlobalSpec.logParseCore, hactive]
+          · cases hparse : parseHead bits with
+            | none =>
+                simp [CanonicalSATParserGlobalSpec.logParseCore,
+                  hactive, hparse]
+            | some p =>
+                rcases p with ⟨head, rest⟩
+                have hlt : rest.length < bits.length :=
+                  parseHead_rest_length_lt hparse
+                have hm' : rest.length + 1 ≤ m := by
+                  omega
+                have hn' : rest.length + 1 ≤ n := by
+                  omega
+                cases head with
+                | input i =>
+                    cases hpop : popSlot log with
+                    | none =>
+                        simp [CanonicalSATParserGlobalSpec.logParseCore,
+                          hactive, hparse, hpop]
+                    | some log' =>
+                        simpa [CanonicalSATParserGlobalSpec.logParseCore,
+                          hactive, hparse, hpop] using
+                          ih rest log' n hm' hn'
+                | const b =>
+                    cases hpop : popSlot log with
+                    | none =>
+                        simp [CanonicalSATParserGlobalSpec.logParseCore,
+                          hactive, hparse, hpop]
+                    | some log' =>
+                        simpa [CanonicalSATParserGlobalSpec.logParseCore,
+                          hactive, hparse, hpop] using
+                          ih rest log' n hm' hn'
+                | not =>
+                    simpa [CanonicalSATParserGlobalSpec.logParseCore,
+                      hactive, hparse] using
+                      ih rest log n hm' hn'
+                | and =>
+                    simpa [CanonicalSATParserGlobalSpec.logParseCore,
+                      hactive, hparse] using
+                      ih rest (pushSlot log) n hm' hn'
+                | or =>
+                    simpa [CanonicalSATParserGlobalSpec.logParseCore,
+                      hactive, hparse] using
+                      ih rest (pushSlot log) n hm' hn'
+
+#print axioms MCore.Real.P01GlobalParserSimulation.logParseCore_fuel_stable
 
 theorem activeSlots_reverse
     (log : SlotLog) :
@@ -788,6 +857,258 @@ theorem phase_parseHead_none_rejects
     decide
   · rw [hstate]
     decide
+
+
+/-- Reparameterize the certified AND roundtrip over an arbitrary nonempty
+unread suffix. -/
+theorem and_head_roundtrip_any_nonempty
+    (pad : Nat)
+    (hpad : 0 < pad)
+    (tail : BitString)
+    (htail : tail ≠ [])
+    (log : SlotLog) :
+    ∃ steps : Nat,
+      parserMachine.run steps
+          (phaseConfig 4 pad (Head.encode .and ++ tail) log) =
+        phaseConfig 4
+          (pad + (Head.encode .and).length)
+          tail (pushSlot log) := by
+  rcases nonempty_eq_reverse_append_last tail htail with
+    ⟨rest, last, hshape⟩
+  subst tail
+  refine ⟨
+    CanonicalSATParserPhaseMacroProof.headWorkFuel
+        Head.and (rest.reverse ++ [last]).length log.length +
+      (log.length + 2 + (rest.length + 1)),
+    ?_⟩
+  exact CanonicalSATParserBinaryHeadProof.and_head_roundtrip_nonempty
+    pad hpad last rest log
+
+/-- Reparameterize the certified OR roundtrip over an arbitrary nonempty
+unread suffix. -/
+theorem or_head_roundtrip_any_nonempty
+    (pad : Nat)
+    (hpad : 0 < pad)
+    (tail : BitString)
+    (htail : tail ≠ [])
+    (log : SlotLog) :
+    ∃ steps : Nat,
+      parserMachine.run steps
+          (phaseConfig 4 pad (Head.encode .or ++ tail) log) =
+        phaseConfig 4
+          (pad + (Head.encode .or).length)
+          tail (pushSlot log) := by
+  rcases nonempty_eq_reverse_append_last tail htail with
+    ⟨rest, last, hshape⟩
+  subst tail
+  refine ⟨
+    CanonicalSATParserPhaseMacroProof.headWorkFuel
+        Head.or (rest.reverse ++ [last]).length log.length +
+      (log.length + 2 + (rest.length + 1)),
+    ?_⟩
+  exact CanonicalSATParserBinaryHeadProof.or_head_roundtrip_nonempty
+    pad hpad last rest log
+
+/-- Reparameterize the leaf active-slot roundtrip over any nonempty unread
+suffix. -/
+theorem leaf_afterEnd_roundtrip_any_nonempty_active
+    (pad : Nat)
+    (hpad : 0 < pad)
+    (tail : BitString)
+    (htail : tail ≠ [])
+    (log log' : SlotLog)
+    (hpop : popSlot log = some log')
+    (hactive : activeSlots log' ≠ 0) :
+    ∃ steps : Nat,
+      ConfigRightBlankEq
+        (parserMachine.run steps
+          (CanonicalSATParserWorkScanProof.afterEndMoveLeft 13
+            (none :: tail.reverse.map some ++
+              List.replicate pad (none : Option Bool))
+            log none))
+        (phaseConfig 4 pad tail log') := by
+  rcases nonempty_eq_reverse_append_last tail htail with
+    ⟨rest, last, hshape⟩
+  subst tail
+  rcases leaf_afterEnd_roundtrip_nonempty_active
+      pad hpad last rest log log' hpop hactive with
+    ⟨steps, hsim⟩
+  refine ⟨steps, ?_⟩
+  simpa [List.map_append, List.append_assoc] using hsim
+
+
+/-- Semantic simulation predicate for one abstract parser phase.  Runtime
+bounding is intentionally separated from semantic correctness so the global
+induction cannot hide a complexity assumption. -/
+def PhaseSemantics
+    (fuel : Nat)
+    (pad : Nat)
+    (log : SlotLog)
+    (bits : BitString) : Prop :=
+  ∃ steps : Nat,
+    parserMachine.halting
+        (parserMachine.run steps
+          (phaseConfig 4 pad bits log)).state = true ∧
+    (parserAccepting
+        (parserMachine.run steps
+          (phaseConfig 4 pad bits log)).state = true ↔
+      CanonicalSATParserGlobalSpec.logParseCore fuel log bits = true)
+
+/-- Compose an exact concrete phase prefix with a recursively certified phase.
+-/
+theorem phaseSemantics_compose_exact
+    (parentFuel childFuel : Nat)
+    (parentPad childPad : Nat)
+    (parentLog childLog : SlotLog)
+    (parentBits childBits : BitString)
+    (prefixSteps : Nat)
+    (hprefix :
+      parserMachine.run prefixSteps
+          (phaseConfig 4 parentPad parentBits parentLog) =
+        phaseConfig 4 childPad childBits childLog)
+    (habstract :
+      CanonicalSATParserGlobalSpec.logParseCore
+          parentFuel parentLog parentBits =
+        CanonicalSATParserGlobalSpec.logParseCore
+          childFuel childLog childBits)
+    (hchild :
+      PhaseSemantics childFuel childPad childLog childBits) :
+    PhaseSemantics parentFuel parentPad parentLog parentBits := by
+  rcases hchild with ⟨steps, hhalt, hcorrect⟩
+  refine ⟨prefixSteps + steps, ?_, ?_⟩
+  · rw [MachineRunLemmas.run_add, hprefix]
+    exact hhalt
+  · rw [MachineRunLemmas.run_add, hprefix, habstract]
+    exact hcorrect
+
+/-- Same composition when the concrete prefixSteps reaches a tape-equivalent phase
+modulo finitely many explicit far-right blanks.  State equality is enough for
+halting and acceptance, while the parser-step bisimulation carries it through
+the recursive suffix. -/
+theorem phaseSemantics_compose_rightBlank
+    (parentFuel childFuel : Nat)
+    (parentPad childPad : Nat)
+    (parentLog childLog : SlotLog)
+    (parentBits childBits : BitString)
+    (prefixSteps : Nat)
+    (hprefix :
+      ConfigRightBlankEq
+        (parserMachine.run prefixSteps
+          (phaseConfig 4 parentPad parentBits parentLog))
+        (phaseConfig 4 childPad childBits childLog))
+    (habstract :
+      CanonicalSATParserGlobalSpec.logParseCore
+          parentFuel parentLog parentBits =
+        CanonicalSATParserGlobalSpec.logParseCore
+          childFuel childLog childBits)
+    (hchild :
+      PhaseSemantics childFuel childPad childLog childBits) :
+    PhaseSemantics parentFuel parentPad parentLog parentBits := by
+  rcases hchild with ⟨steps, hhalt, hcorrect⟩
+  have hrun :=
+    parser_run_respects_right_blank steps hprefix
+  have hstate :
+      (parserMachine.run steps
+        (parserMachine.run prefixSteps
+          (phaseConfig 4 parentPad parentBits parentLog))).state =
+      (parserMachine.run steps
+        (phaseConfig 4 childPad childBits childLog)).state :=
+    hrun.1
+  refine ⟨prefixSteps + steps, ?_, ?_⟩
+  · rw [MachineRunLemmas.run_add]
+    rw [hstate]
+    exact hhalt
+  · rw [MachineRunLemmas.run_add]
+    rw [hstate, habstract]
+    exact hcorrect
+
+theorem logParseCore_zero_slots
+    (fuel : Nat)
+    (hfuel : 0 < fuel)
+    (log : SlotLog)
+    (bits : BitString)
+    (hzero : activeSlots log = 0) :
+    CanonicalSATParserGlobalSpec.logParseCore fuel log bits =
+      bits.isEmpty := by
+  cases fuel with
+  | zero =>
+      omega
+  | succ fuel =>
+      simp [CanonicalSATParserGlobalSpec.logParseCore, hzero]
+
+theorem logParseCore_active_empty
+    (fuel : Nat)
+    (hfuel : 0 < fuel)
+    (log : SlotLog)
+    (hactive : activeSlots log ≠ 0) :
+    CanonicalSATParserGlobalSpec.logParseCore fuel log [] = false := by
+  cases fuel with
+  | zero =>
+      omega
+  | succ fuel =>
+      simp [CanonicalSATParserGlobalSpec.logParseCore, hactive, parseHead]
+
+
+theorem phaseSemantics_of_reject_state
+    (fuel pad : Nat)
+    (log : SlotLog)
+    (bits : BitString)
+    (steps : Nat)
+    (hstate :
+      (parserMachine.run steps
+        (phaseConfig 4 pad bits log)).state = (24 : Fin 25))
+    (habstract :
+      CanonicalSATParserGlobalSpec.logParseCore fuel log bits = false) :
+    PhaseSemantics fuel pad log bits := by
+  refine ⟨steps, ?_, ?_⟩
+  · rw [hstate]
+    decide
+  · rw [hstate, habstract]
+    decide
+
+theorem phaseSemantics_of_accept_state
+    (fuel pad : Nat)
+    (log : SlotLog)
+    (bits : BitString)
+    (steps : Nat)
+    (hstate :
+      (parserMachine.run steps
+        (phaseConfig 4 pad bits log)).state = (23 : Fin 25))
+    (habstract :
+      CanonicalSATParserGlobalSpec.logParseCore fuel log bits = true) :
+    PhaseSemantics fuel pad log bits := by
+  refine ⟨steps, ?_, ?_⟩
+  · rw [hstate]
+    decide
+  · rw [hstate, habstract]
+    decide
+
+/-- Malformed-head semantics are now closed at the phase level. -/
+theorem phaseSemantics_parseHead_none
+    (fuel pad : Nat)
+    (log : SlotLog)
+    (bits : BitString)
+    (hactive : activeSlots log ≠ 0)
+    (hnone : parseHead bits = none) :
+    PhaseSemantics (fuel + 1) pad log bits := by
+  rcases phase_parseHead_none_state_rejects pad bits log hnone with
+    ⟨steps, hstate⟩
+  apply phaseSemantics_of_reject_state
+    (fuel + 1) pad log bits steps hstate
+  simp [CanonicalSATParserGlobalSpec.logParseCore, hactive, hnone]
+
+#print axioms MCore.Real.P01GlobalParserSimulation.phaseSemantics_of_reject_state
+#print axioms MCore.Real.P01GlobalParserSimulation.phaseSemantics_of_accept_state
+#print axioms MCore.Real.P01GlobalParserSimulation.phaseSemantics_parseHead_none
+
+#print axioms MCore.Real.P01GlobalParserSimulation.phaseSemantics_compose_exact
+#print axioms MCore.Real.P01GlobalParserSimulation.phaseSemantics_compose_rightBlank
+#print axioms MCore.Real.P01GlobalParserSimulation.logParseCore_zero_slots
+#print axioms MCore.Real.P01GlobalParserSimulation.logParseCore_active_empty
+
+#print axioms MCore.Real.P01GlobalParserSimulation.and_head_roundtrip_any_nonempty
+#print axioms MCore.Real.P01GlobalParserSimulation.or_head_roundtrip_any_nonempty
+#print axioms MCore.Real.P01GlobalParserSimulation.leaf_afterEnd_roundtrip_any_nonempty_active
 
 #print axioms MCore.Real.P01GlobalParserSimulation.decodeNat_none_eq_replicate_true
 #print axioms MCore.Real.P01GlobalParserSimulation.q10_true_payload_rejects
