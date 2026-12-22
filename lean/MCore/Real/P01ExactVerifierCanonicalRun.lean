@@ -16,6 +16,7 @@ open CanonicalFinalProof
 open CircuitK1
 open CanonicalCircuitBits
 open CanonicalSATWitness
+open P01EncodedFrameTape
 open P01CNFMode
 open P01EvalCursorMachine
 open P01CheckedEvalRunLoopNTM
@@ -73,8 +74,8 @@ theorem prepared_cnf_reaches_semantic_final_within_exact_global
           checkedVerifierMachine.runBranches m
             [{ state := checkedVerifierMachine.initial,
                tape := preparedTape witness (encodeCircuit phi) }] := by
-  have hne : encodeCircuit phi ≠ [] := by
-    cases phi <;> simp [encodeCircuit]
+  have hne : encodeCircuit phi ≠ [] :=
+    P01ExactBoundedCircuitProducer.encodeCircuit_ne_nil phi
   cases hsrc : encodeCircuit phi with
   | nil =>
       exact False.elim (hne hsrc)
@@ -167,8 +168,8 @@ theorem prepared_invalid_canonical_reaches_reject_within_exact_global
           checkedVerifierMachine.runBranches m
             [{ state := checkedVerifierMachine.initial,
                tape := preparedTape witness (encodeCircuit phi) }] := by
-  have hne : encodeCircuit phi ≠ [] := by
-    cases phi <;> simp [encodeCircuit]
+  have hne : encodeCircuit phi ≠ [] :=
+    P01ExactBoundedCircuitProducer.encodeCircuit_ne_nil phi
   cases hsrc : encodeCircuit phi with
   | nil =>
       exact False.elim (hne hsrc)
@@ -337,16 +338,22 @@ theorem prepared_canonical_accepts_iff_exact_global
         have heq : m + (T - m) = T := by
           have : m ≤ T := by simpa [T] using hm
           omega
-        simpa [heq] using hp
-      rw [acceptsWithin_iff_of_reached_terminal T start terminal hreachT]
+        rw [heq] at hp
+        exact hp
+      have hterminal :
+          checkedVerifierMachine.AcceptsWithin T start ↔
+            checkedVerifierMachine.accepting terminal.state = true :=
+        acceptsWithin_iff_of_reached_terminal T start terminal hreachT
       have hnotcnf : ¬ IsCNF phi := by
         intro hcnf
-        have ht := (modeCheck_cnf_iff phi).2 hcnf
+        have ht : modeCheck .cnf phi = true :=
+          (modeCheck_cnf_iff phi).2 hcnf
         rw [hmode] at ht
         contradiction
       constructor
       · intro hacc
-        simp [terminal, checkedVerifierMachine] at hacc
+        have htacc := hterminal.mp hacc
+        simp [terminal, checkedVerifierMachine] at htacc
       · intro hv
         have hparts := (verifyBits_encode_iff phi witness).1 hv
         exact False.elim (hnotcnf hparts.1)
@@ -372,28 +379,31 @@ theorem prepared_canonical_accepts_iff_exact_global
         have heq : m + (T - m) = T := by
           have : m ≤ T := by simpa [T] using hm
           omega
-        simpa [heq] using hp
-      rw [acceptsWithin_iff_of_reached_terminal T start terminal hreachT]
+        rw [heq] at hp
+        exact hp
+      have hterminal :
+          checkedVerifierMachine.AcceptsWithin T start ↔
+            checkedVerifierMachine.accepting terminal.state = true :=
+        acceptsWithin_iff_of_reached_terminal T start terminal hreachT
       have hcnf : IsCNF phi :=
         (modeCheck_cnf_iff phi).1 hmode
-      rw [verifyBits_encode_iff]
-      cases hval : evalCircuit (witnessAssignment witness) phi with
-      | false =>
-          constructor
-          · intro hacc
-            simp [terminal, value, checkedVerifierMachine,
-              checkedEvalRunLoopMachine, hval] at hacc
-          · intro hparts
-            have : False := by
-              simpa [hval] using hparts.2
-            exact False.elim this
-      | true =>
-          constructor
-          · intro _
-            exact ⟨hcnf, hval⟩
-          · intro _
-            simp [terminal, value, checkedVerifierMachine,
-              checkedEvalRunLoopMachine, hval]
+      constructor
+      · intro hacc
+        have htacc := hterminal.mp hacc
+        have heval : evalCircuit (witnessAssignment witness) phi = true := by
+          cases hval : evalCircuit (witnessAssignment witness) phi with
+          | false =>
+              simp [terminal, value, checkedVerifierMachine,
+                checkedEvalRunLoopMachine, hval] at htacc
+          | true =>
+              exact hval
+        exact (verifyBits_encode_iff phi witness).2 ⟨hcnf, heval⟩
+      · intro hv
+        have hparts := (verifyBits_encode_iff phi witness).1 hv
+        apply hterminal.mpr
+        have heval := hparts.2
+        simp [terminal, value, checkedVerifierMachine,
+          checkedEvalRunLoopMachine, heval]
 
 
 #print axioms MCore.Real.P01ExactVerifierCanonicalRun.scan_entry_le_exact_allowance
