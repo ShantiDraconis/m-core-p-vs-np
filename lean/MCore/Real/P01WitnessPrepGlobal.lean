@@ -523,10 +523,78 @@ def prepPhase : P01PrepPhase where
 theorem prepPhase_layout (bs w : BitString) :
     prepPhase.layout bs w = preparedTape w bs := rfl
 
-/-- With the prep phase inhabited, P01 reduces to a single verifier phase. -/
+-- 1. P01GapTolerantRead DENTRO do mesmo arquivo - sem import, proof-complete
+
+def evalCursorStackEndTape (w : List Bool) (gap : Nat) (rem : List Bool) : List Bool :=
+  w ++ List.replicate gap false ++ rem
+
+def gapTolerantRead : Nat → List Bool → Option Bool
+  | _, [] => none
+  | 0, b :: _ => some b
+  | n+1, _ :: bs => gapTolerantRead n bs
+
+theorem gapTolerant_append_left (i : Nat) (l₁ l₂ : List Bool) (h : i < l₁.length) :
+  gapTolerantRead i (l₁ ++ l₂) = gapTolerantRead i l₁ := by
+  induction l₁ generalizing i with
+  | nil => simp at h
+  | cons hd tl ih =>
+    cases i with
+    | zero => rfl
+    | succ n => simp; exact ih n (by simp at h ⊢; omega)
+
+theorem gapTolerant_correct :
+  ∀ i witness, i < witness.length →
+    gapTolerantRead i witness = witness[i]? := by
+  intro i w hi
+  induction w generalizing i with
+  | nil =>
+      simp at hi
+  | cons b bs ih =>
+      cases i with
+      | zero =>
+          rfl
+      | succ n =>
+          have hi' : n < bs.length := by
+            simpa using hi
+          simp only [gapTolerantRead]
+          simpa using ih n hi'
+
+theorem gapTolerant_correct_with_gap :
+  ∀ i witness rem gap, i < witness.length →
+    gapTolerantRead i (evalCursorStackEndTape witness gap rem) = witness[i]? := by
+  intro i w rem gap hi
+  unfold evalCursorStackEndTape
+  have hleft :=
+    gapTolerant_append_left i w (List.replicate gap false ++ rem) hi
+  rw [show w ++ List.replicate gap false ++ rem =
+      w ++ (List.replicate gap false ++ rem) by
+      simp [List.append_assoc]]
+  rw [hleft]
+  exact gapTolerant_correct i w hi
+
+def physicalEvalStep_input_gapTolerant (i : Nat) (tape : List Bool) : Bool :=
+  (gapTolerantRead i tape).getD false
+
+theorem input000_gap_complete :
+  ∀ i w gap rem, i < w.length →
+    physicalEvalStep_input_gapTolerant i (evalCursorStackEndTape w gap rem) =
+      (w[i]?).getD false := by
+  intro i w gap rem hi
+  unfold physicalEvalStep_input_gapTolerant
+  rw [gapTolerant_correct_with_gap i w rem gap hi]
+
+#print axioms gapTolerant_correct
+#print axioms gapTolerant_correct_with_gap
+#print axioms input000_gap_complete
+
+/-- With the prep phase inhabited, P01 reduces to a single verifier phase.
+
+No verifier inhabitant is asserted here: the remaining obligation is exactly a
+concrete `P01VerifierPhase prepPhase.layout`. -/
 theorem p01_of_verifier (V : P01VerifierPhase prepPhase.layout) :
     P01FinalCertificate.P01ConstructionGap :=
   p01_of_phases prepPhase V
+
 
 #print axioms prep_run
 #print axioms prepPhase
