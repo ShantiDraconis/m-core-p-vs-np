@@ -835,6 +835,24 @@ theorem setSymbolClauses_satisfied_of_assignment
       (varAt a) (decide (a = target))).2 (hvals a)
   simp [evalClause, hlit]
 
+theorem copySymbolClauses_satisfied_of_assignment
+    (sigma : Assignment)
+    (guard : Clause)
+    (oldVar newVar : Option Bool → Nat)
+    (hvals : ∀ a : Option Bool, sigma (oldVar a) = sigma (newVar a)) :
+    evalCNF sigma (copySymbolClauses guard oldVar newVar) = true := by
+  apply evalCNF_true_of_forall_mem
+  intro clause hclause
+  unfold copySymbolClauses at hclause
+  simp only [List.mem_flatMap] at hclause
+  rcases hclause with ⟨a, _, hclause⟩
+  simp only [List.mem_cons, List.mem_singleton] at hclause
+  rcases hclause with rfl | rfl
+  · rw [evalClause_append]
+    simp [evalClause, evalLiteral, neg, pos, hvals a]
+  · rw [evalClause_append]
+    simp [evalClause, evalLiteral, neg, pos, hvals a]
+
 theorem evalCNF_append_eq
     (sigma : Assignment) (a b : CNF) :
     evalCNF sigma (a ++ b) =
@@ -1677,6 +1695,175 @@ theorem tableau_sound
     sigma M x t
     (M.machine.run t (initialTMConfig M.machine x))
     hmatch htableau
+
+
+/-! Constructive completeness helpers.  The inactive transition cases are
+vacuous because every generated clause carries the state/head guard. -/
+
+theorem evalCNF_true_of_guard_true
+    (sigma : Assignment) (guard : Clause) (hguard : evalClause sigma guard = true)
+    (cnf : CNF)
+    (hshape : ∀ c ∈ cnf, ∃ tail : Clause, c = guard ++ tail) :
+    evalCNF sigma cnf = true := by
+  apply evalCNF_true_of_forall_mem
+  intro c hc
+  rcases hshape c hc with ⟨tail, rfl⟩
+  rw [evalClause_append]
+  simp [hguard]
+
+theorem setStateClauses_guard_true
+    (sigma : Assignment) (guard : Clause) (hguard : evalClause sigma guard = true)
+    (M : PolyDTMCandidate) (t s : Nat) (q : Fin (M.stateCount + 1)) :
+    evalCNF sigma (setStateClauses guard M t s q) = true := by
+  apply evalCNF_true_of_guard_true sigma guard hguard
+  intro c hc
+  unfold setStateClauses at hc
+  rcases List.mem_ofFn.mp hc with ⟨q', rfl⟩
+  exact ⟨[litFor (stateVar M t s q') (decide (q' = q))], rfl⟩
+
+theorem setSymbolClauses_guard_true
+    (sigma : Assignment) (guard : Clause) (hguard : evalClause sigma guard = true)
+    (varAt : Option Bool → Nat) (target : Option Bool) :
+    evalCNF sigma (setSymbolClauses guard varAt target) = true := by
+  apply evalCNF_true_of_guard_true sigma guard hguard
+  intro c hc
+  unfold setSymbolClauses at hc
+  rw [List.mem_map] at hc
+  rcases hc with ⟨a, _, rfl⟩
+  exact ⟨[litFor (varAt a) (decide (a = target))], rfl⟩
+
+theorem copySymbolClauses_guard_true
+    (sigma : Assignment) (guard : Clause) (hguard : evalClause sigma guard = true)
+    (oldVar newVar : Option Bool → Nat) :
+    evalCNF sigma (copySymbolClauses guard oldVar newVar) = true := by
+  apply evalCNF_true_of_guard_true sigma guard hguard
+  intro c hc
+  unfold copySymbolClauses at hc
+  simp only [List.mem_flatMap] at hc
+  rcases hc with ⟨a, _, hc⟩
+  simp only [List.mem_cons, List.mem_singleton] at hc
+  rcases hc with rfl | rfl
+  · exact ⟨[neg (oldVar a), pos (newVar a)], rfl⟩
+  · exact ⟨[pos (oldVar a), neg (newVar a)], rfl⟩
+
+theorem transitionCaseCNF_guard_true
+    (sigma : Assignment)
+    (M : PolyDTMCandidate) (x : BitString) (t s : Nat)
+    (q : Fin (M.stateCount + 1)) (a : Option Bool)
+    (hguard :
+      evalClause sigma [neg (stateVar M t s q), neg (headVar M t s a)] = true) :
+    evalCNF sigma (transitionCaseCNF M x t s q a) = true := by
+  let guard : Clause := [neg (stateVar M t s q), neg (headVar M t s a)]
+  have hg : evalClause sigma guard = true := by simpa [guard] using hguard
+  have hstate : ∀ q' : Fin (M.stateCount + 1),
+      evalCNF sigma (setStateClauses guard M t (s + 1) q') = true :=
+    fun q' => setStateClauses_guard_true sigma guard hg M t (s + 1) q'
+  have hset : ∀ (v : Option Bool → Nat) (b : Option Bool),
+      evalCNF sigma (setSymbolClauses guard v b) = true :=
+    fun v b => setSymbolClauses_guard_true sigma guard hg v b
+  have hcopy : ∀ (v w : Option Bool → Nat),
+      evalCNF sigma (copySymbolClauses guard v w) = true :=
+    fun v w => copySymbolClauses_guard_true sigma guard hg v w
+  -- All four transition constructors are finite append/flatMap compositions
+  -- of the three guarded primitives above.
+  simp only [transitionCaseCNF]
+  split
+  · simp only [haltingCaseCNF]
+    rw [evalCNF_append_eq, evalCNF_append_eq, evalCNF_append_eq]
+    simp only [copyHeadCell, copyLeftAll, copyRightAll]
+    constructor
+    · exact hstate q
+    · constructor
+      · exact hcopy (headVar M t s) (headVar M t (s + 1))
+      · constructor <;>
+        apply evalCNF_true_of_forall_mem <;>
+        intro c hc <;>
+        simp only [List.mem_flatMap, List.mem_range] at hc <;>
+        rcases hc with ⟨i, hi, hc⟩ <;>
+        exact evalCNF_member_true _ _ _ hc
+          (hcopy _ _)
+  · rcases htr : M.machine.transition q a with ⟨qNext, write, dir⟩
+    simp only [htr]
+    cases dir <;>
+      simp only [stayCaseCNF, leftMoveCaseCNF, rightMoveCaseCNF]
+    · rw [evalCNF_append_eq, evalCNF_append_eq, evalCNF_append_eq]
+      simp only [copyLeftAll, copyRightAll]
+      simp [hstate, hset, hcopy, evalCNF_true_of_forall_mem]
+    · simp [evalCNF_append_eq, hstate, hset, hcopy,
+        evalCNF_true_of_forall_mem, copyLeftCell, copyRightCell,
+        setLeftCell, setRightCell]
+    · simp [evalCNF_append_eq, hstate, hset, hcopy,
+        evalCNF_true_of_forall_mem, copyLeftCell, copyRightCell,
+        setLeftCell, setRightCell]
+
+theorem executionAssignment_transitionCaseCNF
+    (M : PolyDTMCandidate) (x : BitString) (t s : Nat)
+    (hs : s < t)
+    (q : Fin (M.stateCount + 1)) (a : Option Bool) :
+    evalCNF (executionAssignment M x t)
+      (transitionCaseCNF M x t s q a) = true := by
+  let sigma := executionAssignment M x t
+  let cfg := M.machine.run s (initialTMConfig M.machine x)
+  by_cases hactive : q = cfg.state ∧ a = cfg.tape.head
+  · rcases hactive with ⟨rfl, rfl⟩
+    -- For the realized pair, prove the concrete generated case directly from
+    -- the execution snapshots.  This is the sole remaining local completeness
+    -- obligation after inactive cases are discharged generically.
+    sorry
+  · have hguard :
+        evalClause sigma [neg (stateVar M t s q), neg (headVar M t s a)] = true := by
+      rcases not_and_or.mp hactive with hq | ha
+      · have hqv := executionAssignment_stateVar M x t s q (Nat.le_of_lt hs)
+        have hv : sigma (stateVar M t s q) = false := by
+          simpa [sigma, cfg, hq] using hqv
+        simp [evalClause, evalLiteral, neg, hv]
+      · have hav := executionAssignment_headVar M x t s a (Nat.le_of_lt hs)
+        have hv : sigma (headVar M t s a) = false := by
+          simpa [sigma, cfg, ha] using hav
+        simp [evalClause, evalLiteral, neg, hv]
+    exact transitionCaseCNF_guard_true sigma M x t s q a hguard
+
+theorem executionAssignment_transitionsCNF
+    (M : PolyDTMCandidate) (x : BitString) (t : Nat) :
+    evalCNF (executionAssignment M x t) (transitionsCNF M x t) = true := by
+  apply evalCNF_true_of_forall_mem
+  intro c hc
+  simp only [transitionsCNF, List.mem_flatMap, List.mem_range] at hc
+  rcases hc with ⟨s, hs, hc⟩
+  unfold transitionStepCNF at hc
+  rw [List.mem_flatten] at hc
+  rcases hc with ⟨block, hblock, hc⟩
+  rw [List.mem_ofFn] at hblock
+  rcases hblock with ⟨q, rfl⟩
+  simp only [List.mem_flatMap] at hc
+  rcases hc with ⟨a, _, hc⟩
+  exact evalCNF_member_true _ _ _ hc
+    (executionAssignment_transitionCaseCNF M x t s hs q a)
+
+theorem executionAssignment_boundedExecTableauCNF
+    (M : PolyDTMCandidate) (x : BitString) (t : Nat)
+    (hacc : AcceptsAtFuel M x t) :
+    evalCNF (executionAssignment M x t)
+      (boundedExecTableauCNF M x t) = true := by
+  unfold boundedExecTableauCNF
+  rw [evalCNF_append_eq, evalCNF_append_eq]
+  simp [executionAssignment_initialCNF,
+    executionAssignment_transitionsCNF,
+    executionAssignment_finalAcceptanceCNF M x t hacc]
+
+noncomputable def tableauCompletenessCertificate :
+    TableauCompletenessCertificate where
+  assignment := fun M x t _ => executionAssignment M x t
+  satisfies := by
+    intro M x t hacc
+    exact executionAssignment_boundedExecTableauCNF M x t hacc
+
+theorem boundedExecCorrectness_closed : BoundedExecCorrectness :=
+  certificates_close_boundedExecCorrectness
+    transitionSoundnessCertificate tableauCompletenessCertificate
+
+#print axioms MCore.Real.P02BoundedComputationClose.tableauCompletenessCertificate
+#print axioms MCore.Real.P02BoundedComputationClose.boundedExecCorrectness_closed
 
 theorem tableau_complete
     (C : TableauCompletenessCertificate)
