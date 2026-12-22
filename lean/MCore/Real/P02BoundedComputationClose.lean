@@ -289,6 +289,697 @@ theorem rightVar_injective_valid
   unfold rightVar at h
   exact Nat.add_left_cancel h
 
+
+theorem headBase_le_leftBase
+    (M : PolyDTMCandidate) (x : BitString) (t : Nat) :
+    headBase M t ≤ leftBase M x t := by
+  unfold leftBase
+  exact Nat.le_add_right _ _
+
+theorem leftBase_le_rightBase
+    (M : PolyDTMCandidate) (x : BitString) (t : Nat) :
+    leftBase M x t ≤ rightBase M x t := by
+  unfold rightBase
+  exact Nat.le_add_right _ _
+
+theorem stateVar_ne_headVar_valid
+    (M : PolyDTMCandidate) (t s₁ s₂ : Nat)
+    (q : Fin (M.stateCount + 1)) (a : Option Bool)
+    (hs₁ : s₁ ≤ t) :
+    stateVar M t s₁ q ≠ headVar M t s₂ a := by
+  intro h
+  have hlt := stateVar_lt_headBase_valid M t s₁ q hs₁
+  have hge := headVar_ge_headBase M t s₂ a
+  omega
+
+theorem stateVar_ne_leftVar_valid
+    (M : PolyDTMCandidate) (x : BitString) (t s₁ s₂ i : Nat)
+    (q : Fin (M.stateCount + 1)) (a : Option Bool)
+    (hs₁ : s₁ ≤ t) :
+    stateVar M t s₁ q ≠ leftVar M x t s₂ i a := by
+  intro h
+  have hlt := stateVar_lt_headBase_valid M t s₁ q hs₁
+  have hbase := headBase_le_leftBase M x t
+  have hge := leftVar_ge_leftBase M x t s₂ i a
+  omega
+
+theorem stateVar_ne_rightVar_valid
+    (M : PolyDTMCandidate) (x : BitString) (t s₁ s₂ i : Nat)
+    (q : Fin (M.stateCount + 1)) (a : Option Bool)
+    (hs₁ : s₁ ≤ t) :
+    stateVar M t s₁ q ≠ rightVar M x t s₂ i a := by
+  intro h
+  have hlt := stateVar_lt_headBase_valid M t s₁ q hs₁
+  have hbl := headBase_le_leftBase M x t
+  have hlr := leftBase_le_rightBase M x t
+  have hge := rightVar_ge_rightBase M x t s₂ i a
+  omega
+
+theorem headVar_ne_leftVar_valid
+    (M : PolyDTMCandidate) (x : BitString) (t s₁ s₂ i : Nat)
+    (a b : Option Bool)
+    (hs₁ : s₁ ≤ t) :
+    headVar M t s₁ a ≠ leftVar M x t s₂ i b := by
+  intro h
+  have hlt := headVar_lt_leftBase_valid M x t s₁ a hs₁
+  have hge := leftVar_ge_leftBase M x t s₂ i b
+  omega
+
+theorem headVar_ne_rightVar_valid
+    (M : PolyDTMCandidate) (x : BitString) (t s₁ s₂ i : Nat)
+    (a b : Option Bool)
+    (hs₁ : s₁ ≤ t) :
+    headVar M t s₁ a ≠ rightVar M x t s₂ i b := by
+  intro h
+  have hlt := headVar_lt_leftBase_valid M x t s₁ a hs₁
+  have hlr := leftBase_le_rightBase M x t
+  have hge := rightVar_ge_rightBase M x t s₂ i b
+  omega
+
+theorem leftVar_ne_rightVar_valid
+    (M : PolyDTMCandidate) (x : BitString) (t s₁ i₁ s₂ i₂ : Nat)
+    (a b : Option Bool)
+    (hs₁ : s₁ ≤ t) (hi₁ : i₁ < radius x t) :
+    leftVar M x t s₁ i₁ a ≠ rightVar M x t s₂ i₂ b := by
+  intro h
+  have hlt := leftVar_lt_rightBase_valid M x t s₁ i₁ a hs₁ hi₁
+  have hge := rightVar_ge_rightBase M x t s₂ i₂ b
+  omega
+
+theorem headVar_ne_stateVar_valid
+    (M : PolyDTMCandidate) (t s₁ s₂ : Nat)
+    (a : Option Bool) (q : Fin (M.stateCount + 1))
+    (hs₂ : s₂ ≤ t) :
+    headVar M t s₁ a ≠ stateVar M t s₂ q :=
+  fun h => stateVar_ne_headVar_valid M t s₂ s₁ q a hs₂ h.symm
+
+theorem leftVar_ne_stateVar_valid
+    (M : PolyDTMCandidate) (x : BitString) (t s₁ i s₂ : Nat)
+    (a : Option Bool) (q : Fin (M.stateCount + 1))
+    (hs₂ : s₂ ≤ t) :
+    leftVar M x t s₁ i a ≠ stateVar M t s₂ q :=
+  fun h => stateVar_ne_leftVar_valid M x t s₂ s₁ i q a hs₂ h.symm
+
+theorem rightVar_ne_stateVar_valid
+    (M : PolyDTMCandidate) (x : BitString) (t s₁ i s₂ : Nat)
+    (a : Option Bool) (q : Fin (M.stateCount + 1))
+    (hs₂ : s₂ ≤ t) :
+    rightVar M x t s₁ i a ≠ stateVar M t s₂ q :=
+  fun h => stateVar_ne_rightVar_valid M x t s₂ s₁ i q a hs₂ h.symm
+
+theorem leftVar_ne_headVar_valid
+    (M : PolyDTMCandidate) (x : BitString) (t s₁ i s₂ : Nat)
+    (a b : Option Bool)
+    (hs₂ : s₂ ≤ t) :
+    leftVar M x t s₁ i a ≠ headVar M t s₂ b :=
+  fun h => headVar_ne_leftVar_valid M x t s₂ s₁ i b a hs₂ h.symm
+
+theorem rightVar_ne_headVar_valid
+    (M : PolyDTMCandidate) (x : BitString) (t s₁ i s₂ : Nat)
+    (a b : Option Bool)
+    (hs₂ : s₂ ≤ t) :
+    rightVar M x t s₁ i a ≠ headVar M t s₂ b :=
+  fun h => headVar_ne_rightVar_valid M x t s₂ s₁ i b a hs₂ h.symm
+
+theorem rightVar_ne_leftVar_valid
+    (M : PolyDTMCandidate) (x : BitString) (t s₁ i₁ s₂ i₂ : Nat)
+    (a b : Option Bool)
+    (hs₂ : s₂ ≤ t) (hi₂ : i₂ < radius x t) :
+    rightVar M x t s₁ i₁ a ≠ leftVar M x t s₂ i₂ b :=
+  fun h => leftVar_ne_rightVar_valid M x t s₂ i₂ s₁ i₁ b a hs₂ hi₂ h.symm
+
+
+/-- Canonical satisfying assignment induced directly by the genuine bounded
+execution.  A variable is true exactly when it names the actually realized
+state/head/tape symbol at some valid tableau coordinate. -/
+noncomputable def executionAssignment
+    (M : PolyDTMCandidate) (x : BitString) (t : Nat) : Assignment :=
+  fun n => by
+    classical
+    exact if _h : (
+      (∃ s : Nat, s ≤ t ∧
+        n = stateVar M t s
+          (M.machine.run s (initialTMConfig M.machine x)).state) ∨
+      (∃ s : Nat, s ≤ t ∧
+        n = headVar M t s
+          (M.machine.run s (initialTMConfig M.machine x)).tape.head) ∨
+      (∃ s i : Nat, s ≤ t ∧ i < radius x t ∧
+        n = leftVar M x t s i
+          ((M.machine.run s (initialTMConfig M.machine x)).tape.left.getD
+            i M.machine.blank)) ∨
+      (∃ s i : Nat, s ≤ t ∧ i < radius x t ∧
+        n = rightVar M x t s i
+          ((M.machine.run s (initialTMConfig M.machine x)).tape.right.getD
+            i M.machine.blank))) then true else false
+
+theorem executionAssignment_stateVar
+    (M : PolyDTMCandidate) (x : BitString) (t s : Nat)
+    (q : Fin (M.stateCount + 1))
+    (hs : s ≤ t) :
+    executionAssignment M x t (stateVar M t s q) =
+      decide (q =
+        (M.machine.run s (initialTMConfig M.machine x)).state) := by
+  classical
+  let cfg :=
+    M.machine.run s (initialTMConfig M.machine x)
+  by_cases hq : q = cfg.state
+  · subst q
+    have hp :
+        (∃ s' : Nat, s' ≤ t ∧
+          stateVar M t s
+              (M.machine.run s (initialTMConfig M.machine x)).state =
+            stateVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).state) ∨
+        (∃ s' : Nat, s' ≤ t ∧
+          stateVar M t s
+              (M.machine.run s (initialTMConfig M.machine x)).state =
+            headVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).tape.head) ∨
+        (∃ s' i : Nat, s' ≤ t ∧ i < radius x t ∧
+          stateVar M t s
+              (M.machine.run s (initialTMConfig M.machine x)).state =
+            leftVar M x t s' i
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.left.getD
+                i M.machine.blank)) ∨
+        (∃ s' i : Nat, s' ≤ t ∧ i < radius x t ∧
+          stateVar M t s
+              (M.machine.run s (initialTMConfig M.machine x)).state =
+            rightVar M x t s' i
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.right.getD
+                i M.machine.blank)) := by
+      exact Or.inl ⟨s, hs, rfl⟩
+    simp only [executionAssignment]
+    rw [dif_pos hp]
+    simp [cfg]
+  · have hnot :
+      ¬ (
+        (∃ s' : Nat, s' ≤ t ∧
+          stateVar M t s q =
+            stateVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).state) ∨
+        (∃ s' : Nat, s' ≤ t ∧
+          stateVar M t s q =
+            headVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).tape.head) ∨
+        (∃ s' i : Nat, s' ≤ t ∧ i < radius x t ∧
+          stateVar M t s q =
+            leftVar M x t s' i
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.left.getD
+                i M.machine.blank)) ∨
+        (∃ s' i : Nat, s' ≤ t ∧ i < radius x t ∧
+          stateVar M t s q =
+            rightVar M x t s' i
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.right.getD
+                i M.machine.blank))) := by
+      intro h
+      rcases h with hstate | hhead | hleft | hright
+      · rcases hstate with ⟨s', hs', heq⟩
+        have hinj := stateVar_injective_valid M t s s' q
+          (M.machine.run s' (initialTMConfig M.machine x)).state hs hs' heq
+        exact hq (by
+          change q = cfg.state
+          simpa [cfg, hinj.1] using hinj.2)
+      · rcases hhead with ⟨s', hs', heq⟩
+        exact stateVar_ne_headVar_valid M t s s' q
+          (M.machine.run s' (initialTMConfig M.machine x)).tape.head hs heq
+      · rcases hleft with ⟨s', i, hs', hi, heq⟩
+        exact stateVar_ne_leftVar_valid M x t s s' i q
+          ((M.machine.run s' (initialTMConfig M.machine x)).tape.left.getD
+            i M.machine.blank) hs heq
+      · rcases hright with ⟨s', i, hs', hi, heq⟩
+        exact stateVar_ne_rightVar_valid M x t s s' i q
+          ((M.machine.run s' (initialTMConfig M.machine x)).tape.right.getD
+            i M.machine.blank) hs heq
+    have hfalse :
+        executionAssignment M x t (stateVar M t s q) = false := by
+      simp only [executionAssignment]
+      rw [dif_neg hnot]
+    rw [hfalse]
+    simp [cfg, hq]
+
+
+theorem executionAssignment_headVar
+    (M : PolyDTMCandidate) (x : BitString) (t s : Nat)
+    (a : Option Bool) (hs : s ≤ t) :
+    executionAssignment M x t (headVar M t s a) =
+      decide (a =
+        (M.machine.run s (initialTMConfig M.machine x)).tape.head) := by
+  classical
+  let cfg := M.machine.run s (initialTMConfig M.machine x)
+  by_cases ha : a = cfg.tape.head
+  · subst a
+    have hp :
+        (∃ s' : Nat, s' ≤ t ∧
+          headVar M t s
+              (M.machine.run s (initialTMConfig M.machine x)).tape.head =
+            stateVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).state) ∨
+        (∃ s' : Nat, s' ≤ t ∧
+          headVar M t s
+              (M.machine.run s (initialTMConfig M.machine x)).tape.head =
+            headVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).tape.head) ∨
+        (∃ s' i : Nat, s' ≤ t ∧ i < radius x t ∧
+          headVar M t s
+              (M.machine.run s (initialTMConfig M.machine x)).tape.head =
+            leftVar M x t s' i
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.left.getD
+                i M.machine.blank)) ∨
+        (∃ s' i : Nat, s' ≤ t ∧ i < radius x t ∧
+          headVar M t s
+              (M.machine.run s (initialTMConfig M.machine x)).tape.head =
+            rightVar M x t s' i
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.right.getD
+                i M.machine.blank)) := by
+      exact Or.inr (Or.inl ⟨s, hs, rfl⟩)
+    simp only [executionAssignment]
+    rw [dif_pos hp]
+    simp [cfg]
+  · have hnot :
+      ¬ (
+        (∃ s' : Nat, s' ≤ t ∧
+          headVar M t s a =
+            stateVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).state) ∨
+        (∃ s' : Nat, s' ≤ t ∧
+          headVar M t s a =
+            headVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).tape.head) ∨
+        (∃ s' i : Nat, s' ≤ t ∧ i < radius x t ∧
+          headVar M t s a =
+            leftVar M x t s' i
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.left.getD
+                i M.machine.blank)) ∨
+        (∃ s' i : Nat, s' ≤ t ∧ i < radius x t ∧
+          headVar M t s a =
+            rightVar M x t s' i
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.right.getD
+                i M.machine.blank))) := by
+      intro h
+      rcases h with hstate | hhead | hleft | hright
+      · rcases hstate with ⟨s', hs', heq⟩
+        exact headVar_ne_stateVar_valid M t s s' a
+          (M.machine.run s' (initialTMConfig M.machine x)).state hs' heq
+      · rcases hhead with ⟨s', hs', heq⟩
+        have hinj := headVar_injective_valid M t s s' a
+          (M.machine.run s' (initialTMConfig M.machine x)).tape.head hs hs' heq
+        exact ha (by
+          change a = cfg.tape.head
+          simpa [cfg, hinj.1] using hinj.2)
+      · rcases hleft with ⟨s', i, hs', hi, heq⟩
+        exact headVar_ne_leftVar_valid M x t s s' i a
+          ((M.machine.run s' (initialTMConfig M.machine x)).tape.left.getD
+            i M.machine.blank) hs heq
+      · rcases hright with ⟨s', i, hs', hi, heq⟩
+        exact headVar_ne_rightVar_valid M x t s s' i a
+          ((M.machine.run s' (initialTMConfig M.machine x)).tape.right.getD
+            i M.machine.blank) hs heq
+    have hfalse :
+        executionAssignment M x t (headVar M t s a) = false := by
+      simp only [executionAssignment]
+      rw [dif_neg hnot]
+    rw [hfalse]
+    simp [cfg, ha]
+
+theorem executionAssignment_leftVar
+    (M : PolyDTMCandidate) (x : BitString) (t s i : Nat)
+    (a : Option Bool) (hs : s ≤ t) (hi : i < radius x t) :
+    executionAssignment M x t (leftVar M x t s i a) =
+      decide (a =
+        (M.machine.run s (initialTMConfig M.machine x)).tape.left.getD
+          i M.machine.blank) := by
+  classical
+  let cfg := M.machine.run s (initialTMConfig M.machine x)
+  by_cases ha : a = cfg.tape.left.getD i M.machine.blank
+  · subst a
+    have hp :
+        (∃ s' : Nat, s' ≤ t ∧
+          leftVar M x t s i
+              ((M.machine.run s (initialTMConfig M.machine x)).tape.left.getD
+                i M.machine.blank) =
+            stateVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).state) ∨
+        (∃ s' : Nat, s' ≤ t ∧
+          leftVar M x t s i
+              ((M.machine.run s (initialTMConfig M.machine x)).tape.left.getD
+                i M.machine.blank) =
+            headVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).tape.head) ∨
+        (∃ s' i' : Nat, s' ≤ t ∧ i' < radius x t ∧
+          leftVar M x t s i
+              ((M.machine.run s (initialTMConfig M.machine x)).tape.left.getD
+                i M.machine.blank) =
+            leftVar M x t s' i'
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.left.getD
+                i' M.machine.blank)) ∨
+        (∃ s' i' : Nat, s' ≤ t ∧ i' < radius x t ∧
+          leftVar M x t s i
+              ((M.machine.run s (initialTMConfig M.machine x)).tape.left.getD
+                i M.machine.blank) =
+            rightVar M x t s' i'
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.right.getD
+                i' M.machine.blank)) := by
+      exact Or.inr (Or.inr (Or.inl ⟨s, i, hs, hi, rfl⟩))
+    simp only [executionAssignment]
+    rw [dif_pos hp]
+    simp [cfg]
+  · have hnot :
+      ¬ (
+        (∃ s' : Nat, s' ≤ t ∧
+          leftVar M x t s i a =
+            stateVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).state) ∨
+        (∃ s' : Nat, s' ≤ t ∧
+          leftVar M x t s i a =
+            headVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).tape.head) ∨
+        (∃ s' i' : Nat, s' ≤ t ∧ i' < radius x t ∧
+          leftVar M x t s i a =
+            leftVar M x t s' i'
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.left.getD
+                i' M.machine.blank)) ∨
+        (∃ s' i' : Nat, s' ≤ t ∧ i' < radius x t ∧
+          leftVar M x t s i a =
+            rightVar M x t s' i'
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.right.getD
+                i' M.machine.blank))) := by
+      intro h
+      rcases h with hstate | hhead | hleft | hright
+      · rcases hstate with ⟨s', hs', heq⟩
+        exact leftVar_ne_stateVar_valid M x t s i s' a
+          (M.machine.run s' (initialTMConfig M.machine x)).state hs' heq
+      · rcases hhead with ⟨s', hs', heq⟩
+        exact leftVar_ne_headVar_valid M x t s i s' a
+          (M.machine.run s' (initialTMConfig M.machine x)).tape.head hs' heq
+      · rcases hleft with ⟨s', i', hs', hi', heq⟩
+        have hinj := leftVar_injective_valid M x t s i s' i' a
+          ((M.machine.run s' (initialTMConfig M.machine x)).tape.left.getD
+            i' M.machine.blank) hs hs' hi hi' heq
+        exact ha (by
+          change a = cfg.tape.left.getD i M.machine.blank
+          simpa [cfg, hinj.1, hinj.2.1] using hinj.2.2)
+      · rcases hright with ⟨s', i', hs', hi', heq⟩
+        exact leftVar_ne_rightVar_valid M x t s i s' i' a
+          ((M.machine.run s' (initialTMConfig M.machine x)).tape.right.getD
+            i' M.machine.blank) hs hi heq
+    have hfalse :
+        executionAssignment M x t (leftVar M x t s i a) = false := by
+      simp only [executionAssignment]
+      rw [dif_neg hnot]
+    rw [hfalse]
+    simpa [cfg] using ha
+
+theorem executionAssignment_rightVar
+    (M : PolyDTMCandidate) (x : BitString) (t s i : Nat)
+    (a : Option Bool) (hs : s ≤ t) (hi : i < radius x t) :
+    executionAssignment M x t (rightVar M x t s i a) =
+      decide (a =
+        (M.machine.run s (initialTMConfig M.machine x)).tape.right.getD
+          i M.machine.blank) := by
+  classical
+  let cfg := M.machine.run s (initialTMConfig M.machine x)
+  by_cases ha : a = cfg.tape.right.getD i M.machine.blank
+  · subst a
+    have hp :
+        (∃ s' : Nat, s' ≤ t ∧
+          rightVar M x t s i
+              ((M.machine.run s (initialTMConfig M.machine x)).tape.right.getD
+                i M.machine.blank) =
+            stateVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).state) ∨
+        (∃ s' : Nat, s' ≤ t ∧
+          rightVar M x t s i
+              ((M.machine.run s (initialTMConfig M.machine x)).tape.right.getD
+                i M.machine.blank) =
+            headVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).tape.head) ∨
+        (∃ s' i' : Nat, s' ≤ t ∧ i' < radius x t ∧
+          rightVar M x t s i
+              ((M.machine.run s (initialTMConfig M.machine x)).tape.right.getD
+                i M.machine.blank) =
+            leftVar M x t s' i'
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.left.getD
+                i' M.machine.blank)) ∨
+        (∃ s' i' : Nat, s' ≤ t ∧ i' < radius x t ∧
+          rightVar M x t s i
+              ((M.machine.run s (initialTMConfig M.machine x)).tape.right.getD
+                i M.machine.blank) =
+            rightVar M x t s' i'
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.right.getD
+                i' M.machine.blank)) := by
+      exact Or.inr (Or.inr (Or.inr ⟨s, i, hs, hi, rfl⟩))
+    simp only [executionAssignment]
+    rw [dif_pos hp]
+    simp [cfg]
+  · have hnot :
+      ¬ (
+        (∃ s' : Nat, s' ≤ t ∧
+          rightVar M x t s i a =
+            stateVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).state) ∨
+        (∃ s' : Nat, s' ≤ t ∧
+          rightVar M x t s i a =
+            headVar M t s'
+              (M.machine.run s' (initialTMConfig M.machine x)).tape.head) ∨
+        (∃ s' i' : Nat, s' ≤ t ∧ i' < radius x t ∧
+          rightVar M x t s i a =
+            leftVar M x t s' i'
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.left.getD
+                i' M.machine.blank)) ∨
+        (∃ s' i' : Nat, s' ≤ t ∧ i' < radius x t ∧
+          rightVar M x t s i a =
+            rightVar M x t s' i'
+              ((M.machine.run s' (initialTMConfig M.machine x)).tape.right.getD
+                i' M.machine.blank))) := by
+      intro h
+      rcases h with hstate | hhead | hleft | hright
+      · rcases hstate with ⟨s', hs', heq⟩
+        exact rightVar_ne_stateVar_valid M x t s i s' a
+          (M.machine.run s' (initialTMConfig M.machine x)).state hs' heq
+      · rcases hhead with ⟨s', hs', heq⟩
+        exact rightVar_ne_headVar_valid M x t s i s' a
+          (M.machine.run s' (initialTMConfig M.machine x)).tape.head hs' heq
+      · rcases hleft with ⟨s', i', hs', hi', heq⟩
+        exact rightVar_ne_leftVar_valid M x t s i s' i' a
+          ((M.machine.run s' (initialTMConfig M.machine x)).tape.left.getD
+            i' M.machine.blank) hs' hi' heq
+      · rcases hright with ⟨s', i', hs', hi', heq⟩
+        have hinj := rightVar_injective_valid M x t s i s' i' a
+          ((M.machine.run s' (initialTMConfig M.machine x)).tape.right.getD
+            i' M.machine.blank) hs hs' hi hi' heq
+        exact ha (by
+          change a = cfg.tape.right.getD i M.machine.blank
+          simpa [cfg, hinj.1, hinj.2.1] using hinj.2.2)
+    have hfalse :
+        executionAssignment M x t (rightVar M x t s i a) = false := by
+      simp only [executionAssignment]
+      rw [dif_neg hnot]
+    rw [hfalse]
+    simpa [cfg] using ha
+
+
+theorem executionAssignment_snapshot_matches
+    (M : PolyDTMCandidate) (x : BitString) (t s : Nat)
+    (hs : s ≤ t) :
+    SnapshotMatches (executionAssignment M x t) M x t s
+      (M.machine.run s (initialTMConfig M.machine x)) := by
+  unfold SnapshotMatches
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro q
+    exact executionAssignment_stateVar M x t s q hs
+  · intro a
+    exact executionAssignment_headVar M x t s a hs
+  · intro i hi a
+    exact executionAssignment_leftVar M x t s i a hs hi
+  · intro i hi a
+    exact executionAssignment_rightVar M x t s i a hs hi
+
+theorem setStateClauses_satisfied_of_assignment
+    (sigma : Assignment)
+    (guard : Clause)
+    (M : PolyDTMCandidate)
+    (t s : Nat)
+    (target : Fin (M.stateCount + 1))
+    (hvals : ∀ q : Fin (M.stateCount + 1),
+      sigma (stateVar M t s q) = decide (q = target)) :
+    evalCNF sigma (setStateClauses guard M t s target) = true := by
+  apply evalCNF_true_of_forall_mem
+  intro c hc
+  unfold setStateClauses at hc
+  rcases List.mem_ofFn.mp hc with ⟨q, rfl⟩
+  rw [evalClause_append]
+  have hlit :
+      evalLiteral sigma
+        (litFor (stateVar M t s q) (decide (q = target))) = true := by
+    exact (eval_litFor_true_iff sigma
+      (stateVar M t s q) (decide (q = target))).2 (hvals q)
+  simp [evalClause, hlit]
+
+theorem setSymbolClauses_satisfied_of_assignment
+    (sigma : Assignment)
+    (guard : Clause)
+    (varAt : Option Bool → Nat)
+    (target : Option Bool)
+    (hvals : ∀ a : Option Bool,
+      sigma (varAt a) = decide (a = target)) :
+    evalCNF sigma (setSymbolClauses guard varAt target) = true := by
+  apply evalCNF_true_of_forall_mem
+  intro c hc
+  unfold setSymbolClauses at hc
+  rw [List.mem_map] at hc
+  rcases hc with ⟨a, ha, rfl⟩
+  rw [evalClause_append]
+  have hlit :
+      evalLiteral sigma (litFor (varAt a) (decide (a = target))) = true := by
+    exact (eval_litFor_true_iff sigma
+      (varAt a) (decide (a = target))).2 (hvals a)
+  simp [evalClause, hlit]
+
+theorem evalCNF_append_eq
+    (sigma : Assignment) (a b : CNF) :
+    evalCNF sigma (a ++ b) =
+      Bool.and (evalCNF sigma a) (evalCNF sigma b) := by
+  induction a with
+  | nil =>
+      rfl
+  | cons c cs ih =>
+      simp [evalCNF, ih, Bool.and_assoc]
+
+theorem executionAssignment_initialCNF
+    (M : PolyDTMCandidate) (x : BitString) (t : Nat) :
+    evalCNF (executionAssignment M x t) (initialCNF M x t) = true := by
+  let sigma := executionAssignment M x t
+  let cfg := initialTMConfig M.machine x
+  have hmatch :
+      SnapshotMatches sigma M x t 0 cfg := by
+    simpa [sigma, cfg] using
+      executionAssignment_snapshot_matches M x t 0 (Nat.zero_le t)
+  rcases hmatch with ⟨hstate, hhead, hleft, hright⟩
+  have hs :
+      evalCNF sigma
+        (setStateClauses [] M t 0 M.machine.initial) = true := by
+    apply setStateClauses_satisfied_of_assignment
+    intro q
+    simpa [cfg, initialTMConfig] using hstate q
+  have hh :
+      evalCNF sigma
+        (setSymbolClauses [] (headVar M t 0) (inputTape x).head) = true := by
+    apply setSymbolClauses_satisfied_of_assignment
+    intro a
+    simpa [cfg, initialTMConfig] using hhead a
+  have hl :
+      evalCNF sigma
+        ((List.range (radius x t)).flatMap fun i =>
+          setLeftCell [] M x t 0 i
+            ((inputTape x).left.getD i M.machine.blank)) = true := by
+    apply evalCNF_true_of_forall_mem
+    intro clause hclause
+    simp only [List.mem_flatMap, List.mem_range] at hclause
+    rcases hclause with ⟨i, hi, hc⟩
+    have hcell :
+        evalCNF sigma
+          (setLeftCell [] M x t 0 i
+            ((inputTape x).left.getD i M.machine.blank)) = true := by
+      unfold setLeftCell
+      apply setSymbolClauses_satisfied_of_assignment
+      intro a
+      simpa [cfg, initialTMConfig] using hleft i hi a
+    exact evalCNF_member_true sigma _ clause hc hcell
+  have hr :
+      evalCNF sigma
+        ((List.range (radius x t)).flatMap fun i =>
+          setRightCell [] M x t 0 i
+            ((inputTape x).right.getD i M.machine.blank)) = true := by
+    apply evalCNF_true_of_forall_mem
+    intro clause hclause
+    simp only [List.mem_flatMap, List.mem_range] at hclause
+    rcases hclause with ⟨i, hi, hc⟩
+    have hcell :
+        evalCNF sigma
+          (setRightCell [] M x t 0 i
+            ((inputTape x).right.getD i M.machine.blank)) = true := by
+      unfold setRightCell
+      apply setSymbolClauses_satisfied_of_assignment
+      intro a
+      simpa [cfg, initialTMConfig] using hright i hi a
+    exact evalCNF_member_true sigma _ clause hc hcell
+  unfold initialCNF
+  rw [evalCNF_append_eq, evalCNF_append_eq, evalCNF_append_eq]
+  have hs' :
+      evalCNF (executionAssignment M x t)
+        (setStateClauses [] M t 0 M.machine.initial) = true := by
+    simpa [sigma] using hs
+  have hh' :
+      evalCNF (executionAssignment M x t)
+        (setSymbolClauses [] (headVar M t 0) (inputTape x).head) = true := by
+    simpa [sigma] using hh
+  have hl' :
+      evalCNF (executionAssignment M x t)
+        ((List.range (radius x t)).flatMap fun i =>
+          setLeftCell [] M x t 0 i
+            ((inputTape x).left.getD i M.machine.blank)) = true := by
+    simpa [sigma] using hl
+  have hr' :
+      evalCNF (executionAssignment M x t)
+        ((List.range (radius x t)).flatMap fun i =>
+          setRightCell [] M x t 0 i
+            ((inputTape x).right.getD i M.machine.blank)) = true := by
+    simpa [sigma] using hr
+  simp only [Bool.and_eq_true, hs', hh', true_and]
+  exact ⟨hl', hr'⟩
+
+
+theorem evalClause_true_of_member_true
+    (sigma : Assignment) (c : Clause) (l : Literal)
+    (hl : l ∈ c)
+    (htrue : evalLiteral sigma l = true) :
+    evalClause sigma c = true := by
+  induction c with
+  | nil =>
+      cases hl
+  | cons d ds ih =>
+      simp only [List.mem_cons] at hl
+      rcases hl with rfl | hl
+      · simp [evalClause, htrue]
+      · have ht := ih hl
+        simp [evalClause, ht]
+
+theorem acceptingStateLiteral_mem
+    (M : PolyDTMCandidate) (t : Nat)
+    (q : Fin (M.stateCount + 1))
+    (hacc : M.accepting q = true) :
+    pos (stateVar M t t q) ∈ acceptingStateLits M t := by
+  unfold acceptingStateLits
+  apply List.mem_filterMap.mpr
+  refine ⟨q, ?_, ?_⟩
+  · exact List.mem_ofFn.mpr ⟨q, rfl⟩
+  · simp [hacc]
+
+theorem executionAssignment_finalAcceptanceCNF
+    (M : PolyDTMCandidate) (x : BitString) (t : Nat)
+    (hacc : AcceptsAtFuel M x t) :
+    evalCNF (executionAssignment M x t)
+      (finalAcceptanceCNF M t) = true := by
+  let cfg := M.machine.run t (initialTMConfig M.machine x)
+  have hstate :
+      executionAssignment M x t (stateVar M t t cfg.state) = true := by
+    have h :=
+      executionAssignment_stateVar M x t t cfg.state (Nat.le_refl t)
+    simpa [cfg] using h
+  have hmem :
+      pos (stateVar M t t cfg.state) ∈ acceptingStateLits M t := by
+    apply acceptingStateLiteral_mem
+    simpa [AcceptsAtFuel, cfg] using hacc
+  have hlit :
+      evalLiteral (executionAssignment M x t)
+        (pos (stateVar M t t cfg.state)) = true := by
+    simp [evalLiteral, pos, hstate]
+  have hclause :
+      evalClause (executionAssignment M x t)
+        (acceptingStateLits M t) = true :=
+    evalClause_true_of_member_true _ _ _ hmem hlit
+  simpa [finalAcceptanceCNF, evalCNF] using hclause
+
 theorem transitionCaseCNF_mem_transitionsCNF
     (M : PolyDTMCandidate)
     (x : BitString)
@@ -1014,6 +1705,19 @@ def TransitionSoundnessGap : Prop :=
 def TableauCompletenessGap : Prop :=
   Nonempty TableauCompletenessCertificate
 
+#print axioms MCore.Real.P02BoundedComputationClose.executionAssignment_stateVar
+#print axioms MCore.Real.P02BoundedComputationClose.executionAssignment_snapshot_matches
+#print axioms MCore.Real.P02BoundedComputationClose.executionAssignment_initialCNF
+#print axioms MCore.Real.P02BoundedComputationClose.executionAssignment_finalAcceptanceCNF
+#print axioms MCore.Real.P02BoundedComputationClose.executionAssignment_headVar
+#print axioms MCore.Real.P02BoundedComputationClose.executionAssignment_leftVar
+#print axioms MCore.Real.P02BoundedComputationClose.executionAssignment_rightVar
+#print axioms MCore.Real.P02BoundedComputationClose.stateVar_ne_headVar_valid
+#print axioms MCore.Real.P02BoundedComputationClose.stateVar_ne_leftVar_valid
+#print axioms MCore.Real.P02BoundedComputationClose.stateVar_ne_rightVar_valid
+#print axioms MCore.Real.P02BoundedComputationClose.headVar_ne_leftVar_valid
+#print axioms MCore.Real.P02BoundedComputationClose.headVar_ne_rightVar_valid
+#print axioms MCore.Real.P02BoundedComputationClose.leftVar_ne_rightVar_valid
 #print axioms MCore.Real.P02BoundedComputationClose.tableauSlot_injective_valid
 #print axioms MCore.Real.P02BoundedComputationClose.stateVar_injective_valid
 #print axioms MCore.Real.P02BoundedComputationClose.headVar_injective_valid
