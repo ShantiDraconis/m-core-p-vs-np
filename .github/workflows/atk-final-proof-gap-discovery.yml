@@ -28,6 +28,11 @@ jobs:
           test: false
           lint: false
 
+      - name: Resolve pinned dependencies
+        run: |
+          set -euo pipefail
+          lake update
+
       - name: Snapshot certificate corpus
         run: |
           set -euo pipefail
@@ -42,6 +47,14 @@ jobs:
         run: |
           set -euo pipefail
           python3 research/evidence/synthesize_final_gaps.py
+
+      - name: Build research dependencies
+        run: |
+          set -euo pipefail
+          lake build MCore.Real.P01FinalCertificate
+          lake build MCore.Real.P02G21G22Attack
+          lake build MCore.Real.FinalProofEvidencePromotion
+          lake build MCore.Research.PatternCalculator
 
       - name: Auto-formalize newly detected patterns
         run: |

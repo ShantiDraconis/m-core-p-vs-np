@@ -1,3 +1,4 @@
+import Mathlib.Data.Int.Basic
 import Lean.Elab.Tactic.Omega
 import MCore.P012.P012OddPrimeGap
 import MCore.P012.P012SignedOrientationInterpretation
@@ -13,6 +14,7 @@ def toOneDisplacementNumerator (p q : Nat) : Int :=
 theorem toOneDisplacementNumerator_eq
     (p q : Nat) :
     toOneDisplacementNumerator p q = Int.ofNat (p + q) := by
+  unfold toOneDisplacementNumerator
   omega
 
 /-- Opposite traversal p/q -> -q/q = -1 has displacement -(p+q)/q. -/
@@ -22,6 +24,7 @@ def toNegOneDisplacementNumerator (p q : Nat) : Int :=
 theorem toNegOneDisplacementNumerator_eq
     (p q : Nat) :
     toNegOneDisplacementNumerator p q = -(Int.ofNat (p + q)) := by
+  unfold toNegOneDisplacementNumerator
   omega
 
 /-- Specialized q=3 facts recover the original 5/3 and -5/3 displacements. -/
