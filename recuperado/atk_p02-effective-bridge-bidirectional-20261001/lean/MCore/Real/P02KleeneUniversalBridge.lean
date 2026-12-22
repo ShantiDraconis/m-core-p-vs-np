@@ -36,9 +36,9 @@ structure CanonicalSATFixedPointRealizer
   bitsOf : K.Code → BitString
   flips_of_fixed :
     ∀ c : K.Code,
-      K.eval (K.compile c) = K.eval c →
-      CanonicalSAT (bitsOf c) ↔
-        ¬ DeclaredAccepts M (bitsOf c)
+      (K.eval (K.compile c) = K.eval c) →
+        (CanonicalSAT (bitsOf c) ↔
+          ¬ DeclaredAccepts M (bitsOf c))
 
 theorem kleene_fixed_point
     {M : PolyDTMCandidate}
@@ -78,23 +78,28 @@ theorem counterexample_fails
     {M : PolyDTMCandidate}
     (B : CandidateKleeneBridge M) :
     ¬ M.CorrectAt CanonicalSAT (counterexample B) := by
+  have hfix :
+      B.compiler.eval (B.compiler.compile (fixedCode B)) =
+        B.compiler.eval (fixedCode B) :=
+    fixedCode_spec B
   have hflip :
       CanonicalSAT (counterexample B) ↔
         ¬ DeclaredAccepts M (counterexample B) := by
     change
       CanonicalSAT (B.realizer.bitsOf (fixedCode B)) ↔
         ¬ DeclaredAccepts M (B.realizer.bitsOf (fixedCode B))
-    exact B.realizer.flips_of_fixed
+    exact CanonicalSATFixedPointRealizer.flips_of_fixed
+      B.realizer
       (fixedCode B)
-      (fixedCode_spec B)
+      hfix
   intro hCorrect
-  change
-    M.machine.HaltsWithin
-        (M.timeBound (counterexample B).length)
-        (initialTMConfig M.machine (counterexample B)) ∧
-      (DeclaredAccepts M (counterexample B) ↔
-        CanonicalSAT (counterexample B)) at hCorrect
-  rcases hCorrect with ⟨_, hSem⟩
+  unfold PolyDTMCandidate.CorrectAt at hCorrect
+  dsimp at hCorrect
+  rcases hCorrect with ⟨_, hSem0⟩
+  have hSem :
+      DeclaredAccepts M (counterexample B) ↔
+        CanonicalSAT (counterexample B) := by
+    exact hSem0
   by_cases hAcc : DeclaredAccepts M (counterexample B)
   · have hSat : CanonicalSAT (counterexample B) :=
       hSem.mp hAcc
