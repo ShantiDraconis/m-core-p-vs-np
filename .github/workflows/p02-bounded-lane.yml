@@ -27,6 +27,10 @@ jobs:
           files=(
             lean/MCore/Real/P02BoundedSemanticInput.lean
             lean/MCore/Real/P02BoundedDomain.lean
+            lean/MCore/Real/P02BoundedFinalBridge.lean
+            lean/MCore/Real/P02BoundedOpenMath.lean
+            lean/MCore/Real/P02BoundedOpenMathFalsification.lean
+            lean/MCore/Real/P02SemanticStabilityLane.lean
           )
           for f in "${files[@]}"; do test -f "$f"; done
           ! grep -nE '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' "${files[@]}"
@@ -37,4 +41,11 @@ jobs:
             MCore.Real.P02BoundedDomain \
             MCore.Real.PhysicalMachineCore \
             MCore.Real.P02KleeneBridge \
-            MCore.Real.P02TableauCompletenessClose
+            MCore.Real.P02TableauCompletenessClose \
+            MCore.Real.P01FinalCertificate \
+            MCore.Real.FinalExternalCertificate \
+            MCore.Real.P02BoundedFinalBridge \
+            MCore.Real.P02BoundedOpenMath \
+            MCore.Real.P02BoundedOpenMathFalsification \
+            MCore.Real.P02SemanticStabilityLane
+
