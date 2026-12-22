@@ -2,6 +2,7 @@ import MCore.Real.P01RawMalformedTag
 import MCore.Real.P01RawMalformedUnary
 import MCore.Real.P01RawVerifierLift
 import MCore.Real.P01RawDecodeFailureShape
+import MCore.Real.P01RawDecodeFailureDescent
 import MCore.Real.P01ExactVerifierGlobalBudget
 import MCore.Real.P01CheckedEvalRunTagPrefix
 
@@ -21,6 +22,7 @@ open P01CheckedVerifierGlobalBudget
 open P01ExactVerifierGlobalBudget
 open P01RawDeadEnd
 open P01RawVerifierLift
+open P01NTMRunLaws
 
 abbrev VerifierConfig :=
   Configuration CheckedVerifierState (Option Bool)
@@ -152,13 +154,13 @@ theorem prepared_empty_fail_closed_exact
       terminal ∈ checkedVerifierMachine.runBranches 1 [start] := by
     dsimp [start, terminal]
     simp [NTM.runBranches, NTM.successors, NTM.stepBranch,
-      checkedVerifierMachine, preparedTape, Halted,
+      checkedVerifierMachine, preparedTape, P01NTMRunLaws.Halted,
       Tape.write, Tape.move]
-  have hhaltTerminal : Halted checkedVerifierMachine terminal := by
-    simp [terminal, Halted, checkedVerifierMachine]
+  have hhaltTerminal : P01NTMRunLaws.Halted checkedVerifierMachine terminal := by
+    simp [terminal, P01NTMRunLaws.Halted, checkedVerifierMachine]
   have hhalt1 :
       checkedVerifierMachine.HaltsWithin 1 start :=
-    haltsWithin_of_reaches_halted 1 start terminal hreach hhaltTerminal
+    P01CheckedVerifierDeterminism.haltsWithin_of_reaches_halted 1 start terminal hreach hhaltTerminal
   have hnot1 :
       ¬ checkedVerifierMachine.AcceptsWithin 1 start := by
     intro h
@@ -198,18 +200,14 @@ theorem prepared_truncated_tag_fail_closed_exact
     hh hn
 
 /-- decodeNat can fail only by exhausting a string of ones. -/
-theorem decodeNat_none_eq_replicate_true :
-    ∀ bits : BitString,
-      decodeNat bits = none →
-      bits = List.replicate bits.length true
-  | [], _ => by simp
-  | false :: rest, h => by
-      simp [decodeNat] at h
-  | true :: rest, h => by
-      have hr : decodeNat rest = none := by
-        simpa [decodeNat] using h
-      have ih := decodeNat_none_eq_replicate_true rest hr
-      simp [ih]
+theorem decodeNat_none_eq_replicate_true
+    (bits : BitString)
+    (h : decodeNat bits = none) :
+    bits = List.replicate bits.length true := by
+  rcases P01RawDecodeFailureDescent.decodeNat_none_replicate_true bits h with
+    ⟨k, hk⟩
+  subst bits
+  simp
 
 /-- A malformed unary input payload is fail-closed at exact global fuel. -/
 theorem prepared_input_unary_none_fail_closed_exact
@@ -274,11 +272,11 @@ theorem prepared_eval_reject_within_step_fail_closed_exact
       terminal ∈ checkedVerifierMachine.runBranches (m0 + m) [start] := by
     simpa [start, terminal, P01NTMRunLaws.liftConfig,
       P01CheckedVerifierCompositeNTM.checkedEvalEmbed] using hfull
-  have hhaltTerminal : Halted checkedVerifierMachine terminal := by
-    simp [terminal, Halted, checkedVerifierMachine]
+  have hhaltTerminal : P01NTMRunLaws.Halted checkedVerifierMachine terminal := by
+    simp [terminal, P01NTMRunLaws.Halted, checkedVerifierMachine]
   have hh :
       checkedVerifierMachine.HaltsWithin (m0 + m) start :=
-    haltsWithin_of_reaches_halted (m0 + m) start terminal
+    P01CheckedVerifierDeterminism.haltsWithin_of_reaches_halted (m0 + m) start terminal
       hreachV hhaltTerminal
   have hn :
       ¬ checkedVerifierMachine.AcceptsWithin (m0 + m) start := by
@@ -327,7 +325,7 @@ theorem prepared_invalid_terminal_tag_fail_closed_exact
   have hm' : m ≤ checkedStepEnvelope source.length := by
     exact Nat.le_trans hm
       (checkedTagPrefixFuel_le_envelope source.length source []
-        (by rfl) (by simp))
+        (Nat.le_refl _) (by simp))
   have hreach' :
       ({ state := .reject,
          tape :=
@@ -339,14 +337,12 @@ theorem prepared_invalid_terminal_tag_fail_closed_exact
                P01EvalCursorMachine.evalCursorStackEndTape
                  witness 0 source [] 0 }] := by
     simpa [source, checkedEvalRunLoopMachine] using hreach
-  cases source with
-  | nil => contradiction
-  | cons b bs =>
-      exact prepared_eval_reject_within_step_fail_closed_exact
-        witness b bs m
-        (P01EvalCursorMachine.evalCursorReadTape witness 3 rest [] 0)
-        (by simpa [source] using hm')
-        (by simpa [source] using hreach')
+  simpa [source] using
+    (prepared_eval_reject_within_step_fail_closed_exact
+      witness true (true :: b2 :: rest) m
+      (P01EvalCursorMachine.evalCursorReadTape witness 3 rest [] 0)
+      (by simpa [source] using hm')
+      (by simpa [source] using hreach'))
 
 #print axioms MCore.Real.P01RawBaseExact.prepared_empty_fail_closed_exact
 #print axioms MCore.Real.P01RawBaseExact.prepared_truncated_tag_fail_closed_exact

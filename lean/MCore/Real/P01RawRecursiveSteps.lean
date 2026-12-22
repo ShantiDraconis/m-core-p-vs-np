@@ -13,10 +13,13 @@ open CanonicalCircuitBits
 open CanonicalSATWitness
 open P01CNFMode
 open P01NeedExprTagDecode
+open P01NeedExprCompositeNTM
 open P01EncodedStackEvaluator
 open P01EvalCursorMachine
+open P01EncodedFrameTape
 open P01CheckedVerifierInvariant
 open P01CheckedEvalRunLoopNTM
+open P01CheckedEvalRunBaseCases
 open P01CheckedEvalRunBoundedHelpers
 open P01ExactBoundedCircuitProducer
 open P01ExactBoundedReject
@@ -26,6 +29,9 @@ open P01NTMRunLaws
 
 abbrev EvalConfig :=
   Configuration CheckedEvalRunState (Option Bool)
+
+def witnessAssignment (witness : BitString) : Assignment :=
+  fun i => witness.getD i false
 
 /-- Standard recursive sink certificate at a fixed global source bound n. -/
 def RawSinkCertificate
@@ -88,10 +94,10 @@ theorem prefix_chunk_then_recursive
 
 private theorem not_allowed_post
     (mode : SyntaxMode)
-    (h : tagAllowed mode .neg = true) :
+    (_h : tagAllowed mode .neg = true) :
     P01CheckedEvalRunTagPrefix.postTagState mode .neg =
       .need (childMode mode .neg) (.retPush .neg .scanUnread) := by
-  cases mode <;> simp [tagAllowed] at h ⊢
+  rfl
 
 /-- Propagate a malformed NOT child. -/
 theorem not_child_failure_step
@@ -140,7 +146,7 @@ theorem not_child_failure_step
               (((padding - 1) - 1) - 1) }
       have hprefix : mid ∈
           checkedEvalRunLoopMachine.runBranches m0 [start] := by
-        simpa [start, mid, encodeEvalFrames, List.append_assoc] using h0
+        simpa [start, mid, encodeEvalFrames, List.append_assoc, childMode] using h0
       have hrec' :
           ∃ b ≤ rawFailureBudget fuel n, ∃ fin : EvalConfig,
             fin ∈ checkedEvalRunLoopMachine.runBranches b [mid] ∧
@@ -201,7 +207,7 @@ theorem and_left_failure_step
               (((padding - 1) - 1) - 1) }
       have hprefix : mid ∈
           checkedEvalRunLoopMachine.runBranches m0 [start] := by
-        simpa [start, mid, encodeEvalFrames, List.append_assoc] using h0
+        simpa [start, mid, encodeEvalFrames, List.append_assoc, childMode] using h0
       have hrec' :
           ∃ b ≤ rawFailureBudget fuel n, ∃ fin : EvalConfig,
             fin ∈ checkedEvalRunLoopMachine.runBranches b [mid] ∧
@@ -252,7 +258,7 @@ private theorem or_left_allowed_step
           (((padding - 1) - 1) - 1) }
   have hprefix : mid ∈
       checkedEvalRunLoopMachine.runBranches m0 [start] := by
-    simpa [start, mid, encodeEvalFrames, List.append_assoc] using h0
+    simpa [start, mid, encodeEvalFrames, List.append_assoc, childMode] using h0
   have hrec' :
       ∃ b ≤ rawFailureBudget fuel n, ∃ fin : EvalConfig,
         fin ∈ checkedEvalRunLoopMachine.runBranches b [mid] ∧
@@ -442,7 +448,10 @@ theorem and_right_failure_step
             hreject hmode rightSource (.andLeft :: frames)
               leftConsumed padLeft n
               (by simpa [encodeEvalFrames, List.append_assoc] using hLayoutLeft)
-              hlen (witness_read_agrees witness)
+              hlen (by
+                intro i hi
+                exact witness_read_agrees witness i
+                  (Nat.lt_of_lt_of_le hi hlen))
           have h1' : cfg ∈
               checkedEvalRunLoopMachine.runBranches m1 [cNeedLeft] := by
             simpa [cNeedLeft, encodeEvalFrames,
@@ -467,7 +476,10 @@ theorem and_right_failure_step
             hpositive hmode rightSource (.andLeft :: frames)
               leftConsumed padLeft n
               (by simpa [encodeEvalFrames, List.append_assoc] using hLayoutLeft)
-              hlen (witness_read_agrees witness)
+              hlen (by
+                intro i hi
+                exact witness_read_agrees witness i
+                  (Nat.lt_of_lt_of_le hi hlen))
           have h1' : cfgLeft ∈
               checkedEvalRunLoopMachine.runBranches m1 [cNeedLeft] := by
             simpa [cNeedLeft, encodeEvalFrames,
@@ -489,6 +501,12 @@ theorem and_right_failure_step
               afterLeft padding1
               (evalCircuit (witnessAssignment witness) left)
           let padRight := ((((padding1 + 3) - 1) - 1) - 1)
+          let cHaveLeft : EvalConfig :=
+            { state := .have (exitMode .cnf left)
+                (.start (evalCircuit (witnessAssignment witness) left))
+              tape :=
+                evalCursorStackEndTape witness afterLeft rightSource
+                  (encodeEvalFrames (.andLeft :: frames)) padding1 }
           let cNeedRight : EvalConfig :=
             { state := .need .cnf needExprCompositeMachine.initial,
               tape :=
@@ -500,50 +518,47 @@ theorem and_right_failure_step
                   padRight }
           have h01 :=
             mem_runBranches_trans checkedEvalRunLoopMachine
-              m0 m1 [start] cNeedLeft
-              ({ state := .have (exitMode .cnf left)
-                   (.start (evalCircuit (witnessAssignment witness) left)),
-                 tape :=
-                   evalCursorStackEndTape witness afterLeft rightSource
-                     (encodeEvalFrames (.andLeft :: frames)) padding1 } :
-                EvalConfig)
-              h0' (by simpa [afterLeft, encodeEvalFrames,
+              m0 m1 [start] cNeedLeft cHaveLeft
+              h0' (by simpa [cHaveLeft, afterLeft, encodeEvalFrames,
                 List.append_assoc] using h1')
           have h2' : cNeedRight ∈
-              checkedEvalRunLoopMachine.runBranches m2
-                [({ state := .have (exitMode .cnf left)
-                     (.start (evalCircuit (witnessAssignment witness) left)),
-                   tape :=
-                     evalCursorStackEndTape witness afterLeft rightSource
-                       (encodeEvalFrames (.andLeft :: frames)) padding1 } :
-                  EvalConfig)] := by
-            simpa [cNeedRight, padRight, encodeEvalFrames,
+              checkedEvalRunLoopMachine.runBranches m2 [cHaveLeft] := by
+            simpa [cHaveLeft, cNeedRight, padRight, encodeEvalFrames,
               List.append_assoc] using h2
           have hpre :=
             mem_runBranches_trans checkedEvalRunLoopMachine
               (m0 + m1) m2 [start]
-              ({ state := .have (exitMode .cnf left)
-                   (.start (evalCircuit (witnessAssignment witness) left)),
-                 tape :=
-                   evalCursorStackEndTape witness afterLeft rightSource
-                     (encodeEvalFrames (.andLeft :: frames)) padding1 } :
-                EvalConfig)
-              cNeedRight h01 h2'
+              cHaveLeft cNeedRight h01 h2'
           have hLayoutRight :
               CheckedLayoutBound n afterLeft rightSource
                 (encodeEvalFrames
                   (.andRight
                     (evalCircuit (witnessAssignment witness) left) :: frames)) := by
-            have hp :=
-              layout_after_prefix_with_frame
+            have hp :
+                CheckedLayoutBound n
+                  (consumed +
+                    (true :: false :: false :: encodeCircuit left).length)
+                  rightSource
+                  (encodeEvalFrame
+                    (.andRight
+                      (evalCircuit (witnessAssignment witness) left)) ++
+                    encodeEvalFrames frames) := by
+              apply layout_after_prefix_with_frame
                 n consumed
                 (true :: false :: false :: encodeCircuit left)
                 rightSource (encodeEvalFrames frames)
                 (.andRight
                   (evalCircuit (witnessAssignment witness) left))
-                (by simpa [List.append_assoc] using hLayout)
-            simpa [afterLeft, leftConsumed, encodeEvalFrames,
-              List.append_assoc] using hp
+              · simp
+              · simpa [List.append_assoc] using hLayout
+            have hoff :
+                consumed +
+                    (true :: false :: false :: encodeCircuit left).length =
+                  afterLeft := by
+              simp [afterLeft, leftConsumed]
+              omega
+            rw [← hoff]
+            simpa [encodeEvalFrames, List.append_assoc] using hp
           have hrec' := hrec padRight hLayoutRight
           have hprefixBudget :
               m0 + m1 + m2 ≤ rawChunk n := by
@@ -595,8 +610,7 @@ private theorem or_right_allowed_step
     pushTag_checked_reaches_need_within_envelope
       n mode witness (encodeCircuit left ++ rightSource)
       (encodeEvalFrames frames) consumed padding
-      true false true .or .orLeft rfl hallowed
-      (by cases mode <;> simp [tagAllowed] at hallowed ⊢)
+      true false true .or .orLeft rfl hallowed rfl
       hLayout.source_le hLayout.frames_le
   let padLeft := (((padding - 1) - 1) - 1)
   let leftConsumed := consumed + 3
@@ -617,7 +631,7 @@ private theorem or_right_allowed_step
   have h0' : cNeedLeft ∈
       checkedEvalRunLoopMachine.runBranches m0 [start] := by
     simpa [start, cNeedLeft, padLeft, leftConsumed,
-      encodeEvalFrames, List.append_assoc] using h0
+      encodeEvalFrames, List.append_assoc, childMode] using h0
   have hLayoutLeft :
       CheckedLayoutBound n leftConsumed
         (encodeCircuit left ++ rightSource)
@@ -647,7 +661,10 @@ private theorem or_right_allowed_step
         hreject hmode rightSource (.orLeft :: frames)
           leftConsumed padLeft n
           (by simpa [encodeEvalFrames, List.append_assoc] using hLayoutLeft)
-          hlen (witness_read_agrees witness)
+          hlen (by
+            intro i hi
+            exact witness_read_agrees witness i
+              (Nat.lt_of_lt_of_le hi hlen))
       have h1' : cfg ∈
           checkedEvalRunLoopMachine.runBranches m1 [cNeedLeft] := by
         simpa [cNeedLeft, encodeEvalFrames, List.append_assoc] using h1
@@ -671,7 +688,10 @@ private theorem or_right_allowed_step
         hpositive hmode rightSource (.orLeft :: frames)
           leftConsumed padLeft n
           (by simpa [encodeEvalFrames, List.append_assoc] using hLayoutLeft)
-          hlen (witness_read_agrees witness)
+          hlen (by
+            intro i hi
+            exact witness_read_agrees witness i
+              (Nat.lt_of_lt_of_le hi hlen))
       have h1' : cfgLeft ∈
           checkedEvalRunLoopMachine.runBranches m1 [cNeedLeft] := by
         simpa [cNeedLeft, encodeEvalFrames, List.append_assoc] using h1
@@ -692,6 +712,12 @@ private theorem or_right_allowed_step
           afterLeft padding1
           (evalCircuit (witnessAssignment witness) left)
       let padRight := ((((padding1 + 3) - 1) - 1) - 1)
+      let cHaveLeft : EvalConfig :=
+        { state := .have (exitMode .clause left)
+            (.start (evalCircuit (witnessAssignment witness) left))
+          tape :=
+            evalCursorStackEndTape witness afterLeft rightSource
+              (encodeEvalFrames (.orLeft :: frames)) padding1 }
       let cNeedRight : EvalConfig :=
         { state := .need .clause needExprCompositeMachine.initial,
           tape :=
@@ -703,50 +729,47 @@ private theorem or_right_allowed_step
               padRight }
       have h01 :=
         mem_runBranches_trans checkedEvalRunLoopMachine
-          m0 m1 [start] cNeedLeft
-          ({ state := .have (exitMode .clause left)
-               (.start (evalCircuit (witnessAssignment witness) left)),
-             tape :=
-               evalCursorStackEndTape witness afterLeft rightSource
-                 (encodeEvalFrames (.orLeft :: frames)) padding1 } :
-            EvalConfig)
-          h0' (by simpa [afterLeft, encodeEvalFrames,
+          m0 m1 [start] cNeedLeft cHaveLeft
+          h0' (by simpa [cHaveLeft, afterLeft, encodeEvalFrames,
             List.append_assoc] using h1')
       have h2' : cNeedRight ∈
-          checkedEvalRunLoopMachine.runBranches m2
-            [({ state := .have (exitMode .clause left)
-                 (.start (evalCircuit (witnessAssignment witness) left)),
-               tape :=
-                 evalCursorStackEndTape witness afterLeft rightSource
-                   (encodeEvalFrames (.orLeft :: frames)) padding1 } :
-              EvalConfig)] := by
-        simpa [cNeedRight, padRight, encodeEvalFrames,
+          checkedEvalRunLoopMachine.runBranches m2 [cHaveLeft] := by
+        simpa [cHaveLeft, cNeedRight, padRight, encodeEvalFrames,
           List.append_assoc] using h2
       have hpre :=
         mem_runBranches_trans checkedEvalRunLoopMachine
           (m0 + m1) m2 [start]
-          ({ state := .have (exitMode .clause left)
-               (.start (evalCircuit (witnessAssignment witness) left)),
-             tape :=
-               evalCursorStackEndTape witness afterLeft rightSource
-                 (encodeEvalFrames (.orLeft :: frames)) padding1 } :
-            EvalConfig)
-          cNeedRight h01 h2'
+          cHaveLeft cNeedRight h01 h2'
       have hLayoutRight :
           CheckedLayoutBound n afterLeft rightSource
             (encodeEvalFrames
               (.orRight
                 (evalCircuit (witnessAssignment witness) left) :: frames)) := by
-        have hp :=
-          layout_after_prefix_with_frame
+        have hp :
+            CheckedLayoutBound n
+              (consumed +
+                (true :: false :: true :: encodeCircuit left).length)
+              rightSource
+              (encodeEvalFrame
+                (.orRight
+                  (evalCircuit (witnessAssignment witness) left)) ++
+                encodeEvalFrames frames) := by
+          apply layout_after_prefix_with_frame
             n consumed
             (true :: false :: true :: encodeCircuit left)
             rightSource (encodeEvalFrames frames)
             (.orRight
               (evalCircuit (witnessAssignment witness) left))
-            (by simpa [List.append_assoc] using hLayout)
-        simpa [afterLeft, leftConsumed, encodeEvalFrames,
-          List.append_assoc] using hp
+          · simp
+          · simpa [List.append_assoc] using hLayout
+        have hoff :
+            consumed +
+                (true :: false :: true :: encodeCircuit left).length =
+              afterLeft := by
+          simp [afterLeft, leftConsumed]
+          omega
+        rw [← hoff]
+        simpa [encodeEvalFrames, List.append_assoc] using hp
       have hrec' := hrec padRight hLayoutRight
       have hprefixBudget :
           m0 + m1 + m2 ≤ rawChunk n := by

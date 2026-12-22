@@ -1,5 +1,6 @@
 import MCore.Real.P01RawTotalizationMinCut
 import MCore.Real.P01RawDecodeInduction
+import MCore.Real.P01RawDecoderSound
 import MCore.Real.P01RawResidualReject
 import MCore.Real.P01ExactBoundedReject
 import MCore.Real.P01RawVerifierLift
@@ -16,8 +17,14 @@ open CanonicalSATWitness
 open P01CNFMode
 open P01EncodedStackEvaluator
 open P01EvalCursorMachine
+open P01EncodedFrameTape
 open P01WitnessPreservingPrep
 open P01CheckedVerifierInvariant
+open P01CheckedVerifierBudget
+open P01CheckedVerifierGlobalBudget
+open P01CheckedEvalRunBoundedCertificate
+open P01CheckedEvalRunBoundedHelpers
+open P01ExactVerifierGlobalBudget
 open P01CheckedEvalRunLoopNTM
 open P01CheckedVerifierCompositeNTM
 open P01CheckedVerifierDeterminism
@@ -114,19 +121,20 @@ theorem prepared_nonempty_sink_fail_closed_raw
         dsimp [lifted, P01NTMRunLaws.liftConfig]
         rw [hstate]
         rfl
-      have hhaltLift : Halted checkedVerifierMachine lifted := by
+      have hhaltLift : P01NTMRunLaws.Halted checkedVerifierMachine lifted := by
+        unfold P01NTMRunLaws.Halted
         rw [hstateV]
-        simp [Halted, checkedVerifierMachine]
+        simp [checkedVerifierMachine]
       have hhSmall :
           checkedVerifierMachine.HaltsWithin (m0 + m) start :=
-        haltsWithin_of_reaches_halted
+        P01CheckedVerifierDeterminism.haltsWithin_of_reaches_halted
           (m0 + m) start lifted hfull' hhaltLift
       have hnSmall :
           ¬ checkedVerifierMachine.AcceptsWithin (m0 + m) start := by
         intro hacc
         rcases hacc with ⟨z, hz, hzacc⟩
         have heq :=
-          runBranches_eq_singleton_of_mem
+          P01CheckedVerifierDeterminism.runBranches_eq_singleton_of_mem
             (m0 + m) start lifted hfull'
         rw [heq] at hz
         simp only [List.mem_singleton] at hz
@@ -279,7 +287,7 @@ theorem decodeCircuit_none_fail_closed_raw
                   decodeCircuit source = some phi := by
                 simp [decodeCircuit, hc]
               rw [hdec] at hsome
-              contradiction
+              cases hsome
           | cons rb rtail =>
               let residual : BitString := rb :: rtail
               have hcore :
@@ -288,7 +296,7 @@ theorem decodeCircuit_none_fail_closed_raw
                 simpa [residual] using hc
               have hsrc :
                   source = encodeCircuit phi ++ residual :=
-                P01GuessedWitnessRelation.decodeCircuitCore_sound
+                P01RawDecoderSound.decodeCircuitCore_success_sound
                   (source.length + 1) source phi residual hcore
               have hLayout :
                   CheckedLayoutBound source.length 0
@@ -307,7 +315,7 @@ theorem decodeCircuit_none_fail_closed_raw
               | false =>
                   have hreject :=
                     circuit_exact_bounded_reject
-                      (witnessAssignment witness) witness phi .cnf
+                      (P01RawRecursiveSteps.witnessAssignment witness) witness phi .cnf
                   obtain ⟨m, hm, cfg, hreach, hstate⟩ :=
                     hreject hmode residual [] 0 0 source.length
                       (by simpa [encodeEvalFrames] using hLayout)
@@ -338,17 +346,14 @@ theorem decodeCircuit_none_fail_closed_raw
               | true =>
                   obtain ⟨m, hm, cfg, hreach, hstate⟩ :=
                     canonical_prefix_with_residual_reaches_reject
-                      (witnessAssignment witness) witness phi residual
+                      (P01RawRecursiveSteps.witnessAssignment witness) witness phi residual
                       (by simp [residual]) hmode source.length
                       (by simpa [encodeEvalFrames] using hLayout)
                       hlen (by intro i hi; rfl)
                   have h3 :
                       3 ≤ checkedLoopStepEnvelope source.length := by
-                    exact Nat.le_trans
-                      (P01CheckedVerifierBudget.small_const_le_stepEnvelope
-                        source.length 3 (by omega))
-                      (P01CheckedVerifierGlobalBudget.checkedStepEnvelope_le_loopEnvelope
-                        source.length)
+                    exact Nat.le_trans (by omega)
+                      (nine_le_stepEnvelope source.length)
                   have hcost :
                       checkedCircuitBudget phi source.length + 3 ≤
                         rawChunk source.length := by

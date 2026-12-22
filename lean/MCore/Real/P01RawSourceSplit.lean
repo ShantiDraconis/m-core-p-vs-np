@@ -32,7 +32,7 @@ theorem verifyBits_false_of_decode_none
   intro h
   rcases h with ⟨phi, hphi, hcnf, heval⟩
   rw [hdec] at hphi
-  contradiction
+  cases hphi
 
 
 #print axioms MCore.Real.P01RawSourceSplit.exact_encoding_or_decode_none
