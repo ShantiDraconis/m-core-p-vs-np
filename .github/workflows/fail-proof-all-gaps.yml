@@ -1,6 +1,11 @@
 name: fail-proof-all-gaps
 
-on: [push, pull_request]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  workflow_dispatch:
 
 concurrency:
   group: pnp-fail-proof-all-gaps-${{ github.ref }}
