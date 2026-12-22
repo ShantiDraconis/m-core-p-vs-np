@@ -588,8 +588,7 @@ theorem neg_exact_bounded_certificate
               (evalCircuit sigma (.not child)) [] []
               (consumed + (encodeCircuit (.not child)).length) cfgFinal
             simp [ExactCheckedLoopOutcome] at hout3 ⊢
-            rw [← hExit]
-            simpa [evalCircuit] using hout3
+            simpa [evalCircuit, hExit] using hout3
 
 
 
@@ -650,6 +649,7 @@ theorem layout_after_prefix_with_frame
     (n consumed : Nat)
     (bitsPrefix rest frameStack : BitString)
     (frame : EvalFrame)
+    (hPrefix : 3 ≤ bitsPrefix.length)
     (h :
       CheckedLayoutBound n consumed
         (bitsPrefix ++ rest) frameStack) :
@@ -661,6 +661,16 @@ theorem layout_after_prefix_with_frame
   · rw [List.length_append, encodeEvalFrame_length]
     have hf := h.frames_paid
     omega
+
+/-- Every canonical circuit encoding contains at least its three-bit root tag. -/
+theorem encodeCircuit_ne_nil (phi : CircuitK1.Circuit) :
+    encodeCircuit phi ≠ [] := by
+  cases phi with
+  | input i => simp [encodeCircuit]
+  | const b => cases b <;> simp [encodeCircuit]
+  | not child => simp [encodeCircuit]
+  | and left right => simp [encodeCircuit]
+  | or left right => simp [encodeCircuit]
 
 /-- Exact bounded producer for conjunction.  This is the missing binary
 composition: tag, exact left child, left-frame handoff, exact right child,
@@ -682,18 +692,24 @@ theorem and_exact_bounded_certificate
 
   cases mode with
   | clause =>
-      rw [modeCheck_and] at hmode
-      simp [tagAllowed] at hmode
+      have hf : False := by
+        have h := hmode
+        rw [modeCheck_and] at h
+        simp [tagAllowed] at h
+      exact False.elim hf
   | mustInput =>
-      rw [modeCheck_and] at hmode
-      simp [tagAllowed] at hmode
+      have hf : False := by
+        have h := hmode
+        rw [modeCheck_and] at h
+        simp [tagAllowed] at h
+      exact False.elim hf
   | cnf =>
       have hchildren :
           modeCheck .cnf left = true ∧
             modeCheck .cnf right = true := by
         have h := hmode
         rw [modeCheck_and] at h
-        simpa [tagAllowed] using h
+        simpa [Bool.and_eq_true, tagAllowed] using h
       have hleftMode := hchildren.1
       have hrightMode := hchildren.2
 
@@ -792,9 +808,7 @@ theorem and_exact_bounded_certificate
 
       have hRightTail : encodeCircuit right ++ tail ≠ [] := by
         intro hnil
-        have henc : encodeCircuit right = [] :=
-          (List.append_eq_nil_iff.mp hnil).1
-        cases right <;> simp [encodeCircuit] at henc
+        exact encodeCircuit_ne_nil right (List.append_eq_nil_iff.mp hnil).1
 
       obtain ⟨padding1, hcfgLeft⟩ :=
         exact_outcome_have_of_tail_ne_nil
@@ -869,8 +883,16 @@ theorem and_exact_bounded_certificate
             (encodeCircuit right ++ tail)
             (encodeEvalFrames frames)
             (.andRight (evalCircuit sigma left))
-          simpa [encodeCircuit, List.append_assoc] using hLayout
-        simpa [afterLeft, leftConsumed] using hp
+          · simp
+          · simpa [encodeCircuit, List.append_assoc] using hLayout
+        have hcursor :
+            afterLeft =
+              consumed + (true :: false :: false :: encodeCircuit left).length := by
+          unfold afterLeft leftConsumed
+          simp
+          omega
+        rw [hcursor]
+        exact hp
 
       obtain ⟨m3, hm3, cfgRight, h3, hout3⟩ :=
         hright hrightMode tail
@@ -999,6 +1021,7 @@ theorem and_exact_bounded_certificate
                 8 * (evalStepCount right + 1) + 3) * E := by
                   unfold checkedCircuitBudget
                   dsimp [E]
+                  rw [Nat.add_mul, Nat.add_mul]
                   omega
             _ ≤
               8 * (evalStepCount left + evalStepCount right + 4) * E :=
@@ -1094,6 +1117,7 @@ theorem and_exact_bounded_certificate
                         8 * (evalStepCount right + 1) + 4) * E := by
                           unfold checkedCircuitBudget
                           dsimp [E]
+                          rw [Nat.add_mul, Nat.add_mul]
                           omega
                     _ ≤
                       8 * (evalStepCount left + evalStepCount right + 4) * E :=
@@ -1135,7 +1159,7 @@ theorem or_exact_bounded_certificate
         modeCheck .clause right = true := by
     have h := hmode
     rw [modeCheck_or] at h
-    simpa using h
+    simpa [Bool.and_eq_true] using h
   have hAllowed : tagAllowed mode .or = true := hparts.1.1
   have hleftMode : modeCheck .clause left = true := hparts.1.2
   have hrightMode : modeCheck .clause right = true := hparts.2
@@ -1191,13 +1215,13 @@ theorem or_exact_bounded_certificate
   have h0' :
       cNeedLeft ∈
         checkedEvalRunLoopMachine.runBranches m0
-          [{ state := .need .clause needExprCompositeMachine.initial,
+          [{ state := .need mode needExprCompositeMachine.initial,
              tape :=
                evalCursorStackEndTape witness consumed
                  (encodeCircuit (.or left right) ++ tail)
                  (encodeEvalFrames frames) padding }] := by
     simpa [cNeedLeft, leftConsumed, padLeft, encodeCircuit,
-      List.append_assoc] using h0
+      childMode, List.append_assoc] using h0
 
   have hLayoutLeft :
       CheckedLayoutBound n leftConsumed
@@ -1223,7 +1247,7 @@ theorem or_exact_bounded_certificate
   have h01 :=
     mem_runBranches_trans checkedEvalRunLoopMachine
       m0 m1
-      [{ state := .need .clause needExprCompositeMachine.initial,
+      [{ state := .need mode needExprCompositeMachine.initial,
          tape :=
            evalCursorStackEndTape witness consumed
              (encodeCircuit (.or left right) ++ tail)
@@ -1235,9 +1259,7 @@ theorem or_exact_bounded_certificate
 
   have hRightTail : encodeCircuit right ++ tail ≠ [] := by
     intro hnil
-    have henc : encodeCircuit right = [] :=
-      (List.append_eq_nil_iff.mp hnil).1
-    cases right <;> simp [encodeCircuit] at henc
+    exact encodeCircuit_ne_nil right (List.append_eq_nil_iff.mp hnil).1
 
   obtain ⟨padding1, hcfgLeft⟩ :=
     exact_outcome_have_of_tail_ne_nil
@@ -1280,7 +1302,7 @@ theorem or_exact_bounded_certificate
   have h012 :=
     mem_runBranches_trans checkedEvalRunLoopMachine
       (m0 + m1) m2
-      [{ state := .need .clause needExprCompositeMachine.initial,
+      [{ state := .need mode needExprCompositeMachine.initial,
          tape :=
            evalCursorStackEndTape witness consumed
              (encodeCircuit (.or left right) ++ tail)
@@ -1312,8 +1334,16 @@ theorem or_exact_bounded_certificate
         (encodeCircuit right ++ tail)
         (encodeEvalFrames frames)
         (.orRight (evalCircuit sigma left))
-      simpa [encodeCircuit, List.append_assoc] using hLayout
-    simpa [afterLeft, leftConsumed] using hp
+      · simp
+      · simpa [encodeCircuit, List.append_assoc] using hLayout
+    have hcursor :
+        afterLeft =
+          consumed + (true :: false :: true :: encodeCircuit left).length := by
+      unfold afterLeft leftConsumed
+      simp
+      omega
+    rw [hcursor]
+    exact hp
 
   obtain ⟨m3, hm3, cfgRight, h3, hout3⟩ :=
     hright hrightMode tail
@@ -1330,7 +1360,7 @@ theorem or_exact_bounded_certificate
   have h0123 :=
     mem_runBranches_trans checkedEvalRunLoopMachine
       (m0 + m1 + m2) m3
-      [{ state := .need .clause needExprCompositeMachine.initial,
+      [{ state := .need mode needExprCompositeMachine.initial,
          tape :=
            evalCursorStackEndTape witness consumed
              (encodeCircuit (.or left right) ++ tail)
@@ -1379,7 +1409,7 @@ theorem or_exact_bounded_certificate
   have h01234 :=
     mem_runBranches_trans checkedEvalRunLoopMachine
       (m0 + m1 + m2 + m3) m4
-      [{ state := .need .clause needExprCompositeMachine.initial,
+      [{ state := .need mode needExprCompositeMachine.initial,
          tape :=
            evalCursorStackEndTape witness consumed
              (encodeCircuit (.or left right) ++ tail)
@@ -1442,6 +1472,7 @@ theorem or_exact_bounded_certificate
             8 * (evalStepCount right + 1) + 3) * E := by
               unfold checkedCircuitBudget
               dsimp [E]
+              rw [Nat.add_mul, Nat.add_mul]
               omega
         _ ≤
           8 * (evalStepCount left + evalStepCount right + 4) * E :=
@@ -1481,12 +1512,12 @@ theorem or_exact_bounded_certificate
       | nil =>
           obtain ⟨m5, hm5, cfgFinal, h5, hout5⟩ :=
             have_reaches_outcome_within_envelope
-              n mode witness finalValue [] []
+              n .clause witness finalValue [] []
               finalConsumed (padding2 + 3)
           have hAll :=
             mem_runBranches_trans checkedEvalRunLoopMachine
               (m0 + m1 + m2 + m3 + m4) m5
-              [{ state := .need .clause needExprCompositeMachine.initial,
+              [{ state := .need mode needExprCompositeMachine.initial,
                  tape :=
                    evalCursorStackEndTape witness consumed
                      (encodeCircuit (.or left right))
@@ -1537,6 +1568,7 @@ theorem or_exact_bounded_certificate
                     8 * (evalStepCount right + 1) + 4) * E := by
                       unfold checkedCircuitBudget
                       dsimp [E]
+                      rw [Nat.add_mul, Nat.add_mul]
                       omega
                 _ ≤
                   8 * (evalStepCount left + evalStepCount right + 4) * E :=
