@@ -16,6 +16,7 @@ open P01CheckedEvalRunLoopNTM
 open P01CheckedEvalRunBoundedHelpers
 open P01CheckedEvalRunBoundedCertificate
 open P01CheckedEvalReject
+open P01CheckedEvalRunBaseCases
 open P01CheckedVerifierInvariant
 open P01CheckedVerifierBudget
 open P01CheckedVerifierGlobalBudget
@@ -25,6 +26,12 @@ open P01NTMRunLaws
 
 abbrev CheckedConfig :=
   Configuration CheckedEvalRunState (Option Bool)
+
+/-- Every canonical circuit encoding contains at least its three-bit root tag. -/
+theorem encodeCircuit_ne_nil (phi : CircuitK1.Circuit) :
+    encodeCircuit phi ≠ [] := by
+  cases phi <;> simp [encodeCircuit]
+
 
 /-- Bounded negative counterpart of the exact positive circuit certificate. -/
 def ExactBoundedCheckedCircuitRejectCertificate
@@ -263,13 +270,26 @@ theorem neg_exact_bounded_reject
           simp [evalStepCount]
           omega
         have hmul := Nat.mul_le_mul_right E hcoef
+        have hcount :
+            evalStepCount (.not child) + 1 =
+              evalStepCount child + 3 := by
+          simp [evalStepCount]
+          omega
         have hcap :
             checkedLoopStepEnvelope n +
                 checkedCircuitBudget child n ≤
               checkedCircuitBudget (.not child) n := by
-          unfold checkedCircuitBudget
-          dsimp [E] at hmul ⊢
-          omega
+          calc
+            checkedLoopStepEnvelope n +
+                  checkedCircuitBudget child n
+                = (1 + 8 * (evalStepCount child + 1)) * E := by
+                    unfold checkedCircuitBudget
+                    dsimp [E]
+                    rw [Nat.add_mul]
+            _ ≤ (8 * (evalStepCount child + 3)) * E := hmul
+            _ = checkedCircuitBudget (.not child) n := by
+                  unfold checkedCircuitBudget
+                  rw [hcount]
         exact Nat.le_trans hraw hcap
 
       exact ⟨m0 + m1, hbudget, cfg1, hAll, hrej⟩
@@ -433,9 +453,26 @@ theorem and_exact_bounded_reject
               simp [evalStepCount]
               omega
             have hmul := Nat.mul_le_mul_right E hcoef
-            unfold checkedCircuitBudget at hraw ⊢
-            dsimp [E] at hmul
-            omega
+            have hcount :
+                evalStepCount (.and left right) + 1 =
+                  evalStepCount left + evalStepCount right + 4 := by
+              simp [evalStepCount]
+              omega
+            have hcap :
+                checkedLoopStepEnvelope n +
+                    checkedCircuitBudget left n ≤
+                  checkedCircuitBudget (.and left right) n := by
+              calc
+                checkedLoopStepEnvelope n +
+                      checkedCircuitBudget left n
+                    = (1 + 8 * (evalStepCount left + 1)) * E := by
+                        unfold checkedCircuitBudget
+                        dsimp [E]
+                        rw [Nat.add_mul]
+                _ ≤ (8 * (evalStepCount (.and left right) + 1)) * E := hmul
+                _ = checkedCircuitBudget (.and left right) n := by
+                      unfold checkedCircuitBudget
+            exact Nat.le_trans hraw hcap
           exact ⟨m0 + m1, hbudget, cfgReject, hAll, hrej⟩
       | true =>
           have hrightMode : modeCheck .cnf right = false := by
@@ -472,7 +509,7 @@ theorem and_exact_bounded_reject
             intro hnil
             have henc : encodeCircuit right = [] :=
               (List.append_eq_nil_iff.mp hnil).1
-            cases right <;> simp [encodeCircuit] at henc
+            exact (encodeCircuit_ne_nil right) henc
 
           obtain ⟨padding1, hcfgLeft⟩ :=
             exact_outcome_have_of_tail_ne_nil
@@ -548,7 +585,7 @@ theorem and_exact_bounded_reject
                 (encodeEvalFrames frames)
                 (.andRight (evalCircuit sigma left))
               simpa [encodeCircuit, List.append_assoc] using hLayout
-            simpa [afterLeft, leftConsumed] using hp
+            convert hp using 1 <;> simp [afterLeft, leftConsumed] <;> omega
 
           obtain ⟨m3, hm3, cfgReject, h3, hrej⟩ :=
             hrightReject hrightMode tail
@@ -590,9 +627,29 @@ theorem and_exact_bounded_reject
               simp [evalStepCount]
               omega
             have hmul := Nat.mul_le_mul_right E hcoef
-            unfold checkedCircuitBudget at hraw ⊢
-            dsimp [E] at hmul
-            omega
+            have hcap :
+                checkedLoopStepEnvelope n +
+                    checkedCircuitBudget left n +
+                    checkedLoopStepEnvelope n +
+                    checkedCircuitBudget right n ≤
+                  checkedCircuitBudget (.and left right) n := by
+              calc
+                checkedLoopStepEnvelope n +
+                      checkedCircuitBudget left n +
+                      checkedLoopStepEnvelope n +
+                      checkedCircuitBudget right n
+                    =
+                  (8 * (evalStepCount left + 1) +
+                    8 * (evalStepCount right + 1) + 2) * E := by
+                      unfold checkedCircuitBudget
+                      dsimp [E]
+                      rw [Nat.add_mul, Nat.add_mul]
+                      omega
+                _ ≤
+                  8 * (evalStepCount (.and left right) + 1) * E := hmul
+                _ = checkedCircuitBudget (.and left right) n := by
+                      unfold checkedCircuitBudget
+            exact Nat.le_trans hraw hcap
           exact ⟨m0 + m1 + m2 + m3, hbudget, cfgReject, hAll, hrej⟩
 
 
@@ -735,9 +792,21 @@ theorem or_exact_bounded_reject
               simp [evalStepCount]
               omega
             have hmul := Nat.mul_le_mul_right E hcoef
-            unfold checkedCircuitBudget at hraw ⊢
-            dsimp [E] at hmul
-            omega
+            have hcap :
+                checkedLoopStepEnvelope n +
+                    checkedCircuitBudget left n ≤
+                  checkedCircuitBudget (.or left right) n := by
+              calc
+                checkedLoopStepEnvelope n +
+                      checkedCircuitBudget left n
+                    = (1 + 8 * (evalStepCount left + 1)) * E := by
+                        unfold checkedCircuitBudget
+                        dsimp [E]
+                        rw [Nat.add_mul]
+                _ ≤ (8 * (evalStepCount (.or left right) + 1)) * E := hmul
+                _ = checkedCircuitBudget (.or left right) n := by
+                      unfold checkedCircuitBudget
+            exact Nat.le_trans hraw hcap
           exact ⟨m0 + m1, hbudget, cfgReject, hAll, hrej⟩
       | true =>
           have hrightMode : modeCheck .clause right = false := by
@@ -774,7 +843,7 @@ theorem or_exact_bounded_reject
             intro hnil
             have henc : encodeCircuit right = [] :=
               (List.append_eq_nil_iff.mp hnil).1
-            cases right <;> simp [encodeCircuit] at henc
+            exact (encodeCircuit_ne_nil right) henc
 
           obtain ⟨padding1, hcfgLeft⟩ :=
             exact_outcome_have_of_tail_ne_nil
@@ -850,7 +919,7 @@ theorem or_exact_bounded_reject
                 (encodeEvalFrames frames)
                 (.orRight (evalCircuit sigma left))
               simpa [encodeCircuit, List.append_assoc] using hLayout
-            simpa [afterLeft, leftConsumed] using hp
+            convert hp using 1 <;> simp [afterLeft, leftConsumed] <;> omega
 
           obtain ⟨m3, hm3, cfgReject, h3, hrej⟩ :=
             hrightReject hrightMode tail
@@ -892,9 +961,29 @@ theorem or_exact_bounded_reject
               simp [evalStepCount]
               omega
             have hmul := Nat.mul_le_mul_right E hcoef
-            unfold checkedCircuitBudget at hraw ⊢
-            dsimp [E] at hmul
-            omega
+            have hcap :
+                checkedLoopStepEnvelope n +
+                    checkedCircuitBudget left n +
+                    checkedLoopStepEnvelope n +
+                    checkedCircuitBudget right n ≤
+                  checkedCircuitBudget (.or left right) n := by
+              calc
+                checkedLoopStepEnvelope n +
+                      checkedCircuitBudget left n +
+                      checkedLoopStepEnvelope n +
+                      checkedCircuitBudget right n
+                    =
+                  (8 * (evalStepCount left + 1) +
+                    8 * (evalStepCount right + 1) + 2) * E := by
+                      unfold checkedCircuitBudget
+                      dsimp [E]
+                      rw [Nat.add_mul, Nat.add_mul]
+                      omega
+                _ ≤
+                  8 * (evalStepCount (.or left right) + 1) * E := hmul
+                _ = checkedCircuitBudget (.or left right) n := by
+                      unfold checkedCircuitBudget
+            exact Nat.le_trans hraw hcap
           exact ⟨m0 + m1 + m2 + m3, hbudget, cfgReject, hAll, hrej⟩
 
 /-- Exact bounded negative structural producer for every canonical circuit. -/
