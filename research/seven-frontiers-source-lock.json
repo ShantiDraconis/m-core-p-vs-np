@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "policy": "research-open certification-closed",
+  "status": "source inspected; not compiled or imported",
+  "routes": [
+    {
+      "problem": "RH",
+      "repository": "ShantiDraconis/m-core-riemann",
+      "ref": "atk/rh-log-majorant-split-20261001",
+      "path": "lean/MCore/RH/NB/SplitLogMajorantProducer.lean",
+      "blob": "6a689abd16f2f415433301be133be48776cc752e",
+      "residual": "Nonempty (SplitLogMajorantCertificate D rho)",
+      "target": "FINAL_ROOT D rho",
+      "bridge": "FINAL_ROOT_of_splitLogMajorant",
+      "mathCertified": false,
+      "bridgeCertified": false
+    },
+    {
+      "problem": "PNP",
+      "repository": "ShantiDraconis/m-core-p-vs-np",
+      "ref": "atk/p02-consolidated-kernel-20261001",
+      "path": "lean/MCore/Real/P02UniversalFailureMinCut.lean",
+      "blob": "edd77350c2ab9e57af83589c0d3ba50ad9a86ab2",
+      "residual": "Nonempty UniversalCounterexampleProducer",
+      "target": "PneqNP (internal)",
+      "bridge": "producer_closes_internal_endpoint",
+      "mathCertified": false,
+      "bridgeCertified": false
+    },
+    {
+      "problem": "NS",
+      "repository": "ShantiDraconis/navier-stokes-critical-barrier-audit",
+      "ref": "atk/ns-bulk-tail-material-producer-20261001",
+      "path": "audit/producer-first/ActualNSBulkTailProducer.lean",
+      "blob": "efe874ea745121aba736f23b39c2e5651b738816",
+      "residual": "NS_BULK_TAIL_OPEN_MATH State ActualNS ν g1data",
+      "target": "Nonempty ActualNSToSignedGainCore (same data)",
+      "bridge": "ns_bulk_tail_open_math_closes_signed_gain",
+      "mathCertified": false,
+      "bridgeCertified": false
+    },
+    {
+      "problem": "YM",
+      "repository": "ShantiDraconis/m-core-yang-mills",
+      "ref": "atk/ym-b60-field-bundle-20261001",
+      "path": "lean/MCore/YangMills/A1/B60FieldBundle.lean",
+      "blob": "f4a7bd29636eeb9c056edc10ab5e6014ff4afcc0",
+      "residual": "B60FieldOpenMath C F D H G O",
+      "target": "FINAL_ROOT D H G",
+      "bridge": "b60FieldOpenMath_closes",
+      "mathCertified": false,
+      "bridgeCertified": false
+    },
+    {
+      "problem": "Hodge",
+      "repository": "ShantiDraconis/m-core-hodge",
+      "ref": "atk/hodge-material-target-hardening-20261001",
+      "path": "lean/MCore/BackwardAudit/H01UniversalMaterialProducer.lean",
+      "blob": "8b8b34e25034e21a0ab2e6fe77d23a99e51635b8",
+      "residual": "Nonempty (H01UniversalMaterialProducer G M)",
+      "target": "GradedRationalHodgeConjecture G",
+      "bridge": "h01UniversalMaterialProducer_closes",
+      "mathCertified": false,
+      "bridgeCertified": false
+    },
+    {
+      "problem": "BSD",
+      "repository": "ShantiDraconis/m-core-bsd",
+      "ref": "atk/bsd-grounded-habitant",
+      "path": "lean/MCore/GroundedBSDHabitant.lean",
+      "blob": "bf948bdb16f6771edcc2c35b349fa2867b21181c",
+      "residual": "groundedBSDHabitantRequired Curve Scalar",
+      "target": "BSDOpenCore and leading identity (same state)",
+      "bridge": "groundedHabitant_closes_rank_interface; groundedHabitant_exposes_leading_identity",
+      "mathCertified": false,
+      "bridgeCertified": false
+    },
+    {
+      "problem": "Beal",
+      "repository": "ShantiDraconis/m-core-beal",
+      "ref": "cert/beal-final-math-chain-213c5dc1",
+      "path": "lean/MCore/BealFinalMathematicalChain.lean",
+      "blob": "1f533287f9ea5554aebc119fb04546f1537b100d",
+      "residual": "Nonempty BealUniversalCommonPrimeCertificate",
+      "target": "BealConjecture",
+      "bridge": "universalCommonPrime_closes_beal",
+      "mathCertified": false,
+      "bridgeCertified": false
+    }
+  ]
+}
