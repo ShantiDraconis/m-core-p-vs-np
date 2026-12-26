@@ -1,0 +1,381 @@
+{
+  "ledger_blob": "4ac0a9a9d37f81954cdbf98c3988f359db967422",
+  "publication_base_commit": "8e72bc6e03300380d287b009909d3f7dcd3abe71",
+  "base_repo": "ShantiDraconis/m-core-p-vs-np",
+  "base_source_tree": "all 157 cached P01 sources byte-exact matches against recursive base Git tree",
+  "archive": "libfile_f638677555a48191a1004869815e0f1d",
+  "new_source_files": [
+    {
+      "path": "lean/MCore/Real/CanonicalCircuitBitsInverse.lean",
+      "blob": "5fdba878242d213e71c06853fd931c364bbd807f",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "8d3cee0161c1da3c7021748fad676ebaa2c8827de6291d5f22283cb99ada3f64",
+      "olean_sha256": "3cd493086f3deed792d0c852a93d9154c897d20aa17aed4e1590152c60bc3d58"
+    },
+    {
+      "path": "lean/MCore/Real/FinalProofEvidencePromotion.lean",
+      "blob": "9486dee7e0662c1f416117d14a6e764db7e2805b",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "0827fd6c4550dc8df19c47fc2662bd30e4084d356917b77d52e64662ec52c58f",
+      "olean_sha256": "439d6e713e1537ce1ec0a92515017955cc6af1370eebe3d30dc3f8dfce067e4a"
+    },
+    {
+      "path": "lean/MCore/Real/P01ConstructionClose.lean",
+      "blob": "b0c5819742ebe02d56b055227eb4286f72c51c5f",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "93d1e78e0c8153c5c2f2f3e2a552d6ca05ba456b588912f202c0f0c0f5d5044f",
+      "olean_sha256": "1ebba737af38c49d3282efc9b6d57e58fb0c5020d64c9f41e6ca24e96813643e"
+    },
+    {
+      "path": "lean/MCore/Real/P01FastPathAttack.lean",
+      "blob": "137cf4d5b3e8b026e9996f6ad0fedae9801866c3",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "c0478a58b05cd9c37cb0e87c31f5c59353c4bee9a97609d4bd91c3db21241e0d",
+      "olean_sha256": "bed633c1007b9281cb478b513f1df6202a2980a8575c03b297ede5f2c1f76141"
+    },
+    {
+      "path": "lean/MCore/Real/P01FixedVerifierDeterminization/DeterministicVerifier.lean",
+      "blob": "e8375e4b51cc172d8c594ad17a17577d16ae3f98",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "8c794eb1684adbb5be2c83caa10052b31f298273b04446c702cd5dba0503381b",
+      "olean_sha256": "fa7839c1033d91b5aa778b49845be27356795eff94a808d74281c7ae665c9683"
+    },
+    {
+      "path": "lean/MCore/Real/P01FixedVerifierDeterminization/FixedPhysicalRefinementProducer.lean",
+      "blob": "d54a85988c2b83d79121953e652247863d8d3f1a",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "b0362058780e75b3af78d18b03f6a1c3d9bd063304a77642b0b988d99db655f3",
+      "olean_sha256": "1893a79e75390163532c524748dfb2b5fae7677b59d2089834cbcff7c2efed39"
+    },
+    {
+      "path": "lean/MCore/Real/P01FixedVerifierDeterminization/FixedPhysicalRefinementSlice.lean",
+      "blob": "2e7fc25133ab068865ab340099da503cddc608ce",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "43c950fe02b2b5e8a9556148088f3d46e18e5902960cf7b9496c8cb0a64701f5",
+      "olean_sha256": "03b6ce9a131a9478966cf0dbe5f29a0da88c9e000505f7a8c0cd6447183b9d89"
+    },
+    {
+      "path": "lean/MCore/Real/P01FixedVerifierDeterminization/P01EvidenceWitness.lean",
+      "blob": "3a5acf4835b6e1bdc8b89b9b5c5c2f6cf535ae5f",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "18c8ddfbc486902831eef51916497567e9f3f1ed3ef0720f2d2aa1059fd05f6a",
+      "olean_sha256": "6851ae39ebf783aa8dc18f59e168b04ead559fa6a41e3bbb316e27368d6accd5"
+    },
+    {
+      "path": "lean/MCore/Real/P01FixedVerifierDeterminization/PhysicalAssemblyProducer.lean",
+      "blob": "4b7c6a1c665e1170451086feebbb98a0f6e66a51",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "9c857249a8aefdea107f13d9ec0794931e28976ec9a622f27c93dd793689093b",
+      "olean_sha256": "3ddb6e4bd6df242b94bc315886ebec90d9cccf63398740a2200a88c8e8e43bc4"
+    },
+    {
+      "path": "lean/MCore/Real/P01FixedVerifierDeterminization/PhysicalVerifierProducer.lean",
+      "blob": "909fbc408de62408d781811526c14abadd3a6b67",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "b897d0ade46b0925db9adaa0a53de5335cbfabfa42b00604609a7b1c705298ec",
+      "olean_sha256": "8f7d9ebf4abaa747ec1f1b59b28c17289934cf9919047c5656a3c32f59490bbb"
+    },
+    {
+      "path": "lean/MCore/Real/P01FixedVerifierDeterminization/RemainingPhysicalProducers.lean",
+      "blob": "a349937dcfe3910ab07738d527e139b2927538c6",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "39919b3910a5f18661bfa0b4234a6b1b34492d586b5f03f80a40949d9b6a10d8",
+      "olean_sha256": "1a9c48a51decaef11a9d2f8750d3f5b6811dacf401a125e3ea8d60873d45366d"
+    },
+    {
+      "path": "lean/MCore/Real/P01FixedVerifierDeterminization/T1DProducer.lean",
+      "blob": "8d17bb88344f4c0dce7e0e66dcbe656369f056f4",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "4347604bad979ec4d0fb095a33f1149e8fd17a2c340098e0e935a79c08316c9a",
+      "olean_sha256": "c163af01cffceee72852011b7347ad67c43bc856d6510beb2278cf74dcf47f3d"
+    },
+    {
+      "path": "lean/MCore/Real/P01FullVerifierReadWitnessLocal.lean",
+      "blob": "f87f2f76cc2be4b2f3b86981bbf724ec55b82924",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "a1c26884ade2f8bc16c38558f51ec88be82c2355581a034f58053be8974f6c5a",
+      "olean_sha256": "cda83b2b591cfb153f8540662907d02ecf58a115a58b3f647129c1e5f58b6490"
+    },
+    {
+      "path": "lean/MCore/Real/P01FullVerifierReverseDecoderGap.lean",
+      "blob": "7ad5fa810e8d0b69f0250c3c7d6d226c570fba7e",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "a0c06dc457b678173c1ba402d254d70f96e95c212eaf98f9bbe7708db64c75fb",
+      "olean_sha256": "cd4cc5d3672674bc52243ba13d636591305d9a6cda902546d8b1e2e54b0273df"
+    },
+    {
+      "path": "lean/MCore/Real/P01FullVerifierShuttleReturn.lean",
+      "blob": "dc035482e006ecff59b8a3c63df2179d6bb0147c",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "0fa43be0a673bb8ba96010a275405f8fdf798635f5db1c089d21d8a0d59dea24",
+      "olean_sha256": "8dbdfd3947f01fa6de5af944a31074288cba20f71167b235fe903b46e4d0513d"
+    },
+    {
+      "path": "lean/MCore/Real/P01IntegratedNTMRequirements.lean",
+      "blob": "5e0bb5eef555c9ba5d2ded95069287736cc2801d",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "53137547856041f90ca6bf9120bd05067af67ee70e2f4f84b4946232bb474c3c",
+      "olean_sha256": "dd12f522937cb3946a695404860593e4f17ca2bb4f585d97db8f19e254cbb691"
+    },
+    {
+      "path": "lean/MCore/Real/P01PhysicalRealizationAssembly.lean",
+      "blob": "7f469e0c0d2a9d85375b110974f26f703b589bd4",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "7f64f58082b0b0971293e8a24d4bd4846cda10123712a38c4e4daa88435b5bcd",
+      "olean_sha256": "e98f1844255cdac4fef0de583cdaefbe5469867500d00cdc83da87c540e23028"
+    },
+    {
+      "path": "lean/MCore/Real/P01T1DClosureContract.lean",
+      "blob": "d212500318b4c99c04b5672698beb7a533e37af9",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "bb0d8acde43369d2aa03f03eb7a5ae449f1debc9e1c171b03c8fc63c7d95cf81",
+      "olean_sha256": "765aee2dd7f10a8fd6ca574841cb25e24975e0732fc2565ef143586f909fc854"
+    },
+    {
+      "path": "lean/MCore/Real/P01T1DPhysicalAssembly.lean",
+      "blob": "25d1a2b3607db4c21d5a4c2c9a528a15a0718b8f",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "cc084d782507170c6759fb0cf15f25794343f5d59fbb4fc31b574efec29e5692",
+      "olean_sha256": "a1cc810a509a2f060b22a446f010c8adeb6b0317c73e35861c1a0b3737c98d50"
+    },
+    {
+      "path": "lean/MCore/Real/P02G21G22Attack.lean",
+      "blob": "ffd00b23cbbf4cb09f1f8c2ded111c32dbf62571",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "64a90f8b42e2d9679c5f721c7b6d472bd89456f84a4b0c219457ef109d7767a7",
+      "olean_sha256": "76073a97ecdda7fc5dc4d20c00078c5adc0e0a59b854ee5095d0e105f5ba3115"
+    },
+    {
+      "path": "lean/MCore/Real/P02TerminalFrontier.lean",
+      "blob": "40de5d63d026769132aecf2f9c81e7064b0c7d6e",
+      "base_blob": null,
+      "kind": "NEW",
+      "source_sha256": "0378ba007d2f7651fbcce19cef127353cb623bae737b843e0c5fea4b350a9c8f",
+      "olean_sha256": "31386e31a2d10f67131f2f1f00a2649a11ce4765f35a21456305e2f9c19c2c82"
+    }
+  ],
+  "rows": [
+    {
+      "row": 2577,
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk-missing-material-types-20260930/lean/MCore/Real/P01FullVerifierMachine.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 52,
+        "commit_sha": "e33a88646203104a92ae3ef232ac26e63d71dc59"
+      },
+      "hypothesis": "FullVerifierCertificate",
+      "uses": 2,
+      "original_blob": "215a6820b4d355e31ee0cf57c7af87f86c6f85fb",
+      "term": "MCore.Real.P01FixedVerifierDeterminization.row2577_exact",
+      "scope": "original consumer source unchanged; verified archive definitional fields preserved",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "consumer_source_path": "branches/m-core-p-vs-np/atk-missing-material-types-20260930/lean/MCore/Real/P01FullVerifierMachine.lean"
+    },
+    {
+      "row": 2805,
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk-missing-material-types-20260930/lean/MCore/Real/P01FullVerifierPhysical.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 54,
+        "commit_sha": "e33a88646203104a92ae3ef232ac26e63d71dc59"
+      },
+      "hypothesis": "PhysicalVerifierRealization",
+      "uses": 4,
+      "original_blob": "5821e734a9b964ff4d139cc2e9629647599b3ccc",
+      "term": "MCore.Real.P01FixedVerifierDeterminization.row2805_exact",
+      "scope": "original consumer source unchanged; verified archive definitional fields preserved",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "consumer_source_path": "branches/m-core-p-vs-np/atk-missing-material-types-20260930/lean/MCore/Real/P01FullVerifierPhysical.lean"
+    },
+    {
+      "row": 2689,
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/attack_t1d-close-contract-20260922/lean/MCore/Real/P01T1DClosureContract.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 2,
+        "commit_sha": "e33a88646203104a92ae3ef232ac26e63d71dc59"
+      },
+      "hypothesis": "T1DImplementationPackage",
+      "uses": 1,
+      "original_blob": "d212500318b4c99c04b5672698beb7a533e37af9",
+      "term": "MCore.Real.P01FixedVerifierDeterminization.row2689_exact",
+      "scope": "original consumer source unchanged; verified archive definitional fields preserved",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "consumer_source_path": "branches/m-core-p-vs-np/attack_t1d-close-contract-20260922/lean/MCore/Real/P01T1DClosureContract.lean"
+    },
+    {
+      "row": 2690,
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/attack_t1d-close-contract-20260922/lean/MCore/Real/P01T1DClosureContract.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 2,
+        "commit_sha": "e33a88646203104a92ae3ef232ac26e63d71dc59"
+      },
+      "hypothesis": "P01T1DClosureContract.T1DImplementationGap",
+      "uses": 1,
+      "original_blob": "d212500318b4c99c04b5672698beb7a533e37af9",
+      "term": "MCore.Real.P01FixedVerifierDeterminization.row2690_exact",
+      "scope": "original consumer source unchanged; verified archive definitional fields preserved",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "consumer_source_path": "branches/m-core-p-vs-np/attack_t1d-close-contract-20260922/lean/MCore/Real/P01T1DClosureContract.lean"
+    },
+    {
+      "row": 2809,
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/cert_open-math-start-checkpoint-v1/lean/MCore/Real/P01T1DPhysicalAssembly.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 4,
+        "commit_sha": "e33a88646203104a92ae3ef232ac26e63d71dc59"
+      },
+      "hypothesis": "P01T1DPhysicalAssembly.PhysicalAssemblyGap",
+      "uses": 2,
+      "original_blob": "25d1a2b3607db4c21d5a4c2c9a528a15a0718b8f",
+      "term": "MCore.Real.P01FixedVerifierDeterminization.row2809_exact",
+      "scope": "original consumer source unchanged; verified archive definitional fields preserved",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "consumer_source_path": "branches/m-core-p-vs-np/cert_open-math-start-checkpoint-v1/lean/MCore/Real/P01T1DPhysicalAssembly.lean"
+    },
+    {
+      "row": 1722,
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk_meta-formalizer-v1/lean/MCore/Real/FinalProofEvidencePromotion.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 3,
+        "commit_sha": "e33a88646203104a92ae3ef232ac26e63d71dc59"
+      },
+      "hypothesis": "P01EvidencePromotion",
+      "uses": 2,
+      "original_blob": "9486dee7e0662c1f416117d14a6e764db7e2805b",
+      "term": "MCore.Real.P01FixedVerifierDeterminization.row1722_exact",
+      "scope": "original consumer source unchanged; verified archive definitional fields preserved",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "consumer_source_path": "branches/m-core-p-vs-np/atk_meta-formalizer-v1/lean/MCore/Real/FinalProofEvidencePromotion.lean"
+    },
+    {
+      "row": 2804,
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/cert_open-math-start-checkpoint-v1/lean/MCore/Real/P01PhysicalRealizationAssembly.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 4,
+        "commit_sha": "e33a88646203104a92ae3ef232ac26e63d71dc59"
+      },
+      "hypothesis": "PhysicalMachineCore",
+      "uses": 7,
+      "original_blob": "5a566ddb8de51793031166d3b7ccf5cf039065ba",
+      "term": "MCore.Real.P01FixedVerifierDeterminization.row2804_exact",
+      "scope": "original consumer source with unused imports/opens removed; definitions and theorem bodies unchanged",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repaired_source_blob": "7f469e0c0d2a9d85375b110974f26f703b589bd4",
+      "consumer_source_path": "branches/m-core-p-vs-np/cert_open-math-start-checkpoint-v1/lean/MCore/Real/P01PhysicalRealizationAssembly.lean"
+    },
+    {
+      "row": 2818,
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk_p02-a1-completeness-fast-20260925/lean/MCore/Real/P01FastPathAttack.lean",
+        "commit": "3b2edfd74d",
+        "at_tip": true,
+        "versions": 2,
+        "commit_sha": "3b2edfd74d48dabc82cdb3165a3cc69fe35576cf"
+      },
+      "hypothesis": "P01FastPathAttack.P01PhysicalVerifierTarget",
+      "uses": 1,
+      "original_blob": "69135142b5f86a15b1546aa91b5cfc46b27aefd8",
+      "term": "MCore.Real.P01FixedVerifierDeterminization.row2818_exact",
+      "scope": "original consumer source with unused imports/opens removed; definitions and theorem bodies unchanged",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repaired_source_blob": "137cf4d5b3e8b026e9996f6ad0fedae9801866c3",
+      "consumer_source_path": "branches/m-core-p-vs-np/atk_p02-a1-completeness-fast-20260925/lean/MCore/Real/P01FastPathAttack.lean"
+    },
+    {
+      "row": 2806,
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk_p02-a1-completeness-fast-20260925/lean/MCore/Real/PhysicalMachineCore.lean",
+        "commit": "3b2edfd74d",
+        "at_tip": true,
+        "versions": 2,
+        "commit_sha": "3b2edfd74d48dabc82cdb3165a3cc69fe35576cf"
+      },
+      "hypothesis": "FixedPhysicalVerifierRefinement",
+      "uses": 4,
+      "original_blob": "397f5f042e23655440f7d2ff9b80e08dece90526",
+      "term": "MCore.Real.P01FixedVerifierDeterminization.row2806_exact",
+      "scope": "exact copied source slice of FixedPhysicalVerifierRefinement and original three consumer declarations; unrelated local primitive imports not rebuilt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "slice_source_path": "lean/MCore/Real/P01FixedVerifierDeterminization/FixedPhysicalRefinementSlice.lean",
+      "consumer_source_path": "branches/m-core-p-vs-np/atk_p02-a1-completeness-fast-20260925/lean/MCore/Real/PhysicalMachineCore.lean"
+    }
+  ],
+  "scope": "Actual deterministic finite-control verifier and exact canonical P01 consumers; only SAT-in-NP side, no lower bound or P\u2260NP; no broad source tree build; no changes to base files."
+}
