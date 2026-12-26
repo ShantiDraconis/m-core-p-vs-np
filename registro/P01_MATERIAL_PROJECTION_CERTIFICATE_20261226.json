@@ -1,0 +1,26 @@
+{
+  "row": 2072,
+  "ledger_blob": "858a4e3e8e1b8c85307949b9617ba0be60e1be5e",
+  "source_commit": "3b2edfd74d48dabc82cdb3165a3cc69fe35576cf",
+  "source_original_blob": "2591ed21df01487110ba35142c5ac5faadd8888f",
+  "barrier_original_blob": "4ee5eb8933047a27550f617ad7a8ee19501f5c5d",
+  "P01FinalCertificate_blob": "79e04a486769b1f129c90b0eecb91c2a0828b50b",
+  "P01_source_commit": "8e72bc6e03300380d287b009909d3f7dcd3abe71",
+  "publication_base": "af12a0fea2f44949cfbc32b8b2abae1f6c6cb385",
+  "publication_path": "lean/MCore/Real/P01FixedVerifierDeterminization/MaterialSATProjection.lean",
+  "source_blob": "9a7ce4f1c0c654eb6b739da5b7b87bba6e09793f",
+  "term": "MCore.Real.PNPDiscovery.row2072_exact_normal_form",
+  "projection_term": "MCore.Real.PNPDiscovery.row2072_projection",
+  "scope": "Literal exact first projection normal form only; archived actual P01 witness; full original discovery record not rebuilt; other four fields arbitrary independent Prop values, no global ledger or separation proof claimed.",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "row2080": {
+    "status": "OPEN",
+    "source_commit": "ea21bfdcfcde675bf18009b5da9a7d09e593e519",
+    "source_blob": "8d218d3ef093d169773e7987b68e1e0bf179a202",
+    "reason": "Distinct Mathlib TM2 verifier on pairEnc and pair-coded CNF language; no polynomial simulation/encoding bridge certified."
+  }
+}
