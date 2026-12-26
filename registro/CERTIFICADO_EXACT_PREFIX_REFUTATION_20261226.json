@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-26",
+  "scope": "Verified isolated exact definition replay; not full historical project build or P vs NP resolution. The original proposition depends only on the concrete data definitions and not the tableau correctness proof. The slice copies these definitions unchanged and contains no assumed theorem.",
+  "baseline": "1dae5af9ed4d8eb4de0c8aa9a3a2be72c419369e",
+  "lean": "4.19.0 (6caaee842e94)",
+  "source": {
+    "commit": "55d30afe5910e0924ee644d93b16df33b354318a",
+    "path": "registro/replay/ExactPrefixDefinitionReplay.lean",
+    "blob": "d9b562625f2f22b95edef2185d4153c5cf18d58b",
+    "sha256": "f0e30b62deb29331526ac15715d878c2964a407ed24ca668b123399f807cb8df"
+  },
+  "sources": [
+    {
+      "module": "PNPNTMTableauEncoding",
+      "blob": "8f667c8d731ccd4c30c386cdc6ab4655ee9fd1f8"
+    },
+    {
+      "module": "P02DeterministicRejectionTableau",
+      "blob": "272b7d33bf58fd67d07387fb542993cdf513ef8d"
+    },
+    {
+      "module": "P02SemanticSelfSubstitution",
+      "blob": "1a47cb9195a3c21f2dccf0a8a391de7dd1ad33e4"
+    },
+    {
+      "module": "P02FiniteClockNormalization",
+      "blob": "ba7f14eb4dce23442a2540284e32918d03ed0b45"
+    },
+    {
+      "module": "P02FiniteCandidateDescription",
+      "blob": "28f4b339d9ef37595a551c2b9669a1ab2e23114b"
+    },
+    {
+      "module": "P02DiagonalNoShortcut",
+      "blob": "081ead6beeba1e946cdb7e54cdf8966b34601c2d"
+    },
+    {
+      "module": "P02UserFinalClosureProbe",
+      "blob": "5f3d6774829e545a29e6c5ce68fbb6ec8cb46e89"
+    },
+    {
+      "module": "P02TerminalHabitantCycle",
+      "blob": "acced2ecb39b413e366af9d12f38478e364b858d"
+    },
+    {
+      "module": "RepresentativePrefixCounterexample",
+      "blob": "5b9faa2ccf05ec164030f196c5a0992c21420324"
+    },
+    {
+      "module": "CanonicalFinalProof",
+      "blob": "247f0e5cef8314c3a3cf3fd6bab87f48eb867c43"
+    },
+    {
+      "module": "CanonicalCircuitBits",
+      "blob": "95db8597b479638fc0c035e951054d3043782272"
+    },
+    {
+      "module": "CanonicalPSubsetNP",
+      "blob": "5ba695ae41be2b0848a518732bcadbc7649f6cd2"
+    }
+  ],
+  "rows": [
+    {
+      "row": 638,
+      "term": "MCore.Real.RepresentativePrefixCounterexample.rep638_refuted"
+    },
+    {
+      "row": 646,
+      "term": "MCore.Real.RepresentativePrefixCounterexample.diagonalFixedPointLaw_refuted",
+      "historical_blob": "c84617b03c9101a5713449fcbf1e4e4674bd739f",
+      "historical_definition_match": "Byte-identical diagonalWitness and DiagonalFixedPointLaw; only separate ProposedEndpoint qualification differs."
+    },
+    {
+      "row": 753,
+      "term": "MCore.Real.RepresentativePrefixCounterexample.rep638_refuted",
+      "consumer_blob": "6ce40c293ca045ac1aced93dd2d8abb1fde89b23"
+    },
+    {
+      "row": 2611,
+      "term": "MCore.Real.RepresentativePrefixCounterexample.endpoint_refuted"
+    },
+    {
+      "row": 2742,
+      "term": "MCore.Real.RepresentativePrefixCounterexample.gap_refuted"
+    },
+    {
+      "row": 2743,
+      "term": "MCore.Real.RepresentativePrefixCounterexample.habitant_refuted"
+    },
+    {
+      "row": 2744,
+      "term": "MCore.Real.RepresentativePrefixCounterexample.inhabitant_refuted"
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice"
+  ],
+  "replay": {
+    "exit_code": 0,
+    "olean_sha256": "8bd851c5c93d2c3f92ad49689ff63f010cd684b63bf0d5ea2339de743c8ac413",
+    "log_sha256": "a0a713e421042388caf81330f9404c2fe3e09b93ddf813656f8df03c2552340b",
+    "manifest_sha256": "a1480f9c804f93461c23ab4f7a20a10b2daedd20f2a8f9175f3933259a5d13d6",
+    "archive_sha256": "22c954c6d2f59b4972e741ad16c7f7846b1e21c2485e3b019686abeba23c5a1b",
+    "verified_module_pairs": 164
+  },
+  "proof": "Concrete 4-state machine accepts exactly bitstrings beginning 11 and halts at fuel 2 on every input. Canonical finite candidate code starts 1110; every encoded circuit begins with a tag different from 11. Thus observedBit candidate on own candidate code is true but observedBit on rejectCode is false. The purported universal semantic fixed-point law is false.",
+  "repairs": [
+    {
+      "label": "cnf",
+      "commit_sha": "e8b961b57df137b9a990e3e2b61c392816a50441",
+      "content_sha": "815418c5a957d5a613b00fdded1de48b265215b1"
+    },
+    {
+      "label": "preserving",
+      "commit_sha": "ff003aed481df8ba9def68bb140c01547e22337f",
+      "content_sha": "8109a26561203f14e2a414600c092b00f6c2348f"
+    },
+    {
+      "label": "const",
+      "commit_sha": "abb2292396a1b9fce53f13ef70e6ebb1a40fb377",
+      "content_sha": "dfe10f384f616c9602d4c1376aff09f31e289aef"
+    },
+    {
+      "label": "helper",
+      "commit_sha": "ced31725c9df9838cbdde3c910060d2b37a62f01",
+      "content_sha": "72cc4892e5e448ffa56d5ccf30e14ede589a9759"
+    },
+    {
+      "label": "bounded",
+      "commit_sha": "e9e393b00f35370af7b6e1c9c0984d0f6380a229",
+      "content_sha": "61006e0e19fa353d920eb010ada791900796cb06"
+    },
+    {
+      "label": "budget",
+      "commit_sha": "781ea5ef20081b0a9fe968b24b79004d50297b3a",
+      "content_sha": "1b7fe8468d25ead5f623f0bdaf85f25721209066"
+    },
+    {
+      "label": "path",
+      "commit_sha": "98bf1ea9da8730aa44a2ce1e662cc98ac149da0c",
+      "content_sha": "775a743754f52ca4c4be365986d86bbf5f92e7a8"
+    }
+  ],
+  "blocked": "Full historical PNPNTMTableauEncoding and other independent modules remain uncompiled; the exact definition slice avoids their unneeded proof dependencies. No main merge or deployment."
+}
