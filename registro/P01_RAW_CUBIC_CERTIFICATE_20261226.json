@@ -1,0 +1,226 @@
+{
+  "lean": "4.19.0",
+  "base_repository": "ShantiDraconis/m-core-p-vs-np",
+  "base_commit": "53b1d43f837183e990fca767b02aaeeec621c625",
+  "status": "KERNEL_OK_LOCAL_CONSUMER_EXACT",
+  "claims": [
+    {
+      "row": 2764,
+      "source_commit": "bc6a17d9ede4b4167750f4f5af0cd896bbd25931",
+      "source_blob": "f05529d13ddef6e915732e2579a690e14a2955ae",
+      "type": "MCore.Real.P01VerifierPhaseMinCut.RawSourceClosure",
+      "proof": "MCore.Real.P01RawCubicConsumer.row2764_exact",
+      "consumer": "MCore.Real.P01VerifierPhaseMinCut.p01ConstructionGap_of_rawSourceClosure",
+      "result": "MCore.Real.P01RawCubicConsumer.row2764_consumer",
+      "scope": "original proposition unchanged; full consumer source with historical Fintype import/open replaced by verified manual relabel, all original theorem bodies unchanged."
+    },
+    {
+      "row": 2819,
+      "source_commit": "2f4a053835bc38bb52be054fa63d59fd4325da1d",
+      "source_blob": "1a769d7b39e818bbcc798da798af9487a528a0d0",
+      "definition_blob": "f190528150b0456838e071e5b0463e3151e1cb2f",
+      "bound_blob": "c596a7595a9056ed821891d49e52ec9d2c66ff8a",
+      "type": "MCore.Real.P01VerifierResidual.PhysicalRejectResidual",
+      "proof": "MCore.Real.P01RawCubicConsumer.row2819_exact",
+      "consumer": "MCore.Real.P01VerifierResidual.p01ConstructionGap_of_physicalRejectResidual",
+      "result": "MCore.Real.P01RawCubicConsumer.row2819_consumer",
+      "scope": "historical structure and bound unchanged; repaired ambiguous identifiers, missing opens and invalid proof steps, and replaced unavailable old Fintype relabel by verified manual relabel; full consumer source compiles."
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "prohibited_axioms": 0,
+  "artifacts": [
+    {
+      "path": "lean/MCore/Real/P01RawCubicEvalSink.lean",
+      "source": {
+        "sha256": "15200305970866f00dadf347c6b9d3880d3c24a2e1a492065189be21ba747f01",
+        "git_blob": "0bdd40c329d76d5f41d86dd910e99f3d51e433a5",
+        "bytes": 8056
+      },
+      "olean": {
+        "sha256": "c401cae036aedad1e67b06085cdf1e81e92eedbd15c99fda5acd659bfd7775a8",
+        "git_blob": "33e47c8dabd14424aeb3e511325f873947457197",
+        "bytes": 186704
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawCubicRecursiveSteps.lean",
+      "source": {
+        "sha256": "eb2ed4a5d42fc3089d6e4254e0a10d8703e613361568b1f1131d65d5cf36f380",
+        "git_blob": "4fa0ba39b8fb006270ae5f517565e8f136414363",
+        "bytes": 36232
+      },
+      "olean": {
+        "sha256": "16a763edc990b0ddd12e2ceaa0f8818cdf569b9ac5ef9fe29d0e6122cbf6f2a3",
+        "git_blob": "d56ff340d802195ca7a6dad734bc637f3dd1892c",
+        "bytes": 559904
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawCubicDecodeInduction.lean",
+      "source": {
+        "sha256": "59aa2dec114b50e6708363a916fc7dc5e2a20777fefbb23f6782249af498d652",
+        "git_blob": "65f885463b450625ba14292c9708b53533764821",
+        "bytes": 20355
+      },
+      "olean": {
+        "sha256": "a0ef2e63f27ad5ce15bd3591deca2e00cbbf8fdbe6e7574912d5afd148f394af",
+        "git_blob": "0f7f890e9073bcbaa668adfcb43233bf3fe1cb20",
+        "bytes": 195328
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawCubicTotalizationProducer.lean",
+      "source": {
+        "sha256": "eee3908e372acabc58f057b13966030e3c237a01348299e3e00a7e7810961bca",
+        "git_blob": "8c3a61bcf26fb6e324992d6960660aca1f4e8e18",
+        "bytes": 13847
+      },
+      "olean": {
+        "sha256": "b6521f82822e8cc61d74f8504e79d722f130b0441ba7066ca8b849bb56dda013",
+        "git_blob": "2262a66ec315193daf23fefc4e33c73011d0a63c",
+        "bytes": 379752
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/P01VerifierPhaseMinCut.lean",
+      "source": {
+        "sha256": "2647952b68fdf0beb2e04c48d5b8a0ca82224096e5572f1a2259f7932d37e9a2",
+        "git_blob": "2fa6d9ef0cc6a3b497576d28a60daa1ebadabc23",
+        "bytes": 4977
+      },
+      "olean": {
+        "sha256": "f0869fdc983017931041119130adfa4da6bfdd1c95431c74d7146ba9ff577173",
+        "git_blob": "256dfe5d05c833071a6527fe72eca398a6415274",
+        "bytes": 51848
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawCubicConsumer.lean",
+      "source": {
+        "sha256": "37bdd8fbc70415acd6b0c78319597857dec3f2fb6d254debb59d5cb1fd1bc767",
+        "git_blob": "f42af4f00d60bdc3b186ed5bc46c77d50564c0db",
+        "bytes": 513
+      },
+      "olean": {
+        "sha256": "665f9eb396c61ff7cf782edb2184200dc302aa66c3eb9f9a86ec2519d157df6c",
+        "git_blob": "bcefa8b24c363f665e23234831bff3a2df61e817",
+        "bytes": 19256
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/P01CanonicalPolynomialClose.lean",
+      "source": {
+        "sha256": "54905d107c260ecb57b08630264c099257c2a28c016fd422e76f41bb2f062e67",
+        "git_blob": "86d0cfdf47de351bb95be772d8b3846b1e162972",
+        "bytes": 3955
+      },
+      "olean": {
+        "sha256": "c5e058aa7dd229d8f0bc6ef59d7f7f260142500edbe9c311dfbe993e47f2d340",
+        "git_blob": "852c711f35072dff183716707c3fa33ae560b97a",
+        "bytes": 590608
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/P01VerifierResidualCore.lean",
+      "source": {
+        "sha256": "7790073a7d8c84fa35814b08daad12ccc4c4091f204189cd5eb6200179047a40",
+        "git_blob": "34f79b918a0c910bb1c392872a27927fbcd892bb",
+        "bytes": 2726
+      },
+      "olean": {
+        "sha256": "e0e58c05e1ebefc1000a74ad2e5b11580ea7ecfe64bf33534caca7374031aaa3",
+        "git_blob": "5d0b178865326a00d25f30ca1865951c3e94d2d4",
+        "bytes": 51216
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/P01VerifierResidualClose.lean",
+      "source": {
+        "sha256": "c5666dae5dcb8e7bf405ca33c4dc7ac1f9b06bdf5973e3db2e39db46398d39c2",
+        "git_blob": "d84bccf0634c802676a55dfe31f9a6b11e24c7e9",
+        "bytes": 3654
+      },
+      "olean": {
+        "sha256": "f388416c917fab4b0dc65690bfb0bda121c9ada826abe27e753ba59a3f6366b3",
+        "git_blob": "d8694cbc0ad97c9baa22fdad98673803aa07608a",
+        "bytes": 74416
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/InvalidCanonicalLegacyBound.lean",
+      "source": {
+        "sha256": "f1b28b803f885c17040ac625047f8b2eca6882faa2798d14e9f4d69c904dc1f0",
+        "git_blob": "01248805cb05a6bc5dffbeb43f2cf310dae0d7c9",
+        "bytes": 2452
+      },
+      "olean": {
+        "sha256": "aa3d2524f1caca8236d0c6a4619978b4c23c54f8b1a49e02370614724e239a4a",
+        "git_blob": "45089157ae0c1021eedc30253fe7155d7f2aed33",
+        "bytes": 46552
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawCubicLegacyConsumer.lean",
+      "source": {
+        "sha256": "22c012ed6b71fc8b0c699dc54399bb2ffc79e812a69e04dcae43eded07adbc06",
+        "git_blob": "634c448209ba50abbaa5f379eca2879ba021f6bd",
+        "bytes": 1368
+      },
+      "olean": {
+        "sha256": "688ace1a21ba102c00a98b5d150735ffcc3e2f9f5accd0d126934eb4307a5167",
+        "git_blob": "9a9fafc83f75e560cba55ac088c40a2d13152105",
+        "bytes": 53064
+      },
+      "base_blob": null,
+      "action": "ADD"
+    }
+  ],
+  "definition_identity": {
+    "tree_bc6a17d9": {
+      "matched": 99,
+      "total": 99
+    },
+    "tree_2f4a0538": {
+      "matched": 99,
+      "total": 99
+    },
+    "tree_14df4dcb": {
+      "matched": 99,
+      "total": 99
+    }
+  },
+  "source_reuse": {
+    "matched": 157,
+    "total": 157
+  },
+  "unresolved": {
+    "2158": "requires all witness lengths; new cubic proof uses equal witness/source lengths. Not certified.",
+    "1569": "fixed historical Fintype cardinality relabel unavailable in restored 4.19 archive; no exact historical certificate yet."
+  },
+  "terminal": "SAT\u2208NP physical P01 only. No P\u2260NP or final root claim."
+}
