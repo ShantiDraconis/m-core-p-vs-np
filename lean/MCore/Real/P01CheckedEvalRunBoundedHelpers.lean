@@ -23,6 +23,7 @@ open P01CheckedEvalRunInputTag
 open P01CheckedVerifierBudget
 open P01CheckedVerifierGlobalBudget
 open P01CheckedEvalBoundedOutcome
+open P01CheckedVerifierInvariant
 
 abbrev CheckedConfig :=
   Configuration CheckedEvalRunState (Option Bool)
