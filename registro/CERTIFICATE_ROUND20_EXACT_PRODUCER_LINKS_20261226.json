@@ -1,0 +1,657 @@
+{
+  "round": 20,
+  "date": "2026-12-26",
+  "base_ledger_blob": "8dd48cdb4796116e268585802b8a196b1586d201",
+  "ledger_row": 2530,
+  "original_source_commit": "a46cd5e5c5367566343c2db89d4edf2ddde3d342",
+  "original_source_blob": "871b9060c946f30dd9ff16371e788143c69ee9bf",
+  "original_consumer": "MCore.Real.P02ReducedProducerFalsification.reducedProducer_implies_universal_literal_fixed_point",
+  "exact_type": "¬ Nonempty MCore.Real.P02FinalProofProducer.ReducedProducer",
+  "refutation_term": "MCore.Real.ExactRound20ProducerLinks.row2530_refuted",
+  "refutation_scope": "Uninhabited historical ReducedProducer; not refutation of P vs NP. Conditional linked consumers do not close their source hypotheses.",
+  "lean_version": "4.19.0 / 6caaee842e94",
+  "original_modules": 59,
+  "reused_exact": 39,
+  "fresh_compilation_count": 20,
+  "new_lean_modules": 2,
+  "new_theorems": 9,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "prohibited_axioms_observed": 0,
+  "pnp_publication": {
+    "repository": "ShantiDraconis/m-core-p-vs-np",
+    "branch": "research/round20-exact-producer-links-20261226",
+    "commit": "da36bbf906317863d297393128ff05daaca0fe7d",
+    "base_commit": "b5dbe2f3f260d614ab4ec3a5678bc23e9a7542c8",
+    "transitive_source_blobs_matching": 59,
+    "path": "lean/MCore/Real/ExactRound20ProducerLinks.lean"
+  },
+  "active_pnp_branch_build": "blocked on preexisting CNFStructure decimal parser proof errors; separate exact historical branch published instead",
+  "d256_publication": {
+    "repository": "ShantiDraconis/M-Core",
+    "commit": "7408ba855fceaf69369a7522e0477990f916421b",
+    "path": "pesquisa/round20/GenericGridPeriod.lean",
+    "port_to_4_35": "not compiled; compiler unavailable locally; only generic 4.19 lemma certified",
+    "integer_replay": {
+      "status": "INTEGER_DATA_REPLAY_OFF_KERNEL",
+      "input_sha256": "a4b5bf48e3418bf284d16192f951d07640e98d67de75e9af5f6a2bc0ff513cca",
+      "grid1_values_checked": 256,
+      "base_grid_values_recomputed": 32896,
+      "second_period_values_checked": 32896,
+      "endpoint_values_checked": 4,
+      "symmetry_and_coprime_support_checked": 65536,
+      "concrete_certD256_proved": false
+    }
+  },
+  "conditional_links": [
+    {
+      "rows": [
+        703,
+        2686,
+        2695,
+        2561
+      ],
+      "theorem": "MCore.Real.ExactRound20ProducerLinks.diagonal_gap_fanout",
+      "status": "KERNEL_OK_CONDITIONAL",
+      "source_inputs_still_open": true
+    },
+    {
+      "rows": [
+        648,
+        718,
+        2561,
+        2574
+      ],
+      "theorems": [
+        "MCore.Real.ExactRound20ProducerLinks.witness_p02_g21_equiv",
+        "MCore.Real.ExactRound20ProducerLinks.g21_g22_equiv"
+      ],
+      "status": "KERNEL_OK_EQUIVALENCE_ONLY"
+    }
+  ],
+  "files": {
+    "chain_sources.json": "1309bab731a289c738963be97d941cfc4d12ed587d8862e7515d95d1c38d524b",
+    "lean/ATK/D256Tail/GenericGridPeriod.lean": "f30813c6248c518aa8776ebab30d7d35dcd034e4fe3ff41b7d90e218e395b324",
+    "lean/ATK/D256Tail/GenericGridPeriod.olean": "c8e44f674249516a8a5c6083c49ef8136fcf1235dde8a05d89fe289b35fa4a65",
+    "lean/MCore/Real/ExactRound20ProducerLinks.lean": "ee47bfd2ef89a2bdc305d764295a6ff5704589bf7145e8b2b9ac4b87a38c2844",
+    "lean/MCore/Real/ExactRound20ProducerLinks.olean": "942ae193c1e5a1062b31a4de2612d4e0c9ab73f9788d4d1c992f6dbb4edeabe9",
+    "logs/ExactRound20ProducerLinks.log": "9e3d2424dd122d54d12683f85092bb6e56c304a85df07583581384a292b1e344",
+    "logs/GenericGridPeriod.log": "ca4ef8b8ee7790fdb69e9f6c008e724e7b088ff3c4dda81150013482c3aebdf1",
+    "logs/grouped_grid_integer.json": "73759a3835bcc6c03519a1794a60048b3c626315f653856aea217c19c6032df3",
+    "verify_grouped_grid.py": "d776ad73c70adb826a90aa850484f0833512b6ebae8d4c49080f3f81c314405c"
+  },
+  "original_build_manifest": {
+    "MCore.Real.P02ReducedProducerFalsification": {
+      "sha": "871b9060c946f30dd9ff16371e788143c69ee9bf",
+      "deps": [
+        "MCore.Real.P02FinalProofProducer",
+        "MCore.Real.P02LiteralFixedPointCountermodel"
+      ],
+      "source_sha256": "5a2256dfcb1da711415acadd9df3a955ddfc3a5abc46d6213c3cace73423b8b4",
+      "olean_sha256": "d38077d7ca77959cd5508fad467e82f3bb0c830748a3a0f7fcac0a4cd3421f51",
+      "build_status": "COMPILED",
+      "log_sha256": "1b3f97db474afbb9bfa60002c6cb77bfae173eecab6827bf1a4e73c6376c91e5"
+    },
+    "MCore.Real.P02FinalProofProducer": {
+      "sha": "2b2a4db61dcca2a4387ee378fa6264c14c7d4c2f",
+      "deps": [
+        "MCore.Real.P02KleeneCookLevinBridge"
+      ],
+      "source_sha256": "020cf34dc58926b7af3cb27915f7748688762b7efa73ca18d4ce806365904a78",
+      "olean_sha256": "87123b995eccd82c4bf6f58e26a6b3489e5fee5be8eeb9cc9d34ba8b978ab0af",
+      "build_status": "COMPILED",
+      "log_sha256": "b5ed9fc506ced90d040f4ac06dc8fcda4d25707ba26de828b42c7591b4b712d9"
+    },
+    "MCore.Real.P02LiteralFixedPointCountermodel": {
+      "sha": "7c73c72c7d43edd149b5ee22a3a1c01e60b19d49",
+      "deps": [
+        "MCore.Real.P02LiteralFixedPointFirewall"
+      ],
+      "source_sha256": "ffb1406b2ce350e3d79245ef80777ba2d401cdd44cfdc0d182c8abaaa9450779",
+      "olean_sha256": "89641c674effa7cfe630e54daadabfca93d46e31d9784d5fb58949c581759290",
+      "build_status": "COMPILED",
+      "log_sha256": "d71d23a8de919eb3a3939e4327ee152ec0eb0bfe0f0419b6d272be43cddb15d9"
+    },
+    "MCore.Real.P02KleeneCookLevinBridge": {
+      "sha": "5f38d3c02bd568cd12eff2a63aa540db59995376",
+      "deps": [
+        "MCore.Real.P02KleeneBridge",
+        "MCore.Real.CanonicalCircuitBitsInverse"
+      ],
+      "source_sha256": "4357dcfd5aec6fec3f563e712942546883178644c08dcc5a7afd70debe435ecf",
+      "olean_sha256": "3962a4b7124293c5604172bc06408df248b0235e374afa6127168329fb93ff95",
+      "build_status": "COMPILED",
+      "log_sha256": "0627529559296d05ffc4176d72f95e2108ac4e2abba07bd25a67265bbebfe56a"
+    },
+    "MCore.Real.P02LiteralFixedPointFirewall": {
+      "sha": "5421c2cb6c157ee5cd163707b89c1b7541906642",
+      "deps": [
+        "MCore.Real.P02ClockedDiagonalCompiler"
+      ],
+      "source_sha256": "821fa6474cf6652f0876a12788b1ee78bb9bea9cde364c703e85a294e08fd727",
+      "olean_sha256": "1c335ee04463148272a0a3f519b910359e0d3fcaed93ee1d166e2d9eb89757a1",
+      "build_status": "COMPILED",
+      "log_sha256": "bca5f21459e1e2bf9d36331f3dee513dc551ffa5fdf7db1b39325efab0a74214"
+    },
+    "MCore.Real.P02KleeneBridge": {
+      "sha": "a6e812b3491711e98742e6056e7cb3aa8cc1aa33",
+      "deps": [
+        "MCore.Real.P02FinalAttack"
+      ],
+      "source_sha256": "5e1f11701766fc929837c1b431ec0e3970bfaa8873010b4dcd071ee97ad39f5f",
+      "olean_sha256": "ea59b72f0a2cb03028138cb6926e9cac65948257430eeea7ae519bfb25690ea1",
+      "build_status": "COMPILED",
+      "log_sha256": "a4570063b56a2ff16a077be55b7b7460ffc735a5c921f525fc4ece7c696a7e8c"
+    },
+    "MCore.Real.CanonicalCircuitBitsInverse": {
+      "sha": "5fdba878242d213e71c06853fd931c364bbd807f",
+      "deps": [
+        "MCore.Real.CanonicalCircuitBits"
+      ],
+      "source_sha256": "8d3cee0161c1da3c7021748fad676ebaa2c8827de6291d5f22283cb99ada3f64",
+      "olean_sha256": "3cd493086f3deed792d0c852a93d9154c897d20aa17aed4e1590152c60bc3d58",
+      "build_status": "COMPILED",
+      "log_sha256": "ba46bab77900735c0970a300cf31bb090d6ff77bf639025be71cdadf6903a69f"
+    },
+    "MCore.Real.P02ClockedDiagonalCompiler": {
+      "sha": "8e2da8639d5affd7c1f11eac3c1bae66f2740624",
+      "deps": [
+        "MCore.Real.P02DiagonalFrontier"
+      ],
+      "source_sha256": "232a6f479d932397d08c92f92d7708a8947c27fcd6070d0a7fc1e05df18b8721",
+      "olean_sha256": "1ac60a7dfd7095a5093381ffd1aab85a74e60be761e1a27f0db9a13edc58445d",
+      "build_status": "COMPILED",
+      "log_sha256": "c478c7271ebba37b1efbba713570c7756c0b8e46b6c299a1bade4cd77724c460"
+    },
+    "MCore.Real.P02FinalAttack": {
+      "sha": "88175ec9a7136e044549001065bafd82fa00940d",
+      "deps": [
+        "MCore.Real.P02CanonicalNormalization",
+        "MCore.Real.P02ClockedDiagonalCompiler",
+        "MCore.Real.P02LiteralFixedPointCountermodel",
+        "MCore.Real.P02UniversalWitnessChain",
+        "MCore.Real.FinalExternalCertificate"
+      ],
+      "source_sha256": "22271748f2c9c8dd54427710bb074da534324eb79789cfe8e8727b0a53c3a878",
+      "olean_sha256": "ee193a8e88243b04c251f22c0b34268efe05623347168641d1e9a7c8240e8a36",
+      "build_status": "COMPILED",
+      "log_sha256": "062df969a9ec61de7f6dd3ccc861c932486e95e30af0e164c2fac4c31671889a"
+    },
+    "MCore.Real.CanonicalCircuitBits": {
+      "sha": "95db8597b479638fc0c035e951054d3043782272",
+      "deps": [
+        "MCore.Real.CanonicalSATBoundary"
+      ],
+      "source_sha256": "b3ce1f0953a9b19a9bf4dad27657c8343ea63739ddcd5142a0220f95387f1c34",
+      "olean_sha256": "2117b2b96d106bc7efcbe558b00d8a002baf3736945856dc25d80e9ea0945b77",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.Real.P02DiagonalFrontier": {
+      "sha": "aea04dd34ae18901b19c449d4173b08c4e0156e6",
+      "deps": [
+        "MCore.Real.P02CanonicalNormalization",
+        "MCore.Real.P02TerminalFrontier",
+        "MCore.Real.CanonicalCircuitBits"
+      ],
+      "source_sha256": "c24b0b629057d3fda224f8d89ca0800778e60225be7d388e53f776de0042e04c",
+      "olean_sha256": "29b2a51af2c12a36677328af2f24f3017ae404ecb054f02e230e0ccaf2dc4552",
+      "build_status": "COMPILED",
+      "log_sha256": "35688bb66cd4cd2680471c45d815b5f876ddb5539c9aab20892affb33c037622"
+    },
+    "MCore.Real.P02CanonicalNormalization": {
+      "sha": "36b649e0d7666a416c8312c4a644314dd4537c3e",
+      "deps": [
+        "MCore.Real.CanonicalFinalProof",
+        "MCore.Real.MachineRunLemmas"
+      ],
+      "source_sha256": "b8d4e79963dab8320c6ffb268e56903fc48fe0bea357a0705c1c0d43b81fe265",
+      "olean_sha256": "e1b6a4a283d824828b80b8aef5348ff0172bb800042e1a513261a0f262644c19",
+      "build_status": "COMPILED",
+      "log_sha256": "c499d23c5411cd77bd39fb33fdcc6e58175b0f419d4c8c14953a9a3e21dfc3f7"
+    },
+    "MCore.Real.P02UniversalWitnessChain": {
+      "sha": "a9331c33ee9b685b7f3e3dfd5d43d11f88598454",
+      "deps": [
+        "MCore.K10",
+        "MCore.BackwardAudit.OrientedWitnessBoundary",
+        "MCore.Real.P02G21G22Attack",
+        "MCore.Real.P02DiagonalFrontier"
+      ],
+      "source_sha256": "95570e3910bfdc40e5ae103bfcc53872fa189800ee14bdb8a5deb81d324ce884",
+      "olean_sha256": "4d5672929f548786f02b6dbd3812dd045f0eb167b2be347bd689d7c34367f026",
+      "build_status": "COMPILED",
+      "log_sha256": "8293c57248dd789266c7cb7184153d185ee6e4b2ccbf70df8823a8a2af15b895"
+    },
+    "MCore.Real.FinalExternalCertificate": {
+      "sha": "12c9dbd5fd2fca8e2c1634d6cc5cec87fdefe1a3",
+      "deps": [
+        "MCore.Real.CanonicalSATBoundary",
+        "MCore.Real.CanonicalCircuitBits",
+        "MCore.Real.G3ModelMatch"
+      ],
+      "source_sha256": "459f144ebc21654d4b6dbf2f39e4245622b964821723a1c19e8e36d2b18f4d32",
+      "olean_sha256": "a6f956ee6caa7ab8d54821dff1d48d76553f10d199af578295988f14a829a2e3",
+      "build_status": "COMPILED",
+      "log_sha256": "156a4eb6b6f8dd40ca95137f36a92cf8a1d4e9bfdd5ee7dbc32b8e36a3c9044f"
+    },
+    "MCore.Real.CanonicalSATBoundary": {
+      "sha": "10df41e32aaa8b08f650b8d76b8a85db0ef7afc4",
+      "deps": [
+        "MCore.Real.CNFStructure",
+        "MCore.Real.Semantics",
+        "MCore.Real.SATMachine",
+        "MCore.Real.FailProofAllGaps"
+      ],
+      "source_sha256": "4e35e426d7abce5c8fe6c34aae901ba780b8362aeb02e574bea731a32ec6cfd0",
+      "olean_sha256": "90779df86b1cbf9fe4767a037d87b61330742f147f4420b6f41a424006f4dae8",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.Real.P02TerminalFrontier": {
+      "sha": "40de5d63d026769132aecf2f9c81e7064b0c7d6e",
+      "deps": [
+        "MCore.Real.CanonicalSATBoundary",
+        "MCore.Real.CanonicalCircuitBits",
+        "MCore.Real.FailProofAllGaps"
+      ],
+      "source_sha256": "0378ba007d2f7651fbcce19cef127353cb623bae737b843e0c5fea4b350a9c8f",
+      "olean_sha256": "31386e31a2d10f67131f2f1f00a2649a11ce4765f35a21456305e2f9c19c2c82",
+      "build_status": "COMPILED",
+      "log_sha256": "7a5fc751085ea6e8fb022710e825b238ecc891650667506c3322acb392f419fe"
+    },
+    "MCore.Real.CanonicalFinalProof": {
+      "sha": "247f0e5cef8314c3a3cf3fd6bab87f48eb867c43",
+      "deps": [
+        "MCore.Real.Model"
+      ],
+      "source_sha256": "79bbda45fdaf3ccd55962b05d5576ed77241acc47dc0c9454901089d11ed1065",
+      "olean_sha256": "2cf02c6b6a6febc90dfb8a88dc4a651d6ece51588f15eb13c1d6637dd8a4ea77",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.Real.MachineRunLemmas": {
+      "sha": "b6caca8af8fbe7962c38c8bf64d4871d69d9cca7",
+      "deps": [
+        "MCore.Real.Model"
+      ],
+      "source_sha256": "388abd2af9bdcf32c4ba483e4e5a6be9a0836eb8f35fb6f5d3fc9d99efa4ea66",
+      "olean_sha256": "ca3173a806b965922438b276c94f8a370df6f2064f51d2004c7c0f60456c7617",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.K10": {
+      "sha": "774363116907b7087a87a3661eb7cabb13f153d5",
+      "deps": [
+        "MCore.K9"
+      ],
+      "source_sha256": "458587f2e3f6437b93693a18c70710c05e660f447860895f08e7123faab799bc",
+      "olean_sha256": "f05d1807d477a7c5f4eab82e562fa5dd0ee912c055599d980c63f3cabf19e0ad",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.BackwardAudit.OrientedWitnessBoundary": {
+      "sha": "ce4d2a139643d47dbd6a9605e37d6588a81e7336",
+      "deps": [
+        "MCore.BackwardAudit.ClosedDiscriminant"
+      ],
+      "source_sha256": "e16f099cb24af5274153e5ed78e913324d9e762be1ba14a38123d6704b30e9dd",
+      "olean_sha256": "aa45d1939b63d31672a66e2a147df3e921f69fb504673492f12a3c30b359bc63",
+      "build_status": "COMPILED",
+      "log_sha256": "b4f68982fe4259f6c69f156e73506f0bc36577b84dcbf8b93f1fa4e2bb6e4198"
+    },
+    "MCore.Real.P02G21G22Attack": {
+      "sha": "ffd00b23cbbf4cb09f1f8c2ded111c32dbf62571",
+      "deps": [
+        "MCore.Real.P02TerminalFrontier"
+      ],
+      "source_sha256": "64a90f8b42e2d9679c5f721c7b6d472bd89456f84a4b0c219457ef109d7767a7",
+      "olean_sha256": "76073a97ecdda7fc5dc4d20c00078c5adc0e0a59b854ee5095d0e105f5ba3115",
+      "build_status": "COMPILED",
+      "log_sha256": "20005422f9a5a33495cb6f56dafa49f21e70b9ddebd6d0960c98055651e16428"
+    },
+    "MCore.Real.G3ModelMatch": {
+      "sha": "fe363ae6aa1c46b9e4d943a8b81862d65ab00d15",
+      "deps": [
+        "MCore.Real.FailProofAllGaps",
+        "MCore.Real.EncodingNormalization"
+      ],
+      "source_sha256": "a03f9ca36d041e240081b8c4402b143b8a29751d0b2a78204021ca9643afee69",
+      "olean_sha256": "e8a8f3a9d73c6c87e33e74da1d798f0d00e16fe0dc1fa86070b9484fa6fa83b9",
+      "build_status": "COMPILED",
+      "log_sha256": "f2f780cbe5e0e10707f8193d269531bda7b9ea8daedbafd05874b761fc8c19f8"
+    },
+    "MCore.Real.CNFStructure": {
+      "sha": "83bfd6b26efc506c97f9f2328e0f7996fb44e434",
+      "deps": [
+        "MCore.C12.Families"
+      ],
+      "source_sha256": "cdfdf4fda876732731a373992eebd5e260882aa89d322da2fdc9ebdce5d509d0",
+      "olean_sha256": "5bf4caec460f36df792b5645e20cf690267311a2047fc5a0a4820aa72e9052ea",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.Real.Semantics": {
+      "sha": "528558d1f2314c09b41aeddf1dca8209722362cc",
+      "deps": [
+        "MCore.Real.CNFStructure"
+      ],
+      "source_sha256": "16a611cda0d8052d76aaf722a1f0fa48c980aa9f8f7ae688d00494c0794cbf2f",
+      "olean_sha256": "c82c1b1ca5746a4209f73eabc03994fa8cfbe33e00084b6b20610a75a2f81016",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.Real.SATMachine": {
+      "sha": "60ef613c09ed2f31e6962ab04cddb63ae66adbf5",
+      "deps": [
+        "MCore.Real.Model",
+        "MCore.Real.Semantics"
+      ],
+      "source_sha256": "a1f14c3a19c2fdb9d856a8f529176b945c58991343bdb12e4b6192d65172fd7d",
+      "olean_sha256": "561f8f856ceca32f591ff2158c8608f5e83ea25ee561aa774da9de467397da05",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.Real.FailProofAllGaps": {
+      "sha": "e2c29e2b8311b64b34b4531ee3c425d9c1f0d091",
+      "deps": [
+        "MCore.Real.CanonicalFinalProof"
+      ],
+      "source_sha256": "5dbada985dfa79a824d42cfffe078fd360f4952e78def490ea56ec20135e28f6",
+      "olean_sha256": "1a1ff032b77fbd77ae43837ddcbd4940fa67cf960bee153989914de745ee97bf",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.Real.Model": {
+      "sha": "75dc88485cb60edab758528d9c573b906bcd3c65",
+      "deps": [
+        "MCore.K5"
+      ],
+      "source_sha256": "83a968cb3587637c1c44593b53f35e697e33a2b7d44d43d2582d23a15b5381a9",
+      "olean_sha256": "d2d2c2126c4bef85fc916dd07eba0a3e837b07f38805807a2fec9676231f7efd",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.K9": {
+      "sha": "1dcac221b48cce833c14f5e68a29131f22517572",
+      "deps": [
+        "MCore.K8"
+      ],
+      "source_sha256": "b6a0311daf76bd8b83f7d04d6f927e185dba2abb11895ef18df56ad28c74e322",
+      "olean_sha256": "a73cada036c2138fb016b89a746173c3969106007e8258643ae3e4c6990fb139",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.BackwardAudit.ClosedDiscriminant": {
+      "sha": "f1b7782c3b9282e0335ea5737691a803888e27fa",
+      "deps": [
+        "MCore.C12.Families"
+      ],
+      "source_sha256": "94232dacfadb9f186ef9af1a1d45f88c6f448a43e272f4d3eb8e83d3945afb53",
+      "olean_sha256": "e80f858c8c853b894e56e624ad758ef64629a04d2f5462b45a5e5c629a8c0941",
+      "build_status": "COMPILED",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "MCore.Real.EncodingNormalization": {
+      "sha": "915d18a918cf2a3c7b64cd1b9bee37a65e276b6b",
+      "deps": [
+        "MCore.Real.OfficialModel"
+      ],
+      "source_sha256": "c30596c728d10ef19342827935d639c9ed5848642345edcaeba1194c7d081d2d",
+      "olean_sha256": "2fdc9be541b834eab70c4a5cbcadebc46521260a15615578dae82159be5331b6",
+      "build_status": "COMPILED",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "MCore.C12.Families": {
+      "sha": "a6721c6b908fb732fa40c3d13bf2ab61146f62d4",
+      "deps": [
+        "MCore.C11.BranchingCost"
+      ],
+      "source_sha256": "e36067bf56c8bfbc7239ed087cd69bebcad0b7f0b619e170a402b903dfa8ad3d",
+      "olean_sha256": "e9c68d3f1ac19e99790c84676cec550272fd2aeb88a6e3d9ae57edc8172736ed",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.K5": {
+      "sha": "7ba8d242e6af4b0c7422af6c72173c67b065b317",
+      "deps": [
+        "MCore.K4"
+      ],
+      "source_sha256": "ec71bf2b5c20db2979c4b596a3210280a0dffa0f919e8ae47eb0c6285e85edf9",
+      "olean_sha256": "796a48f219be9ef0026d0bae9205385dd7a83e91ef77e5c3b1557b0ffb2cbadd",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.K8": {
+      "sha": "22155018e0f447fc4ac167b3a41bbff428ad2f8c",
+      "deps": [
+        "MCore.K7"
+      ],
+      "source_sha256": "4b20f24563de95d2c4075872e92d1caf8f6cd885dc651037dc7fca136a4d67e5",
+      "olean_sha256": "7b8eafb197f2531db6e6da661cb082042cb2d4a81b089fec726abac9a2cc0029",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.Real.OfficialModel": {
+      "sha": "42126d11432913874d377fcfc328faf21dfd7887",
+      "deps": [
+        "MCore.Real.CanonicalFinalProof"
+      ],
+      "source_sha256": "0db6e4dd722b425ca95c62d68c2bb39184a7bbfd828c38deda6c9c931e914b3a",
+      "olean_sha256": "4cf1278f35a27c1fb484baff63e6813efb7e68da5bb1dba97d80e1436b2cc61e",
+      "build_status": "COMPILED",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "MCore.C11.BranchingCost": {
+      "sha": "1a8b6946363359f52b3a5e919a6d0995d1e82c51",
+      "deps": [
+        "MCore.C10.RestrictionProgress"
+      ],
+      "source_sha256": "4c583bc4f84a0e9cad7f5dcdcdfdb254dd7d8afb1a6afc3d63d26b99445ec6df",
+      "olean_sha256": "ee4fd7668beb864722f98e674a709f1ca3800fa0e904ab14593f61ea410b5540",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.K4": {
+      "sha": "659695de1a7fe4fb16be61bb763d4df58261d453",
+      "deps": [
+        "MCore.K3"
+      ],
+      "source_sha256": "c37128beda714ef4e9336461a9bde0a194f3b1b1557c97c030b3aba594190533",
+      "olean_sha256": "071280bbc9dd5f15a2816dfe07c0c3cc7654808bc0d2161a96ba2cbec8c62399",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.K7": {
+      "sha": "c22304d49c515a23dcb665771351b47397065722",
+      "deps": [
+        "MCore.K6"
+      ],
+      "source_sha256": "5338c3705c7b22f6cf62b447c8b31a2bb9aca0b5081725be920c02cbce0a6b25",
+      "olean_sha256": "4cc0ab75bb17ea849bec3b00a935dc4d56e064bde1b4536702a728f280f613c5",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.C10.RestrictionProgress": {
+      "sha": "733213f20a7b72a8a188e2c86364df9f6affe20d",
+      "deps": [
+        "MCore.C9.Step"
+      ],
+      "source_sha256": "b71c72766c18f597b8002aaa1029a19fbf8f50fc7678f6b6e810c27ea47dc9e4",
+      "olean_sha256": "2c24d2e538111d4d1449a7b16b84a77ef5eddca87843d76881a8cb3e233d555c",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.K3": {
+      "sha": "74bb65fe99a4abe3d1fb816e13a5f35231efd639",
+      "deps": [
+        "MCore.K2"
+      ],
+      "source_sha256": "dfdcfbafe415cd62707f5eaff511aa18c1725d6374d433fc5696c20cb8c58b1f",
+      "olean_sha256": "7af95eb8efe58ee4558593f2a91d90f44676117cbdb4b6ed91e05689be06bb12",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.K6": {
+      "sha": "512391b96e7aee294a76e139bb130d5cce693cd7",
+      "deps": [
+        "MCore.K5"
+      ],
+      "source_sha256": "9c4512319152a050c3396d673e6d97baefda358fb71cf2c3138d0a9d4d1c3d0e",
+      "olean_sha256": "b9a97f4109731e12805459dd9bc2936504816617cc8126c4c29b778d24304d12",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.C9.Step": {
+      "sha": "da4b443cfd833a4c7972184b75c44c3fe53bf97d",
+      "deps": [
+        "MCore.C9.Good"
+      ],
+      "source_sha256": "4af24191c3abe70de95ab9945182c6fe631866124b95761c57798975cbd059cf",
+      "olean_sha256": "8650974d9939200d76b84031139cf21206cac35a6367dbc087ff307c6ea55ab3",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.K2": {
+      "sha": "1e5562570dbe34ee22175b85a649238133cc194d",
+      "deps": [
+        "MCore.K1"
+      ],
+      "source_sha256": "7d784b48898f430014636c4b38d9170ef79be121819950a848b466a6af3a053b",
+      "olean_sha256": "fe15918da8cf92cba2ce31adc91693166a351ae1b5dbaeda3f6181d321b8d2ac",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.C9.Good": {
+      "sha": "333925d8dd873114dbdba8f1f20289a12932aa9c",
+      "deps": [
+        "MCore.C9.Mu"
+      ],
+      "source_sha256": "7f01a19af400fd6f3c44a4628e51c6c11706118f9fd9de1e7ffa6cb338d5848b",
+      "olean_sha256": "8b02e2470d0c5196ba3d44fd963cab9416efcbf0964d569e9d9b29bc0adab2f1",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.K1": {
+      "sha": "5988caba47954281b4e9e796bee6b55126653e8c",
+      "deps": [
+        "MCore.K0"
+      ],
+      "source_sha256": "0451b70b0fb52619ba9a9c83a3b8c2ee5a8a264fb8ea44945ca3c9186a28b8fb",
+      "olean_sha256": "68652f40fa66ba65b0743c9c8eb49abd97f4b1ac024825d0c14ca7f71e711bcd",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.C9.Mu": {
+      "sha": "c3bf0695fef67fb58e93867eb5cb89cf649ccd6d",
+      "deps": [
+        "MCore.C9.Vars"
+      ],
+      "source_sha256": "7c3413c976dda1b9c079c3764b6f9ddf12b7bcbd31a0d5021082de7a1bfa306c",
+      "olean_sha256": "9d0e4adaa1a2e12daee393b224324001cc660e04c0475e302a5f9032f7112040",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.K0": {
+      "sha": "372d87d51023b49d9c8b3fd4b45fb6295643f7ba",
+      "deps": [
+        "MCore.Signature",
+        "MCore.Boundary"
+      ],
+      "source_sha256": "487e36e32fd0b0838b64f3d491e32f369a094308eb3730d031019102ad1263b4",
+      "olean_sha256": "f18c85ce071c88a80f05051e26dbedccb9216addbbb4b61e847e3b70156cac98",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.C9.Vars": {
+      "sha": "0211585c8b379dbd26215a40cf4c454a13aea580",
+      "deps": [
+        "MCore.C9.Reuse"
+      ],
+      "source_sha256": "d4192fb2e098f8f0f37ceaffeafaf17b799a4163fd56ed7505d712e802ded221",
+      "olean_sha256": "e3754e93f9f2b502715c7b3adfc278782fa6df8b54118e7793ef181b3689a874",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.Signature": {
+      "sha": "c66256d1d90dc459aa596215b7928606f0ad3fdd",
+      "deps": [],
+      "source_sha256": "8bc546e078ebe4a1e95d478645f3e75bf82a2d972cb82fe96ac71ccfa7aecde9",
+      "olean_sha256": "74622dfdb38fd51cee970802304765317b8f576c65fadce57f0ede098dab43a9",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.Boundary": {
+      "sha": "81c103d10e50cde61d167d54155dc3acad5c3790",
+      "deps": [],
+      "source_sha256": "e2a3396e0236c51b66163fb5bb7c21bc92a0dd629688082668d1089a8bfe591a",
+      "olean_sha256": "9d5cf579e13ac21d9d8b538a0fd70a8d9e190cbbb918d8a741ca255230db09af",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.C9.Reuse": {
+      "sha": "e9267529ea913a17a37ce4c2049b385daf6c987b",
+      "deps": [
+        "MCore.CircuitC8"
+      ],
+      "source_sha256": "42f3405c68f32ee9dad7c7ec11057412e6950ee8541c3d05536095722d044491",
+      "olean_sha256": "1a342bedd42cb1c7e5b940a7902d36382850ba34dc73939bcd67020348a628e0",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.CircuitC8": {
+      "sha": "5821544dcb31e44c0a868c7999273591b39ec794",
+      "deps": [
+        "MCore.CircuitC7"
+      ],
+      "source_sha256": "7fc9cbbec6089bce609f5503c5fe0369e84710befdcc2cd92bc80fd1036bfd62",
+      "olean_sha256": "99c5b90aae82caa0f229e87cb121801c4b0766048bb1f0a52463a5d214f908e6",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.CircuitC7": {
+      "sha": "296c0e06955e342626af86b55e0ee1e13c3ffe7c",
+      "deps": [
+        "MCore.CircuitC6"
+      ],
+      "source_sha256": "b2467c29fdbf51115d2f0c3f153b5aec7d98409f72e543740bc6064627e9652e",
+      "olean_sha256": "6072c9c51bc87fb9cc1afbd2e285af754b9d57a153663c813f6e836cfbc30592",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.CircuitC6": {
+      "sha": "cb4ad10d3fa88cb768fdef15fcbd144856e05da5",
+      "deps": [
+        "MCore.CircuitC5"
+      ],
+      "source_sha256": "93b0167af77303e742d1d47a27ddab6d1034fbf9a12b9efbb9a94e40b1d5ca8f",
+      "olean_sha256": "4d8cfbab7ac0f3903e861df78737bfa525121c1a92c1e00faaab48bd2b19f4f5",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.CircuitC5": {
+      "sha": "71d1269574bebe91423b59c22b282b3334dbfb8f",
+      "deps": [
+        "MCore.CircuitC4"
+      ],
+      "source_sha256": "ba3f2b6bb41766ecc705ecd8e5b6254367a93b3ee874225dfe6463c69515ca9e",
+      "olean_sha256": "8190782731251f28b046a419d491bd1360e0002174706872d539914221b80a56",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.CircuitC4": {
+      "sha": "072a0a98322995d13c81733019e4b932ace7495f",
+      "deps": [
+        "MCore.CircuitC3"
+      ],
+      "source_sha256": "74f308c765b475b232b68d854aa58ad9b4cfe84477c9223eaeb0c9b519e631b5",
+      "olean_sha256": "81535ec1902b878a34bea47302ef09b6ec1d10adf303742dcab02f07846eaa63",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.CircuitC3": {
+      "sha": "6bd3f0603261a165e6b0a1d1a333cb4e20be2672",
+      "deps": [
+        "MCore.CircuitC2"
+      ],
+      "source_sha256": "e3a2986eba82f0876fc3b3a7b0014b6338b374ff09bd13efeb347b0e5f59f951",
+      "olean_sha256": "9fe223b8d49ee913313de04244e0ddcbd0684e9edc8766a548ce12d72af6fbdb",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.CircuitC2": {
+      "sha": "020f076895c67a6dda1c43e48d61502d9b5fcdec",
+      "deps": [
+        "MCore.CircuitK1"
+      ],
+      "source_sha256": "b4f3c9c95222a23b34262526c76e19374415fa7222813cc2b0e7ec0590ffa18d",
+      "olean_sha256": "32dbff845d23487fec0aaf5a551722898a984b87a0928c319d6d714ea6e935e3",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.CircuitK1": {
+      "sha": "e2f05e6f6eb0ee404da29a14ce59ea4ebe1a6af4",
+      "deps": [
+        "MCore.PrizeK0"
+      ],
+      "source_sha256": "af52f82a68eae2cca6b6a446354fb27d08e37be56394c0e227479483e0eeda06",
+      "olean_sha256": "8bbdd40dc21ff447ab3a42202fa4d6156d863a21593bf421d3b7d4d5a50d3698",
+      "build_status": "CACHE_EXACT"
+    },
+    "MCore.PrizeK0": {
+      "sha": "981d0212d839bac712ac132134d937c89f355179",
+      "deps": [
+        "MCore.K10"
+      ],
+      "source_sha256": "c194c6e7894e3c97b06b35fc47b3852d70e8b5637f147dc5ecc7a835bda7163a",
+      "olean_sha256": "e31ee01f7135d338c74ced034004149c3a1bc5ba421bfa2f7aa51f37ebfca004",
+      "build_status": "CACHE_EXACT"
+    }
+  }
+}
