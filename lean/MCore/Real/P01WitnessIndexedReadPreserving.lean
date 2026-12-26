@@ -1173,7 +1173,7 @@ the canonical layout, the machine halts in `halt (witness.getD i false)`, the
 whole witness is restored exactly on the left, the `i + 1` unary index cells
 are consumed into blanks, and the unread source tail is preserved. -/
 theorem preservingRead_forall
-    (witness : BitString) (i : Nat) (tail : BitString)
+    (i : Nat) (witness tail : BitString)
     (hi : i < witness.length) :
     preservingReadMachine.run (preservingReadFuel i)
       { state := preservingReadMachine.initial,
@@ -1204,13 +1204,13 @@ theorem preservingRead_forall
 
 /-- State-only corollary: the halt state carries exactly `witness[i]`. -/
 theorem preservingRead_forall_value
-    (witness : BitString) (i : Nat) (tail : BitString)
+    (i : Nat) (witness tail : BitString)
     (hi : i < witness.length) :
     (preservingReadMachine.run (preservingReadFuel i)
       { state := preservingReadMachine.initial,
         tape := preservingReadTape witness i tail }).state =
       .halt (witness.getD i false) := by
-  rw [preservingRead_forall witness i tail hi]
+  rw [preservingRead_forall i witness tail hi]
 
 /-- Auxiliary bound on the moved-prefix fuel (used for the quadratic bound
 `preservingReadFuel_le`: a read of index `i` costs at most
@@ -1246,103 +1246,6 @@ theorem preservingReadFuel_le (i : Nat) :
         omega
       omega
 
-
-/-- Exact fuel for a complete preserving unary-index read from the canonical
-initial layout. -/
-def preservingReadFuel : Nat → Nat
-  | 0 => 4
-  | n + 1 => 6 + preservingMovedFuel 1 n
-
-/-- Complete preserving indexed witness read for every valid index. -/
-theorem preservingRead_forall
-    (i : Nat) (witness tail : BitString)
-    (h : i < witness.length) :
-    preservingReadMachine.run (preservingReadFuel i)
-      { state := preservingReadMachine.initial,
-        tape := preservingReadTape witness i tail } =
-      { state := .halt (witness.getD i false),
-        tape :=
-          { left := witness.map some,
-            head := none,
-            right := List.replicate (i + 1) none ++ tail.map some } } := by
-  cases i with
-  | zero =>
-      cases witness with
-      | nil =>
-          simp at h
-      | cons b witnessTail =>
-          simpa [preservingReadFuel, List.getD_cons_zero] using
-            preservingRead_zero b witnessTail tail
-  | succ n =>
-      cases witness with
-      | nil =>
-          simp at h
-      | cons b witnessTail =>
-          have htail : n < witnessTail.length := by
-            simpa using h
-          rw [show preservingReadFuel (n + 1) =
-              6 + preservingMovedFuel 1 n by rfl]
-          rw [run_add]
-          rw [preservingRead_start_successor b witnessTail tail n]
-          have hm :=
-            preservingMoved_forall b [] witnessTail tail n htail
-          rw [show n + 1 + 1 = 1 + n + 1 by omega]
-          simpa [List.getD_cons_succ, List.map_append,
-            List.append_assoc] using hm
-
-theorem preservingRead_forall_value
-    (i : Nat) (witness tail : BitString)
-    (h : i < witness.length) :
-    (preservingReadMachine.run (preservingReadFuel i)
-      { state := preservingReadMachine.initial,
-        tape := preservingReadTape witness i tail }).state =
-      .halt (witness.getD i false) := by
-  rw [preservingRead_forall i witness tail h]
-
-
-
-/-- Quadratic envelope for the exact moved-prefix fuel. -/
-theorem preservingMovedFuel_le (m n : Nat) :
-    preservingMovedFuel m n ≤
-      (4 * (m + n) + 6) * n + 5 * (m + n) + 6 := by
-  induction n generalizing m with
-  | zero =>
-      simp [preservingMovedFuel]
-  | succ n ih =>
-      simp only [preservingMovedFuel]
-      have h := ih (m + 1)
-      rw [show m + 1 + n = m + (n + 1) by omega] at h
-      have h2 :
-          (4 * (m + (n + 1)) + 6) * n +
-              5 * (m + (n + 1)) + 6 + (4 * m + 6) ≤
-            (4 * (m + (n + 1)) + 6) * (n + 1) +
-              5 * (m + (n + 1)) + 6 := by
-        rw [Nat.mul_succ]
-        omega
-      omega
-
-/-- A complete preserving indexed read is quadratically bounded in the unary
-index. -/
-theorem preservingReadFuel_le (i : Nat) :
-    preservingReadFuel i ≤ 5 * (i + 1) * (i + 1) + 6 := by
-  cases i with
-  | zero =>
-      simp [preservingReadFuel]
-  | succ n =>
-      simp only [preservingReadFuel]
-      have h := preservingMovedFuel_le 1 n
-      have e1 :
-          (4 * (1 + n) + 6) * n =
-            4 * (n * n) + 10 * n := by
-        simp only [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.mul_assoc]
-        omega
-      have e2 :
-          5 * (n + 1 + 1) * (n + 1 + 1) =
-            5 * (n * n) + 20 * n + 20 := by
-        simp only [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul,
-          Nat.mul_assoc]
-        omega
-      omega
 
 #print axioms MCore.Real.P01WitnessIndexedReadPreserving.preservingReadFuel_le
 #print axioms MCore.Real.P01WitnessIndexedReadPreserving.preservingMovedFuel_le
