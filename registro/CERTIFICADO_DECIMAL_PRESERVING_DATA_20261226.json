@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-26",
+  "baseline": "1dae5af9ed4d8eb4de0c8aa9a3a2be72c419369e",
+  "lean": "4.19.0 (6caaee842e94)",
+  "scope": "Incremental exact source replay; no terminal P vs NP claim.",
+  "verified_repairs": [
+    {
+      "source": "lean/MCore/Real/CNFStructure.lean",
+      "commit": "e8b961b57df137b9a990e3e2b61c392816a50441",
+      "blob": "815418c5a957d5a613b00fdded1de48b265215b1",
+      "theorem": "MCore.Real.toDigitsFoldRoundtrip_target",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "source_sha256": "990c92e2d5c3ec54b44c54167012a44781df8c0193905fe6d5ebaf7c8191e395",
+      "olean_sha256": "84e8ba4aa162d563291ea856d3cce7972fce80487d89c562086953bcc696d0ac"
+    },
+    {
+      "source": "lean/MCore/Real/P01WitnessIndexedReadPreserving.lean",
+      "commit": "ff003aed481df8ba9def68bb140c01547e22337f",
+      "blob": "8109a26561203f14e2a414600c092b00f6c2348f",
+      "theorems": [
+        "preservingRead_forall",
+        "preservingRead_forall_value",
+        "preservingReadFuel_le"
+      ],
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "source_sha256": "fd6caa72f71c73320e14a43472f5c9a346d52466004b25612de25da0b8503a34",
+      "olean_sha256": "a8fcece2f5552820d8c583c45bf2950c15b8f9cbb5defa99cc56753accc5ae59"
+    }
+  ],
+  "data_parameter_audit": {
+    "cache_pin": "f3bc917e7c8f0d541981ec08be578298f4218651",
+    "rows": [
+      {
+        "row": 1313,
+        "consumer": "MCore.Real.P01GlobalParserBound.phaseRuntimeScale_same",
+        "historical_blob": "81b5234c5f0829be0a44dc580a881ece92d6603c",
+        "cache_blob": "cafa72c9b5b3f3249d0153e6f0affdfe4a58a87f",
+        "type": "head : MCore.Real.CanonicalSATSlotParserSpec.Head",
+        "exact_signature": true,
+        "source_identical": false,
+        "scope": "source classification only; historical signature identical"
+      },
+      {
+        "row": 1323,
+        "consumer": "MCore.Real.P01WitnessPrepGlobal.nh_L1",
+        "blob": "bbbc2a4a07f03364f14b84a533ea8bc04eef39f7",
+        "type": "t : MCore.Real.Tape (Option Bool)",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "row": 1461,
+        "consumer": "MCore.Real.CanonicalSATSlotLogMachine.push_run",
+        "blob": "d1da0c725f7bda687a0cdeeaf58ee32a89ff77db",
+        "type": "log : MCore.Real.CanonicalSATSlotLog.SlotLog",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "conclusion": "Explicit universally quantified data arguments, not demands to prove inhabitation or pick a global value. Remove from independent obligation count; keep original theorem signatures."
+  }
+}
