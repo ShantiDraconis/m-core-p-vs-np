@@ -104,7 +104,7 @@ def D3KleeneSATBridgeGap : Prop :=
 /-- The pointwise compiler/realizer producer is sufficient to assemble the
 uniform D3 bridge. This theorem adds no mathematical hypothesis beyond the
 explicit remaining producer. -/
-noncomputable theorem canonicalSATKleeneRealizerGap_to_D3KleeneSATBridgeGap
+theorem canonicalSATKleeneRealizerGap_to_D3KleeneSATBridgeGap
     (h : CanonicalSATKleeneRealizerGap) :
     D3KleeneSATBridgeGap := by
   classical
@@ -113,7 +113,7 @@ noncomputable theorem canonicalSATKleeneRealizerGap_to_D3KleeneSATBridgeGap
   let realizer :
       ∀ M : PolyDTMCandidate,
         CanonicalSATFixedPointRealizer M (compiler M) :=
-    fun M => Classical.choose (Classical.choose_spec (h M))
+    fun M => Classical.choice (Classical.choose_spec (h M))
   exact ⟨{ compiler := compiler, realizer := realizer }⟩
 
 theorem D3KleeneSATBridgeGap_to_D3
@@ -123,7 +123,7 @@ theorem D3KleeneSATBridgeGap_to_D3
   exact kleene_sat_bridge_closes_D3 B
 
 /-- Consequently the minimal Kleene/SAT producer closes D3 directly. -/
-noncomputable theorem canonicalSATKleeneRealizerGap_to_D3
+theorem canonicalSATKleeneRealizerGap_to_D3
     (h : CanonicalSATKleeneRealizerGap) :
     D3SemanticSelfReference :=
   D3KleeneSATBridgeGap_to_D3
