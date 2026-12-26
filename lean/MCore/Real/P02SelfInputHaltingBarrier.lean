@@ -18,7 +18,7 @@ theorem markHalting_computable :
     Computable markHalting := by
   exact
     (Primrec₂.comp
-      Nat.Partrec.Code.primrec₂_comp
+      Nat.Partrec.Code.comp_prim
       (Primrec.const (Nat.Partrec.Code.const haltMarkerNat))
       Primrec.id).to_comp
 
@@ -26,7 +26,11 @@ theorem markHalting_eval_zero
     (c : Nat.Partrec.Code) :
     (markHalting c).eval 0 =
       c.eval 0 >>= fun _ => Part.some haltMarkerNat := by
-  simp [markHalting, haltMarkerNat]
+  change (c.eval 0).bind (Nat.Partrec.Code.const haltMarkerNat).eval =
+    (c.eval 0).bind (fun _ => Part.some haltMarkerNat)
+  congr 1
+  funext n
+  exact Nat.Partrec.Code.eval_const _ _
 
 theorem selfInput_markHalting_iff
     (c : Nat.Partrec.Code) :
@@ -38,7 +42,8 @@ theorem selfInput_markHalting_iff
     have hcNone : c.eval 0 = Part.none :=
       (Part.eq_none_iff').2 hdom
     have hmNone : (markHalting c).eval 0 = Part.none := by
-      simp [markHalting, hcNone]
+      rw [markHalting_eval_zero, hcNone]
+      rw [Part.bind_eq_bind, Part.bind_none]
     have hmNotDom : ¬((markHalting c).eval 0).Dom := by
       rw [hmNone]
       exact Part.not_none_dom
@@ -54,7 +59,8 @@ theorem selfInput_markHalting_iff
       exact Part.some_get hdom
     have hmSome :
         (markHalting c).eval 0 = Part.some haltMarkerNat := by
-      simp [markHalting, hcSome, haltMarkerNat]
+      rw [markHalting_eval_zero, hcSome]
+      rw [Part.bind_eq_bind, Part.bind_some]
     have hmem :
         encodeBitsNat [true] ∈ (markHalting c).eval 0 := by
       rw [hmSome]
@@ -78,7 +84,7 @@ theorem selfInput_not_computable :
   have hPred :
       ComputablePred (fun c : Nat.Partrec.Code =>
         selfInput (markHalting c) = [true]) :=
-    Computable.computablePred hEqDec
+    ⟨inferInstance, hEqDec⟩
   have hHalting :
       ComputablePred (fun c : Nat.Partrec.Code =>
         (c.eval 0).Dom) :=
