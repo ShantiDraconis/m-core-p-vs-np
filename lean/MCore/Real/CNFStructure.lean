@@ -640,6 +640,21 @@ theorem toDigitsFoldRoundtrip_target :
     ToDigitsFoldRoundtrip := by
   intro n
   unfold Nat.toDigits
+  have happend : ∀ fuel n (suffix : List Char),
+      Nat.toDigitsCore 10 fuel n suffix =
+        Nat.toDigitsCore 10 fuel n [] ++ suffix := by
+    intro fuel
+    induction fuel with
+    | zero => intro n suffix; rfl
+    | succ fuel ih =>
+      intro n suffix
+      rw [Nat.toDigitsCore, Nat.toDigitsCore]
+      by_cases hq : n / 10 = 0
+      · simp [hq]
+      · simp only [hq, if_false]
+        rw [ih (n / 10) (Nat.digitChar (n % 10) :: suffix),
+            ih (n / 10) [Nat.digitChar (n % 10)]]
+        simp [List.append_assoc]
   have hdigits :
       ∀ fuel n acc,
         fuel > n →
@@ -656,12 +671,16 @@ theorem toDigitsFoldRoundtrip_target :
         omega
     | succ fuel ih =>
         intro n acc hf
+        have hm : n % 10 < 10 := Nat.mod_lt n (by decide)
         rw [Nat.toDigitsCore]
         by_cases hq : n / 10 = 0
-        · simp [hq, charToDigit_digitChar_decimal, Nat.mod_lt n (by decide)]
-          omega
-        · simp [hq]
-          omega
+        · have hn : n < 10 := by omega
+          simp [hq, Nat.mod_eq_of_lt hn, charToDigit_digitChar_decimal n hn, Nat.mul_comm]
+        · simp only [hq, if_false]
+          rw [happend fuel (n / 10), List.foldl_append, ih _ _ (by omega)]
+          simp [charToDigit_digitChar_decimal _ hm, List.length_append, Nat.pow_succ,
+            Nat.mul_add, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+          rw [Nat.add_assoc, Nat.div_add_mod]
   simpa using hdigits (n + 1) n 0 (by omega)
 
 /-- Fuelled parser for the frozen renderCNF prefix language. -/
