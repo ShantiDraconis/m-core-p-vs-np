@@ -1,4 +1,5 @@
 import MCore.Real.P02SemanticNegationCounterexample
+import MCore.Real.PNPMaterialInhabitant
 
 namespace MCore.Real.InvariantFrontierExactness
 open CanonicalFinalProof CanonicalCircuitBits CanonicalSATBoundary
@@ -91,6 +92,17 @@ theorem row2093_iff_universalFailure :
       DeclaredAccepts M (P.counterexample M ht)
     simp [R, patchedReduction]
 
+/-- Exact transport to the already registered SAT lower-bound root 661. -/
+theorem row2093_iff_row661 :
+    TOTAL_INVARIANT_POINT_OPEN_MATH ↔
+      ¬ InP PNPMaterialInhabitant.CanonicalSATBits := by
+  constructor
+  · intro h
+    exact universal_failure_implies_not_in_p (row2093_iff_universalFailure.mp h)
+  · intro h
+    exact row2093_iff_universalFailure.mpr (not_in_p_implies_universal_failure h)
+
+#print axioms row2093_iff_row661
 #print axioms invariant_iff_constant_error
 #print axioms row2090_refuted
 #print axioms patchedReduction
