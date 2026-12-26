@@ -1,0 +1,387 @@
+{
+  "base_commit": "1dae5af9ed4d8eb4de0c8aa9a3a2be72c419369e",
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "external_revisions": {
+    "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "plausible": "77e08eddc486491d7b9e470926b3dbe50319451a",
+    "LeanSearchClient": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+    "importGraph": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+    "proofwidgets": "c4919189477c3221e6a204008998b0d724f49904",
+    "aesop": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+    "Qq": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+    "batteries": "f5d04a9c4973d401c8c92500711518f7c656f034",
+    "Cli": "02dbd02bc00ec4916e99b04b2245b30200e200d0"
+  },
+  "scope": "Exact local replay with CNFStructure theorem-body repair; no full project build or P vs NP resolution. Only unchanged or hash-verified cache imported.",
+  "module": "MCore.Real.InvariantFrontierExactness",
+  "source_blob": "cac32941269871d5b3d0e5de0999d8c2b5fc53e3",
+  "olean_sha256": "4809ebfd8b1ccff9c4d577c27d09499451cea3303cd6b35ebd76e2d218f97520",
+  "axioms_log": "'MCore.Real.InvariantFrontierExactness.row2093_iff_row661' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.InvariantFrontierExactness.invariant_iff_constant_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.InvariantFrontierExactness.row2090_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.InvariantFrontierExactness.patchedReduction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.InvariantFrontierExactness.row2093_iff_universalFailure' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "dependency_closure": {
+    "MCore.Boundary": {
+      "source_blob": "81c103d10e50cde61d167d54155dc3acad5c3790",
+      "original_blob": "81c103d10e50cde61d167d54155dc3acad5c3790",
+      "olean_sha256": "9d5cf579e13ac21d9d8b538a0fd70a8d9e190cbbb918d8a741ca255230db09af",
+      "dependencies": []
+    },
+    "MCore.C10.RestrictionProgress": {
+      "source_blob": "733213f20a7b72a8a188e2c86364df9f6affe20d",
+      "original_blob": "733213f20a7b72a8a188e2c86364df9f6affe20d",
+      "olean_sha256": "2c24d2e538111d4d1449a7b16b84a77ef5eddca87843d76881a8cb3e233d555c",
+      "dependencies": [
+        "MCore.C9.Step"
+      ]
+    },
+    "MCore.C11.BranchingCost": {
+      "source_blob": "1a8b6946363359f52b3a5e919a6d0995d1e82c51",
+      "original_blob": "1a8b6946363359f52b3a5e919a6d0995d1e82c51",
+      "olean_sha256": "ee4fd7668beb864722f98e674a709f1ca3800fa0e904ab14593f61ea410b5540",
+      "dependencies": [
+        "MCore.C10.RestrictionProgress"
+      ]
+    },
+    "MCore.C12.Families": {
+      "source_blob": "a6721c6b908fb732fa40c3d13bf2ab61146f62d4",
+      "original_blob": "a6721c6b908fb732fa40c3d13bf2ab61146f62d4",
+      "olean_sha256": "e9c68d3f1ac19e99790c84676cec550272fd2aeb88a6e3d9ae57edc8172736ed",
+      "dependencies": [
+        "MCore.C11.BranchingCost"
+      ]
+    },
+    "MCore.C9.Good": {
+      "source_blob": "333925d8dd873114dbdba8f1f20289a12932aa9c",
+      "original_blob": "333925d8dd873114dbdba8f1f20289a12932aa9c",
+      "olean_sha256": "8b02e2470d0c5196ba3d44fd963cab9416efcbf0964d569e9d9b29bc0adab2f1",
+      "dependencies": [
+        "MCore.C9.Mu"
+      ]
+    },
+    "MCore.C9.Mu": {
+      "source_blob": "c3bf0695fef67fb58e93867eb5cb89cf649ccd6d",
+      "original_blob": "c3bf0695fef67fb58e93867eb5cb89cf649ccd6d",
+      "olean_sha256": "9d0e4adaa1a2e12daee393b224324001cc660e04c0475e302a5f9032f7112040",
+      "dependencies": [
+        "MCore.C9.Vars"
+      ]
+    },
+    "MCore.C9.Reuse": {
+      "source_blob": "e9267529ea913a17a37ce4c2049b385daf6c987b",
+      "original_blob": "e9267529ea913a17a37ce4c2049b385daf6c987b",
+      "olean_sha256": "1a342bedd42cb1c7e5b940a7902d36382850ba34dc73939bcd67020348a628e0",
+      "dependencies": [
+        "MCore.CircuitC8"
+      ]
+    },
+    "MCore.C9.Step": {
+      "source_blob": "da4b443cfd833a4c7972184b75c44c3fe53bf97d",
+      "original_blob": "da4b443cfd833a4c7972184b75c44c3fe53bf97d",
+      "olean_sha256": "8650974d9939200d76b84031139cf21206cac35a6367dbc087ff307c6ea55ab3",
+      "dependencies": [
+        "MCore.C9.Good"
+      ]
+    },
+    "MCore.C9.Vars": {
+      "source_blob": "0211585c8b379dbd26215a40cf4c454a13aea580",
+      "original_blob": "0211585c8b379dbd26215a40cf4c454a13aea580",
+      "olean_sha256": "e3754e93f9f2b502715c7b3adfc278782fa6df8b54118e7793ef181b3689a874",
+      "dependencies": [
+        "MCore.C9.Reuse"
+      ]
+    },
+    "MCore.CircuitC2": {
+      "source_blob": "020f076895c67a6dda1c43e48d61502d9b5fcdec",
+      "original_blob": "020f076895c67a6dda1c43e48d61502d9b5fcdec",
+      "olean_sha256": "32dbff845d23487fec0aaf5a551722898a984b87a0928c319d6d714ea6e935e3",
+      "dependencies": [
+        "MCore.CircuitK1"
+      ]
+    },
+    "MCore.CircuitC3": {
+      "source_blob": "6bd3f0603261a165e6b0a1d1a333cb4e20be2672",
+      "original_blob": "6bd3f0603261a165e6b0a1d1a333cb4e20be2672",
+      "olean_sha256": "9fe223b8d49ee913313de04244e0ddcbd0684e9edc8766a548ce12d72af6fbdb",
+      "dependencies": [
+        "MCore.CircuitC2"
+      ]
+    },
+    "MCore.CircuitC4": {
+      "source_blob": "072a0a98322995d13c81733019e4b932ace7495f",
+      "original_blob": "072a0a98322995d13c81733019e4b932ace7495f",
+      "olean_sha256": "81535ec1902b878a34bea47302ef09b6ec1d10adf303742dcab02f07846eaa63",
+      "dependencies": [
+        "MCore.CircuitC3"
+      ]
+    },
+    "MCore.CircuitC5": {
+      "source_blob": "71d1269574bebe91423b59c22b282b3334dbfb8f",
+      "original_blob": "71d1269574bebe91423b59c22b282b3334dbfb8f",
+      "olean_sha256": "8190782731251f28b046a419d491bd1360e0002174706872d539914221b80a56",
+      "dependencies": [
+        "MCore.CircuitC4"
+      ]
+    },
+    "MCore.CircuitC6": {
+      "source_blob": "cb4ad10d3fa88cb768fdef15fcbd144856e05da5",
+      "original_blob": "cb4ad10d3fa88cb768fdef15fcbd144856e05da5",
+      "olean_sha256": "4d8cfbab7ac0f3903e861df78737bfa525121c1a92c1e00faaab48bd2b19f4f5",
+      "dependencies": [
+        "MCore.CircuitC5"
+      ]
+    },
+    "MCore.CircuitC7": {
+      "source_blob": "296c0e06955e342626af86b55e0ee1e13c3ffe7c",
+      "original_blob": "296c0e06955e342626af86b55e0ee1e13c3ffe7c",
+      "olean_sha256": "6072c9c51bc87fb9cc1afbd2e285af754b9d57a153663c813f6e836cfbc30592",
+      "dependencies": [
+        "MCore.CircuitC6"
+      ]
+    },
+    "MCore.CircuitC8": {
+      "source_blob": "5821544dcb31e44c0a868c7999273591b39ec794",
+      "original_blob": "5821544dcb31e44c0a868c7999273591b39ec794",
+      "olean_sha256": "99c5b90aae82caa0f229e87cb121801c4b0766048bb1f0a52463a5d214f908e6",
+      "dependencies": [
+        "MCore.CircuitC7"
+      ]
+    },
+    "MCore.CircuitK1": {
+      "source_blob": "e2f05e6f6eb0ee404da29a14ce59ea4ebe1a6af4",
+      "original_blob": "e2f05e6f6eb0ee404da29a14ce59ea4ebe1a6af4",
+      "olean_sha256": "8bbdd40dc21ff447ab3a42202fa4d6156d863a21593bf421d3b7d4d5a50d3698",
+      "dependencies": [
+        "MCore.PrizeK0"
+      ]
+    },
+    "MCore.K0": {
+      "source_blob": "372d87d51023b49d9c8b3fd4b45fb6295643f7ba",
+      "original_blob": "372d87d51023b49d9c8b3fd4b45fb6295643f7ba",
+      "olean_sha256": "f18c85ce071c88a80f05051e26dbedccb9216addbbb4b61e847e3b70156cac98",
+      "dependencies": [
+        "MCore.Signature",
+        "MCore.Boundary"
+      ]
+    },
+    "MCore.K1": {
+      "source_blob": "5988caba47954281b4e9e796bee6b55126653e8c",
+      "original_blob": "5988caba47954281b4e9e796bee6b55126653e8c",
+      "olean_sha256": "68652f40fa66ba65b0743c9c8eb49abd97f4b1ac024825d0c14ca7f71e711bcd",
+      "dependencies": [
+        "MCore.K0"
+      ]
+    },
+    "MCore.K10": {
+      "source_blob": "774363116907b7087a87a3661eb7cabb13f153d5",
+      "original_blob": "774363116907b7087a87a3661eb7cabb13f153d5",
+      "olean_sha256": "f05d1807d477a7c5f4eab82e562fa5dd0ee912c055599d980c63f3cabf19e0ad",
+      "dependencies": [
+        "MCore.K9"
+      ]
+    },
+    "MCore.K2": {
+      "source_blob": "1e5562570dbe34ee22175b85a649238133cc194d",
+      "original_blob": "1e5562570dbe34ee22175b85a649238133cc194d",
+      "olean_sha256": "fe15918da8cf92cba2ce31adc91693166a351ae1b5dbaeda3f6181d321b8d2ac",
+      "dependencies": [
+        "MCore.K1"
+      ]
+    },
+    "MCore.K3": {
+      "source_blob": "74bb65fe99a4abe3d1fb816e13a5f35231efd639",
+      "original_blob": "74bb65fe99a4abe3d1fb816e13a5f35231efd639",
+      "olean_sha256": "7af95eb8efe58ee4558593f2a91d90f44676117cbdb4b6ed91e05689be06bb12",
+      "dependencies": [
+        "MCore.K2"
+      ]
+    },
+    "MCore.K4": {
+      "source_blob": "659695de1a7fe4fb16be61bb763d4df58261d453",
+      "original_blob": "659695de1a7fe4fb16be61bb763d4df58261d453",
+      "olean_sha256": "071280bbc9dd5f15a2816dfe07c0c3cc7654808bc0d2161a96ba2cbec8c62399",
+      "dependencies": [
+        "MCore.K3"
+      ]
+    },
+    "MCore.K5": {
+      "source_blob": "7ba8d242e6af4b0c7422af6c72173c67b065b317",
+      "original_blob": "7ba8d242e6af4b0c7422af6c72173c67b065b317",
+      "olean_sha256": "796a48f219be9ef0026d0bae9205385dd7a83e91ef77e5c3b1557b0ffb2cbadd",
+      "dependencies": [
+        "MCore.K4"
+      ]
+    },
+    "MCore.K6": {
+      "source_blob": "512391b96e7aee294a76e139bb130d5cce693cd7",
+      "original_blob": "512391b96e7aee294a76e139bb130d5cce693cd7",
+      "olean_sha256": "b9a97f4109731e12805459dd9bc2936504816617cc8126c4c29b778d24304d12",
+      "dependencies": [
+        "MCore.K5"
+      ]
+    },
+    "MCore.K7": {
+      "source_blob": "c22304d49c515a23dcb665771351b47397065722",
+      "original_blob": "c22304d49c515a23dcb665771351b47397065722",
+      "olean_sha256": "4cc0ab75bb17ea849bec3b00a935dc4d56e064bde1b4536702a728f280f613c5",
+      "dependencies": [
+        "MCore.K6"
+      ]
+    },
+    "MCore.K8": {
+      "source_blob": "22155018e0f447fc4ac167b3a41bbff428ad2f8c",
+      "original_blob": "22155018e0f447fc4ac167b3a41bbff428ad2f8c",
+      "olean_sha256": "7b8eafb197f2531db6e6da661cb082042cb2d4a81b089fec726abac9a2cc0029",
+      "dependencies": [
+        "MCore.K7"
+      ]
+    },
+    "MCore.K9": {
+      "source_blob": "1dcac221b48cce833c14f5e68a29131f22517572",
+      "original_blob": "1dcac221b48cce833c14f5e68a29131f22517572",
+      "olean_sha256": "a73cada036c2138fb016b89a746173c3969106007e8258643ae3e4c6990fb139",
+      "dependencies": [
+        "MCore.K8"
+      ]
+    },
+    "MCore.PrizeK0": {
+      "source_blob": "981d0212d839bac712ac132134d937c89f355179",
+      "original_blob": "981d0212d839bac712ac132134d937c89f355179",
+      "olean_sha256": "e31ee01f7135d338c74ced034004149c3a1bc5ba421bfa2f7aa51f37ebfca004",
+      "dependencies": [
+        "MCore.K10"
+      ]
+    },
+    "MCore.Real.CNFStructure": {
+      "source_blob": "be89069488c19a68b2064fb19d5f8500ce424f71",
+      "original_blob": "9d15032eb821dc82c2e866d555f5cb5ff9e3c64d",
+      "olean_sha256": "8eb8f8e22f015e286ac05bd2bd01ef20d934a256ac0e185bfeddc4bbdae49a6a",
+      "dependencies": [
+        "MCore.C12.Families"
+      ]
+    },
+    "MCore.Real.CanonicalCircuitBits": {
+      "source_blob": "95db8597b479638fc0c035e951054d3043782272",
+      "original_blob": "95db8597b479638fc0c035e951054d3043782272",
+      "olean_sha256": "2117b2b96d106bc7efcbe558b00d8a002baf3736945856dc25d80e9ea0945b77",
+      "dependencies": [
+        "MCore.Real.CanonicalSATBoundary"
+      ]
+    },
+    "MCore.Real.CanonicalFinalProof": {
+      "source_blob": "247f0e5cef8314c3a3cf3fd6bab87f48eb867c43",
+      "original_blob": "247f0e5cef8314c3a3cf3fd6bab87f48eb867c43",
+      "olean_sha256": "2cf02c6b6a6febc90dfb8a88dc4a651d6ece51588f15eb13c1d6637dd8a4ea77",
+      "dependencies": [
+        "MCore.Real.Model"
+      ]
+    },
+    "MCore.Real.CanonicalSATBoundary": {
+      "source_blob": "10df41e32aaa8b08f650b8d76b8a85db0ef7afc4",
+      "original_blob": "10df41e32aaa8b08f650b8d76b8a85db0ef7afc4",
+      "olean_sha256": "90779df86b1cbf9fe4767a037d87b61330742f147f4420b6f41a424006f4dae8",
+      "dependencies": [
+        "MCore.Real.CNFStructure",
+        "MCore.Real.Semantics",
+        "MCore.Real.SATMachine",
+        "MCore.Real.FailProofAllGaps"
+      ]
+    },
+    "MCore.Real.FailProofAllGaps": {
+      "source_blob": "e2c29e2b8311b64b34b4531ee3c425d9c1f0d091",
+      "original_blob": "e2c29e2b8311b64b34b4531ee3c425d9c1f0d091",
+      "olean_sha256": "1a1ff032b77fbd77ae43837ddcbd4940fa67cf960bee153989914de745ee97bf",
+      "dependencies": [
+        "MCore.Real.CanonicalFinalProof"
+      ]
+    },
+    "MCore.Real.Model": {
+      "source_blob": "75dc88485cb60edab758528d9c573b906bcd3c65",
+      "original_blob": "75dc88485cb60edab758528d9c573b906bcd3c65",
+      "olean_sha256": "d2d2c2126c4bef85fc916dd07eba0a3e837b07f38805807a2fec9676231f7efd",
+      "dependencies": [
+        "MCore.K5"
+      ]
+    },
+    "MCore.Real.P02SemanticInvariantCore": {
+      "source_blob": "95157e1e143c766bbedf6e45345a140c0d8abb61",
+      "original_blob": "95157e1e143c766bbedf6e45345a140c0d8abb61",
+      "olean_sha256": "b82355995520e1f5260b9366b82f677814cc6f12410b415197688c2211c8fc8b",
+      "dependencies": [
+        "MCore.Real.P02TotalCandidateFailureMinCut"
+      ]
+    },
+    "MCore.Real.P02SemanticNegationCounterexample": {
+      "source_blob": "8d29d113566623dfc842e3f50c275e82dc8b5659",
+      "original_blob": "8d29d113566623dfc842e3f50c275e82dc8b5659",
+      "olean_sha256": "8f5c78f7d41ca6f7beb77724ba72fc60ea963704b35db430d21e3670d93bf142",
+      "dependencies": [
+        "MCore.Real.P02SemanticNegationReduction"
+      ]
+    },
+    "MCore.Real.P02SemanticNegationReduction": {
+      "source_blob": "f3240d1d5b5a35d737ecc32176d80a74fda06eef",
+      "original_blob": "f3240d1d5b5a35d737ecc32176d80a74fda06eef",
+      "olean_sha256": "2d0b130d63af797be3528b2a6564f52686744b1971365f557c7debe35193664a",
+      "dependencies": [
+        "MCore.Real.P02SemanticInvariantCore",
+        "MCore.Real.CanonicalCircuitBits"
+      ]
+    },
+    "MCore.Real.P02TotalCandidateFailureMinCut": {
+      "source_blob": "9b7ab27753c922d488010e2dc7e8c9dc59b35633",
+      "original_blob": "9b7ab27753c922d488010e2dc7e8c9dc59b35633",
+      "olean_sha256": "aaa20f20754e28c390737cae9e22196055604ae7a06c9894513feac076695ed0",
+      "dependencies": [
+        "MCore.Real.CanonicalCircuitBits",
+        "MCore.Real.CanonicalSATBoundary",
+        "MCore.Real.FailProofAllGaps"
+      ]
+    },
+    "MCore.Real.PNPMaterialInhabitant": {
+      "source_blob": "c779dd3c7bf5fad4a78afeb89ad2329c8556a289",
+      "original_blob": "c779dd3c7bf5fad4a78afeb89ad2329c8556a289",
+      "olean_sha256": "877b369b1d047620500d972298d7d02d8696f31c4eccc130d0f4f61f4c93e8f9",
+      "dependencies": [
+        "MCore.Real.CanonicalCircuitBits",
+        "MCore.Real.CanonicalFinalProof"
+      ]
+    },
+    "MCore.Real.SATMachine": {
+      "source_blob": "60ef613c09ed2f31e6962ab04cddb63ae66adbf5",
+      "original_blob": "60ef613c09ed2f31e6962ab04cddb63ae66adbf5",
+      "olean_sha256": "561f8f856ceca32f591ff2158c8608f5e83ea25ee561aa774da9de467397da05",
+      "dependencies": [
+        "MCore.Real.Model",
+        "MCore.Real.Semantics"
+      ]
+    },
+    "MCore.Real.Semantics": {
+      "source_blob": "528558d1f2314c09b41aeddf1dca8209722362cc",
+      "original_blob": "528558d1f2314c09b41aeddf1dca8209722362cc",
+      "olean_sha256": "c82c1b1ca5746a4209f73eabc03994fa8cfbe33e00084b6b20610a75a2f81016",
+      "dependencies": [
+        "MCore.Real.CNFStructure"
+      ]
+    },
+    "MCore.Signature": {
+      "source_blob": "c66256d1d90dc459aa596215b7928606f0ad3fdd",
+      "original_blob": "c66256d1d90dc459aa596215b7928606f0ad3fdd",
+      "olean_sha256": "74622dfdb38fd51cee970802304765317b8f576c65fadce57f0ede098dab43a9",
+      "dependencies": []
+    }
+  },
+  "source_identity": {
+    "row2090_consumer_blob": "f3240d1d5b5a35d737ecc32176d80a74fda06eef",
+    "row2093_consumer_blob": "95157e1e143c766bbedf6e45345a140c0d8abb61",
+    "row661_type_blob": "c779dd3c7bf5fad4a78afeb89ad2329c8556a289"
+  },
+  "repair_replay": {
+    "counts_initial_pass": {
+      "COMPILED": 40,
+      "REUSED": 126,
+      "FAILED": 7,
+      "BLOCKED": 58
+    },
+    "kleene_bridge_followup": "COMPILED",
+    "kleene_axioms_log": "'MCore.Real.P02KleeneBridge.kleene_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P02KleeneBridge.witnessFromKleene' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P02KleeneBridge.kleene_sat_bridge_closes_D3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P02KleeneBridge.kleene_sat_bridge_closes_G21' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P02KleeneBridge.kleene_sat_bridge_closes_P02' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P02KleeneBridge.canonicalSATKleeneRealizerGap_to_D3KleeneSATBridgeGap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P02KleeneBridge.canonicalSATKleeneRealizerGap_to_D3' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "P01_read_preserving_axioms_log": "'MCore.Real.P01WitnessIndexedReadPreserving.preservingMoved_true_cycle' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingReadFuel_le' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingMovedFuel_le' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingRead_forall' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingRead_forall_value' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingMoved_forall' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.movedBits_false_finalize' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingRead_start_successor' depends on axioms: [propext]\n'MCore.Real.P01WitnessIndexedReadPreserving.replicate_none_extend' does not depend on any axioms\n'MCore.Real.P01WitnessIndexedReadPreserving.seekMoved_over_blanks' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.scanMoved_step_cons' depends on axioms: [propext]\n'MCore.Real.P01WitnessIndexedReadPreserving.scanMoved_over_bits' depends on axioms: [propext]\n'MCore.Real.P01WitnessIndexedReadPreserving.returnMoved_step_cons' depends on axioms: [propext]\n'MCore.Real.P01WitnessIndexedReadPreserving.returnMoved_over_bits' depends on axioms: [propext]\n'MCore.Real.P01WitnessIndexedReadPreserving.returnBlanks_over_blanks' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingMovedConfig_eq_bits' does not depend on any axioms\n'MCore.Real.P01WitnessIndexedReadPreserving.seekMoved_step_bit' depends on axioms: [propext]\n'MCore.Real.P01WitnessIndexedReadPreserving.capture_write_to_stream' depends on axioms: [propext]\n'MCore.Real.P01WitnessIndexedReadPreserving.returnMovedTape_eq_stream' does not depend on any axioms\n'MCore.Real.P01WitnessIndexedReadPreserving.replicate_none_cons' depends on axioms: [propext]\n'MCore.Real.P01WitnessIndexedReadPreserving.rightStreamTape_blank_block' depends on axioms: [propext]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingMoved_cycle' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingRead_zero' depends on axioms: [propext]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingRead_zero_value' depends on axioms: [propext]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingRead_one' depends on axioms: [propext]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingRead_one_value' depends on axioms: [propext]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingMoved_cycle_index' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.movedBits_false_finalize' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingMoved_forall' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingRead_forall' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingRead_forall_value' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingMovedFuel_le' depends on axioms: [propext, Quot.sound]\n'MCore.Real.P01WitnessIndexedReadPreserving.preservingReadFuel_le' depends on axioms: [propext, Quot.sound]\n"
+  }
+}
