@@ -1,0 +1,132 @@
+{
+  "status": "KERNEL_OK_LOCAL_CONSUMER_EXACT",
+  "row": 1569,
+  "proof": "MCore.Real.P01MaterialExactProducer.row1569_exact",
+  "type": "MCore.Real.P01MaterialInhabitantFrontier.VerifierMaterialCore",
+  "consumer": "MCore.Real.P01MaterialInhabitantFrontier.p01_of_material_core",
+  "consumer_application": "MCore.Real.P01MaterialExactProducer.row1569_consumer",
+  "source_commit": "14df4dcb2541575438867dbf6e8254a70e6ffe00",
+  "source_blob": "a8aa469888d4329c20d4275bc6098e29119fa7b4",
+  "fixed_control_source_blob": "c8e7ffe4d8975063655b04125676d9bb209d5ced",
+  "historical_global_bound_blob": "d57e0f92fca0595771dc594179ba7161c49a1e78",
+  "base_commit": "dccd10f3f405752b26a1bd1465dc16dee60668d8",
+  "lean": "4.19.0 commit 6caaee842e94",
+  "mathlib_cache": {
+    "library_file_id": "libfile_d6c029b3c1a88191b1788e311033417a",
+    "archive_sha256": "8cb120c7c237119b366ce08919305dc7105c493806c31b949913432f76927e24",
+    "imports": [
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.Tactic.DeriveFintype"
+    ],
+    "rebuild": "none, .ltar extraction only"
+  },
+  "dependency_archives": [
+    "libfile_f638677555a48191a1004869815e0f1d",
+    "libfile_6ce44a6dfe84819184581d38a70058ef",
+    "libfile_53aae1f9ddb48191aa88a9c2c9e5ac7b"
+  ],
+  "reused_source_checks": {
+    "matched": 171,
+    "total": 171
+  },
+  "definition_identity": {
+    "matched": 99,
+    "total": 99
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "prohibited_axioms": 0,
+  "artifacts": [
+    {
+      "path": "lean/MCore/Real/P01CheckedVerifierFiniteState.lean",
+      "source": {
+        "bytes": 4500,
+        "sha256": "e3298562adbc6d650f36107bc9f6dc076220352dd540a0c73bcbfd66a6c62e5a",
+        "git_blob": "269e34d771e24f13d7abf662cf42a8f45ff19b75"
+      },
+      "olean": {
+        "bytes": 1035544,
+        "sha256": "50a049a8a6fb31fc667666bfeafaa30beb2e03b9c18ba8b08c7909833156fe56",
+        "git_blob": "4737b40e61ee68a078b0a314c7621991b060aa7e"
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "historical_source": {
+        "bytes": 4365,
+        "sha256": "7f73cc613f4d1de7429208408b6bef787e915e02da665f4b28f6227513bc591d",
+        "git_blob": "c8e7ffe4d8975063655b04125676d9bb209d5ced"
+      },
+      "historical_blob_match": true
+    },
+    {
+      "path": "lean/MCore/Real/P01MaterialGlobalBudget.lean",
+      "source": {
+        "bytes": 3872,
+        "sha256": "1222aa6d42708d80065a6be4386786903b2d6e85d8e092a7a9dc9c0e02fc193c",
+        "git_blob": "c2de7d120eda1fb28adfb1746400cca2e03df670"
+      },
+      "olean": {
+        "bytes": 138064,
+        "sha256": "0d02bc31696333fd7af26ba49935e3e87f39cca53275634a91a3e8074339ab0a",
+        "git_blob": "44733c18d055882974c8e5f2e4302b7ea7ef4a2e"
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "historical_source": {
+        "bytes": 3896,
+        "sha256": "61d3fcb94155ce40d63c376c1ba1dfd67c0c07e5bbbd6780e4708b783e2946ff",
+        "git_blob": "d57e0f92fca0595771dc594179ba7161c49a1e78"
+      },
+      "historical_blob_match": true
+    },
+    {
+      "path": "lean/MCore/Real/P01MaterialInhabitantFrontier.lean",
+      "source": {
+        "bytes": 5870,
+        "sha256": "43aa2450737953f54c3404d56c97f017f71253ffad9bbe62c9e0e9eb1e3e3e55",
+        "git_blob": "88dc2fdc627a47c17a23673fab551fb0c6c748e6"
+      },
+      "olean": {
+        "bytes": 68480,
+        "sha256": "b87845275819a5882272d8cdca591eb08ff5701da8963d4ac03d8cd91c381d5d",
+        "git_blob": "f01ac79c802fbc8d49048892fef69ce0002c8cf9"
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "historical_source": {
+        "bytes": 6059,
+        "sha256": "ae96df39c3b849ce85cd684efd9582a370f8aa61804be6c4ae6219542f981a65",
+        "git_blob": "a8aa469888d4329c20d4275bc6098e29119fa7b4"
+      },
+      "historical_blob_match": true
+    },
+    {
+      "path": "lean/MCore/Real/P01MaterialExactProducer.lean",
+      "source": {
+        "bytes": 1360,
+        "sha256": "74f4524169377ddbcd5174a4b6bc8a1253c00dc33f2cdd27ddb9d1aa7dbdbe17",
+        "git_blob": "d4844cb6e7a5c55ebc2602a9bc9485de1a533930"
+      },
+      "olean": {
+        "bytes": 42392,
+        "sha256": "09e27d4c055391cc949d316b45aa072dc696b6a29ec20f69a62c0cf6344982f4",
+        "git_blob": "e30359ba7cb400cddd48701b9a1292d96cf1f61f"
+      },
+      "base_blob": null,
+      "action": "ADD"
+    }
+  ],
+  "scope": "Original fixed historical Fintype.equivFin state encoding and 8192 cubic bound; exact VerifierMaterialCore structure unchanged, both fields populated. Original FinState file definitions and proof bodies unchanged; explicit Mathlib imports and resource limits only. Full original consumer built after removing stale missing old binary import, replacing invalid unrelated CircuitK1.Assignment qualification with actual Nat\u2192Bool Assignment, and removing nonexistent print commands. Budget proof arithmetic simpa replaced by omega, no statement change. Not P\u2260NP.",
+  "additional_proof": {
+    "term": "MCore.Real.P01MaterialExactProducer.binaryExactCore",
+    "type": "MCore.Real.P01MaterialInhabitantFrontier.BinaryExactCore",
+    "scope": "Both exact binary composition fields proved by existing concrete recursive physical certificates. Pending ledger row identity match; do not count until confirmed."
+  },
+  "archive": {
+    "library_file_id": "libfile_5e4dcb1431cc81918a8e3ae71d173211",
+    "sha256": "fb75c15763694d23f5032f9c3e7f7ae3954a9c7474a1741bd000902367d89d44"
+  }
+}
