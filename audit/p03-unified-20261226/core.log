@@ -1,0 +1,7 @@
+'P03LawCompositionCore.three_laws_iff' does not depend on any axioms
+'P03LawCompositionCore.all_from_first' does not depend on any axioms
+'P03LawCompositionCore.all_from_second' does not depend on any axioms
+'P03LawCompositionCore.all_from_third' does not depend on any axioms
+'P03LawCompositionCore.all_iff_first' does not depend on any axioms
+'P03LawCompositionCore.no_law_from_equivalence_alone' does not depend on any axioms
+'P03LawCompositionCore.no_perfect_flip_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]

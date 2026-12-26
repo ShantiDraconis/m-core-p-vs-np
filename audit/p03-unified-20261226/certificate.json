@@ -1,0 +1,25 @@
+{
+  "schema": "p03-law-composition.v1",
+  "base": "da7569c16f4d06c66ccc308085c613dfa2ee4d91",
+  "lean": "4.19.0",
+  "lean_commit": "6caaee842e94",
+  "source_pins": {
+    "P03RangeFailureFrontier": "4b3cfd6764d9cbd2703144f48f87c792f98f64f8",
+    "P03TerminalSemanticBridge": "6d96ef00cdf2e1521223815cd02974c99109dbba",
+    "P03OpenMathFrontier": "b9510f496e241debd34e20bc6c9d03f722a95e43",
+    "P03PerfectFlipDichotomy": "80d0362c1192e026ba55d78f6409a67006d25626"
+  },
+  "abstract_core": {
+    "exit": 0,
+    "log_sha256": "2af18f7d681a9489e90fecf475199cd41f9bce33fcd31771f0e2f5f82a1ed9eb",
+    "axioms": "six declarations no axioms; no_perfect_flip_iff_all uses standard classical axioms"
+  },
+  "concrete": {
+    "exit": 1,
+    "log_sha256": "757e396fda2897379a456ac52b6c5f7598039b54aa150cb855990a2169be81a6",
+    "state": "BLOCKED_MISSING_OLEAN",
+    "first_missing": "MCore.Real.P03PerfectFlipDichotomy",
+    "historical_blocker": "audit/p03-repair-20261025/REPAIRS.md: SourceRecovery 17 errors and P02BehavioralAlignment one ill-typed definition; P03 modules were not compiled in that run."
+  },
+  "scope": "Only abstract logical composition certified. Actual P03 module added as exact source candidate. No material law, refutation or P vs NP solution claimed."
+}
