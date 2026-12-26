@@ -1,0 +1,60 @@
+{
+  "row": 1183,
+  "status": "KERNEL_OK_LOCAL_CONSUMER_EXACT",
+  "type": "ATK.PNP.Material",
+  "proof": "ATK.PNP.row1183_exact",
+  "consumer": "ATK.PNP.machine_of_material",
+  "consumer_application": "ATK.PNP.row1183_consumer",
+  "consumer_application_type": "MCore.Real.CanonicalSATNTMAttack.CanonicalSATMachineClosure",
+  "original_repo": "ShantiDraconis/m-core-p-vs-np",
+  "original_commit": "b98e2ea54571528e7a5caa61219529227258ede6",
+  "original_path": "lean/ATK/PNP_MaterialDense.lean",
+  "original_blob": "e341aaa48e2ac145004f3432197d91ddeff90414",
+  "identical_original_material_adapter_blob": "193f0e919ab945470fd09c9c5087febbd733015d",
+  "base_commit": "061f52e9311e24182925399c4feea0ac536cb4f5",
+  "lean": "4.19.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "prohibited_axioms": 0,
+  "source_artifacts": [
+    {
+      "path": "lean/ATK/PNP_MaterialDense.lean",
+      "source": {
+        "sha256": "792c449f13833eeab7e8b0da3f630ef7081cd81bcb668300e9f0263f294b7e14",
+        "git_blob": "8d75ce21ff9d712780dbbf82b77d5032bcd445bd",
+        "bytes": 330
+      },
+      "olean": {
+        "sha256": "3bff3b95cd58d54be83f82262e44ec24c8f083b85b46c2d13c9685bd0e12d983",
+        "git_blob": "d58be5b47b2557127a1c1243cb03f4dcc581f21e",
+        "bytes": 19368
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/ATK/PNP_MaterialDenseProducer.lean",
+      "source": {
+        "sha256": "96ac1d6f15f747cac92560d2c42fe450610d3c747fdedb139cb95816724e4321",
+        "git_blob": "60901570d5ac39cc5a96dd6a769854fffc0e066b",
+        "bytes": 413
+      },
+      "olean": {
+        "sha256": "a54b98ce944d53142eb5286a8759e57fe51fb294d58a6481cab3f7b030c9e00f",
+        "git_blob": "ce73a951a2c98ec0436f6e71b4f0e14d46da83dc",
+        "bytes": 19328
+      },
+      "base_blob": null,
+      "action": "ADD"
+    }
+  ],
+  "reused_archive": "libfile_042d72a253908191878b1320f54ade9e",
+  "scope": "Actual original ATK consumer of previously certified P01 material, literal alias Material unchanged; import repaired to existing adapted PNP_P01Adapter (identical historical blob), return theorem qualified to existing namespace. Proof uses real prior row1654 evidence and applies full consumer. This is SAT in NP material only, no new lower bound.",
+  "archive": {
+    "library_file_id": "libfile_e2a18bb7b1bc819196c4dfe26a3dde9f",
+    "sha256": "0e1b8e3c4eacdd779b310101b9c7ce370099adc20e6663dec42381214878af56"
+  }
+}
