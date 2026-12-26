@@ -1,0 +1,256 @@
+{
+  "row": 634,
+  "status": "KERNEL_OK_LOCAL_CONSUMER_EXACT",
+  "type": "MCore.Real.P02EqualityBranchMaterialFrontier.DeterministicReductionComposition",
+  "proof": "MCore.Real.P02EqualityCompositionProducer.row634_exact",
+  "consumer": "MCore.Real.P02EqualityCompositionUnified.unified_implies_priority",
+  "consumer_application": "MCore.Real.P02EqualityCompositionProducer.row634_consumer",
+  "consumer_application_type": "MCore.Real.P02EqualityCompositionUnified.PriorityCompositionFormula",
+  "original_repo": "ShantiDraconis/atk-p-vs-np-public",
+  "original_commit": "e33a88646203104a92ae3ef232ac26e63d71dc59",
+  "original_path": "branches/m-core-p-vs-np/atk_p02-equality-composition-unified/lean/MCore/Real/P02EqualityCompositionUnified.lean",
+  "original_blob": "c67bfaa951a96a2b37f1a5c8aecf9faafbfdba4b",
+  "original_type_blob": "3928021506b5623028e4454cbbd4e453f2c21147",
+  "base_commit": "72270adf160dcdd63974b7afe219d497de46c7ff",
+  "lean": "4.19.0 / 6caaee842e94",
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "prohibited_axioms": 0,
+  "source_dependencies": {
+    "matched": 152,
+    "total": 152
+  },
+  "definition_source_identity": [
+    {
+      "path": "lean/MCore/Real/CanonicalFinalProof.lean",
+      "historical": "247f0e5cef8314c3a3cf3fd6bab87f48eb867c43",
+      "replay": "247f0e5cef8314c3a3cf3fd6bab87f48eb867c43",
+      "match": true
+    },
+    {
+      "path": "lean/MCore/Real/Model.lean",
+      "historical": "75dc88485cb60edab758528d9c573b906bcd3c65",
+      "replay": "75dc88485cb60edab758528d9c573b906bcd3c65",
+      "match": true
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalCircuitBits.lean",
+      "historical": "95db8597b479638fc0c035e951054d3043782272",
+      "replay": "95db8597b479638fc0c035e951054d3043782272",
+      "match": true
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalSATBoundary.lean",
+      "historical": "10df41e32aaa8b08f650b8d76b8a85db0ef7afc4",
+      "replay": "10df41e32aaa8b08f650b8d76b8a85db0ef7afc4",
+      "match": true
+    },
+    {
+      "path": "lean/MCore/Real/FailProofAllGaps.lean",
+      "historical": "e2c29e2b8311b64b34b4531ee3c425d9c1f0d091",
+      "replay": "e2c29e2b8311b64b34b4531ee3c425d9c1f0d091",
+      "match": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "lean/MCore/Real/P02SemanticInvariantCore.lean",
+      "source": {
+        "sha256": "1658d89ff304b353bc3741cf00031291dd2d94d3c86e8d5a2e12ab7634b9093f",
+        "git_blob": "95157e1e143c766bbedf6e45345a140c0d8abb61",
+        "bytes": 3580
+      },
+      "olean": {
+        "sha256": "b82355995520e1f5260b9366b82f677814cc6f12410b415197688c2211c8fc8b",
+        "git_blob": "82aa4ba4c199f8c0e8208b4b4d59be2b40a7f580",
+        "bytes": 88536
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original_exact": true
+    },
+    {
+      "path": "lean/MCore/Real/P02SemanticNegationReduction.lean",
+      "source": {
+        "sha256": "1fb1514e1250d7f569c945e66ab51e7368397d0bc1ba65adcefd679d79512181",
+        "git_blob": "f3240d1d5b5a35d737ecc32176d80a74fda06eef",
+        "bytes": 3034
+      },
+      "olean": {
+        "sha256": "2d0b130d63af797be3528b2a6564f52686744b1971365f557c7debe35193664a",
+        "git_blob": "19ffb844591cc0ccec945a8b09ae325d503d96f4",
+        "bytes": 89312
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original_exact": true
+    },
+    {
+      "path": "lean/MCore/Real/P02SemanticNegationCounterexample.lean",
+      "source": {
+        "sha256": "515f6c2dd86a55172a2dde79c7aa377fa94adc4e09af5d7d6639c082f9a01639",
+        "git_blob": "8d29d113566623dfc842e3f50c275e82dc8b5659",
+        "bytes": 4557
+      },
+      "olean": {
+        "sha256": "8f5c78f7d41ca6f7beb77724ba72fc60ea963704b35db430d21e3670d93bf142",
+        "git_blob": "d824a749c5add8b391cdc31e188e625b23f355bb",
+        "bytes": 365200
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original_exact": true
+    },
+    {
+      "path": "lean/MCore/Real/P02TotalCandidateFailureMinCut.lean",
+      "source": {
+        "sha256": "bf108c3c4db8e7c8ac5f53ef91218f25bb8303514c78cf992f79a8d837a66923",
+        "git_blob": "9b7ab27753c922d488010e2dc7e8c9dc59b35633",
+        "bytes": 5485
+      },
+      "olean": {
+        "sha256": "aaa20f20754e28c390737cae9e22196055604ae7a06c9894513feac076695ed0",
+        "git_blob": "d10ad8a90909a95cedfab470f396476a5656abf2",
+        "bytes": 77032
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original_exact": true
+    },
+    {
+      "path": "lean/MCore/Real/CanonicalPSubsetNP.lean",
+      "source": {
+        "sha256": "a80423e072f70ff5d2cf825f04b5aae410f5210afd7fa87a508037b709548140",
+        "git_blob": "5ba695ae41be2b0848a518732bcadbc7649f6cd2",
+        "bytes": 9552
+      },
+      "olean": {
+        "sha256": "1dd0ee990e00fea5fea37599726064551f95a5c6e35e32534063c4996df0ad84",
+        "git_blob": "8a190691b1971aa27072b18969ce68c61fb999ce",
+        "bytes": 204616
+      },
+      "base_blob": "5ba695ae41be2b0848a518732bcadbc7649f6cd2",
+      "action": "UNCHANGED",
+      "original_exact": true
+    },
+    {
+      "path": "lean/MCore/Real/P02ExactnessKernelFinalRefutation.lean",
+      "source": {
+        "sha256": "0658f8f4c708092a23432b3a1d48929acc315a37aeb3cad971e8217879b7630c",
+        "git_blob": "4fb336317a567287e492f9b05ba83f313c8abff0",
+        "bytes": 3128
+      },
+      "olean": {
+        "sha256": "dbf2a75ed440c5beb67abf5bb4704d6ba0c735b5c31a83446c307381c791e16b",
+        "git_blob": "6dc04fda26acc8e13c5b928bb8c456903cb7f11e",
+        "bytes": 30536
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original_exact": true
+    },
+    {
+      "path": "lean/MCore/Real/P02TwoSidedExactnessAudit.lean",
+      "source": {
+        "sha256": "2277e49ccdbdbdd6ebd2623f1f32de2807cf341b8238a4c8ba689dfe19747f42",
+        "git_blob": "53ae65ef1390f17d2dc2d10ac82ed138cb5d42ad",
+        "bytes": 3304
+      },
+      "olean": {
+        "sha256": "4dab9e83a5fe179b18b267bd58b55c45b1ae483b0e0302613f08783c4aa21a1e",
+        "git_blob": "63e8a86aeeedf88db3cb83eaa9615a95910f879e",
+        "bytes": 51152
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original_exact": true
+    },
+    {
+      "path": "lean/MCore/Real/P02EqualityBranchMaterialFrontier.lean",
+      "source": {
+        "sha256": "88b342e2c390c9bc83fd04bbe7e58a9bee13594136c01be897ba2eacada8050c",
+        "git_blob": "3928021506b5623028e4454cbbd4e453f2c21147",
+        "bytes": 3420
+      },
+      "olean": {
+        "sha256": "2b264a957d5445a210f95511b5d31182f76a015c8dd15862cd6300f91360de39",
+        "git_blob": "5a31317fac8b49872fa47d52698f94e78df63506",
+        "bytes": 236648
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original_exact": true
+    },
+    {
+      "path": "lean/MCore/Real/P02EqualityMaterialAtomsMaterial.lean",
+      "source": {
+        "sha256": "c2e4317a4a85b0285c4c26c3f22c0f5411f2fc3e9f5a8909dc0698317dbb61c9",
+        "git_blob": "b6dc16a6a0f07b1ba8bed62612b729537b0d8a21",
+        "bytes": 1975
+      },
+      "olean": {
+        "sha256": "9fc01ae1ab4855b881f2ee89040b4bf45149139f174740077e17feea444c5868",
+        "git_blob": "608cc94af2dc6c5a6c27ba65fec8b0c005b25974",
+        "bytes": 28544
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original_exact": true
+    },
+    {
+      "path": "lean/MCore/Real/P02EqualityCompositionUnified.lean",
+      "source": {
+        "sha256": "301cbba5e0fa8543a68542548a8bda8a26ca2fc9993896087d1845a7d67da9d1",
+        "git_blob": "c67bfaa951a96a2b37f1a5c8aecf9faafbfdba4b",
+        "bytes": 2606
+      },
+      "olean": {
+        "sha256": "8995f6147e6e1ea1465b64557c59e151e7ee035380ef79e5df97fe5a64742c3f",
+        "git_blob": "b89142c586af69b3d555b84f3e9ac0c4da3a8db2",
+        "bytes": 29328
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original_exact": true
+    },
+    {
+      "path": "lean/MCore/Real/P02DeterministicSequential.lean",
+      "source": {
+        "sha256": "e784d2e6e54be7282195f1daf2f2aab11f0874af24ab08a940f9bb5a9592b117",
+        "git_blob": "01b529463c34c38fa13f50487b7bf37ad2fcd474",
+        "bytes": 3295
+      },
+      "olean": {
+        "sha256": "bccb223ba8b87d1eb61087340078d06d6f1bff24988204ddbe0d2d3ffa180037",
+        "git_blob": "2272e9365fac5ad2fd9497d85200415d08a9347a",
+        "bytes": 310432
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original_exact": false
+    },
+    {
+      "path": "lean/MCore/Real/P02EqualityCompositionProducer.lean",
+      "source": {
+        "sha256": "4c7ee6a80f8112bc9c42066bb59a8a97c7870519efe126d7b8c585637e6bcb85",
+        "git_blob": "0427dc94f062a7a27cc2f223d8b3e1116b8bcad7",
+        "bytes": 4634
+      },
+      "olean": {
+        "sha256": "116efe10bf9774721fac6b29459a7f179cc73efb560c756b04e88aa7c492944a",
+        "git_blob": "efc9710a4f3627695551fa955498262fe585d0a2",
+        "bytes": 209688
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original_exact": false
+    }
+  ],
+  "scope": "Concrete deterministic tape-machine composition over material reduction output, exact canonical intermediate tape, honest finite-state relabelling, runtime bound tA(n)+1+cB(d+1)^eB(n+1)^(eSize*eB). All 10 recovered historical modules compiled source-byte unchanged. 634 fills composition only; UniversalCookLevinMaterializer and a SAT-in-P realization are not supplied. No P=NP or P\u2260NP theorem.",
+  "archive": {
+    "library_file_id": "libfile_22e3683dc3d48191a7796b75dc6cfd39",
+    "sha256": "0b3ae65c95298a0d0b6613c45ad56b15bf14b4b74cfb7c3fb7fc639b9796b7de"
+  }
+}
