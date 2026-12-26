@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-26",
+  "baseline": "1dae5af9ed4d8eb4de0c8aa9a3a2be72c419369e",
+  "scope": "Exact definition slice, not the full historical import graph. Original compilerValue, UniformCompilerValueComputable, CompilerSemantics and UniformExactCompilerSemantics definitions retained; isolated proof, not P vs NP refutation.",
+  "source": {
+    "commit": "a34953a03e45602746e06a03298cda391aa47e7d",
+    "blob": "ddd0440f98ceb7fda8b914d6c83abce6527b5179",
+    "path": "registro/replay/ExactCompilerDefinitionReplay.lean",
+    "sha256": "b0c9a8cd854ed8d7ce73d168471ef398b8897e5f51d225761fc1f9db107dba5e"
+  },
+  "repaired_barrier": {
+    "commit_sha": "bd1636275020e0215300266426930f4a02c63b62",
+    "content_sha": "8581b15dc6ba2c5ea611c33759a0546fa212054b"
+  },
+  "lean": "4.19.0 (6caaee842e94)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "sources": [
+    {
+      "module": "P02EffectiveCompilerConstruction",
+      "blob": "8d319461ec0892d623debcc5e1efb2258fc5e1d1"
+    },
+    {
+      "module": "P02ExactCompilerSemantics",
+      "blob": "f6ef3b87f4215a626f5188580e702c7b8aad3adc"
+    },
+    {
+      "module": "P02KleeneBridge",
+      "blob": "b6c8d3a2698b073e0566b9631ecc85d560c5946e"
+    },
+    {
+      "module": "P02CookLevinFromBoundedExec",
+      "blob": "91d95db02504c88616f4fa219725f75f6787a0c7"
+    },
+    {
+      "module": "P02CompilerHaltingCounterexample",
+      "blob": "77b2429dcf617f22ae3fa3b72bc7cf324488a721"
+    },
+    {
+      "module": "P02SelfInputHaltingBarrier",
+      "blob": "b6fa7d3bb87e7f18f622a7fed35bb4a42c07025c"
+    },
+    {
+      "module": "P02BoundedComputationEncoding",
+      "blob": "f2acd3d4a036312886311d1547ad08639a9e07a7"
+    },
+    {
+      "module": "P02CodeSemanticInput",
+      "blob": "02fd2c7353d363f800d8183c763baaa75f2e173c"
+    },
+    {
+      "module": "P02BitStringNatCoding",
+      "blob": "1ed0e1bbcd3304cfddf3bb734e2447148b6e13e4"
+    }
+  ],
+  "rows": [
+    {
+      "row": 665,
+      "term": "MCore.Real.P02CompilerHaltingCounterexample.uniformCompilerValueComputable_false",
+      "definition_blob": "8d319461ec0892d623debcc5e1efb2258fc5e1d1"
+    },
+    {
+      "row": 676,
+      "term": "MCore.Real.P02CompilerHaltingCounterexample.uniformCompilerValueComputable_false",
+      "consumer_blob": "8ef8a4c45d403a43745609653337f6380ff1bf4b"
+    },
+    {
+      "row": 1438,
+      "term": "MCore.Real.P02EffectiveCompilerConstruction.uniformExactCompilerSemantics_refuted",
+      "definition_blob": "f6ef3b87f4215a626f5188580e702c7b8aad3adc"
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "proof": "The markHalting operator yields [true] precisely when a partial recursive code halts at zero, otherwise []. The actual rejection-circuit bitstrings for these two inputs have lengths 209 and 374. Injectivity of encodeBitsNat separates outputs without computing giant integers. If compilerValue were computable it would decide halting; contradiction. Exact semantic compiler entails computability at coordinate 0 and is therefore also refuted.",
+  "verification": {
+    "exit_code": 0,
+    "olean_sha256": "1207222c33fd91e13aea5c957391ec7bb30568545e6b11b8fc70fe31ba0f6641",
+    "log_sha256": "7e4beab6c230ecc039a5a9d360efabe82192f86356fadb577d28912f9390cb53",
+    "artifact_sha256": "f2281fac573465569b35d10ec15a36cb53e3113965b879fc3e77076929edb61f",
+    "manifest_sha256": "d7a4c62aab53082e0b63153b48ca3a1968dbb67ca852996710c1253d28136177"
+  }
+}
