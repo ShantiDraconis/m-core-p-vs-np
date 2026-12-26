@@ -1,0 +1,317 @@
+{
+  "row": 1721,
+  "status": "KERNEL_OK_LOCAL_CONSUMER_EXACT",
+  "type": "MCore.Real.OpenMathCore.PolynomialResourceLaw",
+  "proof": "MCore.Real.P01ResourceLawProducer.row1721_exact",
+  "consumer": "MCore.Real.OpenMathCore.resourceLaw_time_poly",
+  "consumer_application": "MCore.Real.P01ResourceLawProducer.row1721_consumer",
+  "source_repo": "ShantiDraconis/atk-p-vs-np-public",
+  "source_commit": "e33a88646203104a92ae3ef232ac26e63d71dc59",
+  "source_path": "branches/m-core-p-vs-np/atk_next-pnp-finite-clock-explicit-coding-20260928/lean/MCore/Real/OpenMathCore/Asymptotic.lean",
+  "source_blob": "dbbb545a93042b9c0953744507cadd1e8f0b41eb",
+  "base_commit": "ed97e40c297fdb8aa15d961f31efee930e480514",
+  "lean": "4.19.0 / 6caaee842e94",
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "prohibited_axioms": 0,
+  "proof_scope": "Original historical full Asymptotic consumer compiled; only Mathlib umbrella narrowed to Monotone.Defs and Nat.Basic; target structure and theorem bodies unchanged. Actual fixed cubic P01 raw verifier time 8192(n+1)^3; new generic physical NTM tape bound after t steps \u2264 initial cells + t. For equal-length prepared source/witness, space bound 2(n+1)+8192(n+1)^3. Both resource consumers kernel checked. This is a material resource instance, not arbitrary space claim or lower bound.",
+  "partial_702": {
+    "status": "PARTIAL_NOT_COUNTED",
+    "historical_search": "Main P02CookLevinComputationAtom blob d9a6145b9e8c20ad856e9f853b833d136093dd21 explicitly defines physical reduction leaf, no producer. PNPNTMTableauClosure blob 5b745fe77cc4d645d33dac580826c76c341cc928 certifies semantic/size only. No universal physical emitter found in checked main sources.",
+    "normalized_semantic": "MCore.Real.P02CookLevinPolynomialClock.monomialSemantic",
+    "normalized_size": "MCore.Real.P02CookLevinPolynomialClock.monomialSize",
+    "physical_primitive": "MCore.Real.P02PhysicalUnaryOutput.unaryEmitter",
+    "physical_run": "MCore.Real.P02PhysicalUnaryOutput.emitter_run",
+    "special_case_computation": "MCore.Real.P02PhysicalUnaryOutput.unaryComputation",
+    "special_case_material": "MCore.Real.P02PhysicalUnaryOutput.unaryMaterial",
+    "scope": "Explicit monomial clock avoids arbitrary noncomputable declared timeBound while preserving acceptance. Actual five-state tape machine emits canonical encoding of input variable x.length, no extra alphabet, exactly 2n+4 steps. A genuine complete instance of original CookLevinMaterial for any already always-true language realization, not a universal compiler. Remaining general tableau emitter needs nested loops, exact counters and output construction. No 702 status promotion."
+  },
+  "artifacts": [
+    {
+      "path": "lean/MCore/Real/OpenMathCore/Asymptotic.lean",
+      "source": {
+        "sha256": "c9a440ae65268377423f33fbf644f128f6b6fdf1a87b27461ea8e401040a6ecc",
+        "git_blob": "26ce3381b8944b26b2c193c9b9fb9a6a15f85010",
+        "bytes": 1099
+      },
+      "olean": {
+        "sha256": "f9b5ad07d7278ab76b66d435d69265235f6c5ef479a013dd85695801ac22020a",
+        "git_blob": "efa9bb7bee2d83bd7bc25b5405c1d7884dc9999a",
+        "bytes": 96048
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original": {
+        "sha256": "fd98efe76bc7385fdc6827f35235bb7593cd373cfbada92b1c6d3ae35e48eab7",
+        "git_blob": "dbbb545a93042b9c0953744507cadd1e8f0b41eb",
+        "bytes": 1049
+      }
+    },
+    {
+      "path": "lean/MCore/Real/P01PhysicalTapeSpace.lean",
+      "source": {
+        "sha256": "4451c757a24a2a339cbf1178c89268f1c9954e1da31082cf5738686774f18972",
+        "git_blob": "d13a631c13d81101270acca196827ef300cd86f4",
+        "bytes": 4073
+      },
+      "olean": {
+        "sha256": "e41448f8ffe72840b936949e1227877ed038d02e4643fd028a5fca5bd9c1a674",
+        "git_blob": "a29c0182e5f1e232b42e8da7a3b645c4a91f31bd",
+        "bytes": 259312
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/P01PolynomialBudgetAlgebra.lean",
+      "source": {
+        "sha256": "210bde0d53502fb99df9dca16347e3cf65a13c6afe8504cc26ed0c55e1bad7c1",
+        "git_blob": "8b6cb26fe3a599729ed12b2dc51cb5c77d18010b",
+        "bytes": 1470
+      },
+      "olean": {
+        "sha256": "a2e333e910ccdcb7b8436806f1a68a3e413c671ed6b64449c61cccfde90a61a3",
+        "git_blob": "cd69ac3407a2e44c9380dd057fa8df883a8060f4",
+        "bytes": 37960
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original": {
+        "sha256": "210bde0d53502fb99df9dca16347e3cf65a13c6afe8504cc26ed0c55e1bad7c1",
+        "git_blob": "8b6cb26fe3a599729ed12b2dc51cb5c77d18010b",
+        "bytes": 1470
+      }
+    },
+    {
+      "path": "lean/MCore/Real/P01ResourceLawProducer.lean",
+      "source": {
+        "sha256": "485431c57a518126c4aa813761d933a7003e7fe5896cf5674deea70423dfc01b",
+        "git_blob": "70e402031fd621d290a2b2b24fa26787f45e1208",
+        "bytes": 1015
+      },
+      "olean": {
+        "sha256": "df3bd276b253d9e6be84fffda5c4e1e01a025066098a2b5169940db94a46817b",
+        "git_blob": "7882dd4f8e859017fa5582731d7dc4f1299d3781",
+        "bytes": 41120
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/P02CanonicalNormalization.lean",
+      "source": {
+        "sha256": "b8d4e79963dab8320c6ffb268e56903fc48fe0bea357a0705c1c0d43b81fe265",
+        "git_blob": "36b649e0d7666a416c8312c4a644314dd4537c3e",
+        "bytes": 4058
+      },
+      "olean": {
+        "sha256": "e1b6a4a283d824828b80b8aef5348ff0172bb800042e1a513261a0f262644c19",
+        "git_blob": "df04f6899eec485ecb743918882cddb8b1469409",
+        "bytes": 72192
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original": {
+        "sha256": "b8d4e79963dab8320c6ffb268e56903fc48fe0bea357a0705c1c0d43b81fe265",
+        "git_blob": "36b649e0d7666a416c8312c4a644314dd4537c3e",
+        "bytes": 4058
+      }
+    },
+    {
+      "path": "lean/MCore/Real/P02ClockedDiagonalCompiler.lean",
+      "source": {
+        "sha256": "232a6f479d932397d08c92f92d7708a8947c27fcd6070d0a7fc1e05df18b8721",
+        "git_blob": "8e2da8639d5affd7c1f11eac3c1bae66f2740624",
+        "bytes": 3739
+      },
+      "olean": {
+        "sha256": "1ac60a7dfd7095a5093381ffd1aab85a74e60be761e1a27f0db9a13edc58445d",
+        "git_blob": "6a237e0251feaefb2cbced1d72d5829d901c4784",
+        "bytes": 96480
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original": {
+        "sha256": "232a6f479d932397d08c92f92d7708a8947c27fcd6070d0a7fc1e05df18b8721",
+        "git_blob": "8e2da8639d5affd7c1f11eac3c1bae66f2740624",
+        "bytes": 3739
+      }
+    },
+    {
+      "path": "lean/MCore/Real/P02CookLevinPolynomialClock.lean",
+      "source": {
+        "sha256": "d9afae649208cfa16668d6c3a6a778f75a15691525f721f1753dc02c652d87fb",
+        "git_blob": "6178235b294dde15949d6266eee9f899b273589d",
+        "bytes": 2877
+      },
+      "olean": {
+        "sha256": "5201a3f082b332cc17f1f977d83864078778a416a7c0c6c0a18e5e44d960faf9",
+        "git_blob": "fe678290d43bdeb559ba8e303398503bc76b11ed",
+        "bytes": 134800
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/P02DiagonalFrontier.lean",
+      "source": {
+        "sha256": "c24b0b629057d3fda224f8d89ca0800778e60225be7d388e53f776de0042e04c",
+        "git_blob": "aea04dd34ae18901b19c449d4173b08c4e0156e6",
+        "bytes": 3466
+      },
+      "olean": {
+        "sha256": "29b2a51af2c12a36677328af2f24f3017ae404ecb054f02e230e0ccaf2dc4552",
+        "git_blob": "99188e292613babcb28661a9c2482a40c29907e0",
+        "bytes": 83032
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original": {
+        "sha256": "c24b0b629057d3fda224f8d89ca0800778e60225be7d388e53f776de0042e04c",
+        "git_blob": "aea04dd34ae18901b19c449d4173b08c4e0156e6",
+        "bytes": 3466
+      }
+    },
+    {
+      "path": "lean/MCore/Real/P02G21G22Attack.lean",
+      "source": {
+        "sha256": "64a90f8b42e2d9679c5f721c7b6d472bd89456f84a4b0c219457ef109d7767a7",
+        "git_blob": "ffd00b23cbbf4cb09f1f8c2ded111c32dbf62571",
+        "bytes": 3070
+      },
+      "olean": {
+        "sha256": "76073a97ecdda7fc5dc4d20c00078c5adc0e0a59b854ee5095d0e105f5ba3115",
+        "git_blob": "4d0db59bbab84b0c010fb37bd569be8127c96b23",
+        "bytes": 33104
+      },
+      "base_blob": "ffd00b23cbbf4cb09f1f8c2ded111c32dbf62571",
+      "action": "UNCHANGED",
+      "original": {
+        "sha256": "64a90f8b42e2d9679c5f721c7b6d472bd89456f84a4b0c219457ef109d7767a7",
+        "git_blob": "ffd00b23cbbf4cb09f1f8c2ded111c32dbf62571",
+        "bytes": 3070
+      }
+    },
+    {
+      "path": "lean/MCore/Real/P02LiteralFixedPointCountermodel.lean",
+      "source": {
+        "sha256": "ffb1406b2ce350e3d79245ef80777ba2d401cdd44cfdc0d182c8abaaa9450779",
+        "git_blob": "7c73c72c7d43edd149b5ee22a3a1c01e60b19d49",
+        "bytes": 3692
+      },
+      "olean": {
+        "sha256": "89641c674effa7cfe630e54daadabfca93d46e31d9784d5fb58949c581759290",
+        "git_blob": "20ae144678868aab611ea931d623c81a22a784cc",
+        "bytes": 203312
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original": {
+        "sha256": "ffb1406b2ce350e3d79245ef80777ba2d401cdd44cfdc0d182c8abaaa9450779",
+        "git_blob": "7c73c72c7d43edd149b5ee22a3a1c01e60b19d49",
+        "bytes": 3692
+      }
+    },
+    {
+      "path": "lean/MCore/Real/P02LiteralFixedPointFirewall.lean",
+      "source": {
+        "sha256": "821fa6474cf6652f0876a12788b1ee78bb9bea9cde364c703e85a294e08fd727",
+        "git_blob": "5421c2cb6c157ee5cd163707b89c1b7541906642",
+        "bytes": 2848
+      },
+      "olean": {
+        "sha256": "1c335ee04463148272a0a3f519b910359e0d3fcaed93ee1d166e2d9eb89757a1",
+        "git_blob": "b812e4564ac69934ced2b505e1cd078885dae8d2",
+        "bytes": 60176
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original": {
+        "sha256": "821fa6474cf6652f0876a12788b1ee78bb9bea9cde364c703e85a294e08fd727",
+        "git_blob": "5421c2cb6c157ee5cd163707b89c1b7541906642",
+        "bytes": 2848
+      }
+    },
+    {
+      "path": "lean/MCore/Real/P02PhysicalUnaryOutput.lean",
+      "source": {
+        "sha256": "ce8cad06c6f830f8de655db06454c984350b53ea30d60bb02d15bdd03d9625b9",
+        "git_blob": "67d2d43766870c131c260f11607562ba1bfcd7c6",
+        "bytes": 5442
+      },
+      "olean": {
+        "sha256": "648bf865cf0d677ac1c8b6dc57136b70b357b1a282b8fdd0cd4c4c7f9fdddf45",
+        "git_blob": "086c94efcea9596b3febc47ef7ab58abc09ab8de",
+        "bytes": 329192
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/P02SemanticSelfEmbedding.lean",
+      "source": {
+        "sha256": "db5f205d387640b6e5f59c9fe0ae6635b729f0c3a7eff95b4462630fb530bfdd",
+        "git_blob": "d7a1990e7009bda0e3f144cca1a770d05bf5856c",
+        "bytes": 3755
+      },
+      "olean": {
+        "sha256": "b60f8ba14b86d644a01b5f3a6e4a152368c164fdff0af6370471bb3e7d46ecec",
+        "git_blob": "4222a3c2540501eb2563f254ce1061447d5169bf",
+        "bytes": 64976
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original": {
+        "sha256": "db5f205d387640b6e5f59c9fe0ae6635b729f0c3a7eff95b4462630fb530bfdd",
+        "git_blob": "d7a1990e7009bda0e3f144cca1a770d05bf5856c",
+        "bytes": 3755
+      }
+    },
+    {
+      "path": "lean/MCore/Real/P02TerminalFrontier.lean",
+      "source": {
+        "sha256": "0378ba007d2f7651fbcce19cef127353cb623bae737b843e0c5fea4b350a9c8f",
+        "git_blob": "40de5d63d026769132aecf2f9c81e7064b0c7d6e",
+        "bytes": 1771
+      },
+      "olean": {
+        "sha256": "31386e31a2d10f67131f2f1f00a2649a11ce4765f35a21456305e2f9c19c2c82",
+        "git_blob": "74fc9933568ac07939ca919356746c4d6ba65c46",
+        "bytes": 35440
+      },
+      "base_blob": "40de5d63d026769132aecf2f9c81e7064b0c7d6e",
+      "action": "UNCHANGED",
+      "original": {
+        "sha256": "0378ba007d2f7651fbcce19cef127353cb623bae737b843e0c5fea4b350a9c8f",
+        "git_blob": "40de5d63d026769132aecf2f9c81e7064b0c7d6e",
+        "bytes": 1771
+      }
+    },
+    {
+      "path": "lean/MCore/Real/P02UniversalFailureAlgebra.lean",
+      "source": {
+        "sha256": "7919a2efeb6b377b006423189b1b1fe061dbbf0b5069fc41b90fcabac8265283",
+        "git_blob": "0ba0eedca4a5f43388855d41d069857275fff588",
+        "bytes": 6809
+      },
+      "olean": {
+        "sha256": "1e04f7e1b3809b3878505f38eb7bb757eb19fa09dac10ea016da23626803b118",
+        "git_blob": "65a72235b27ca7bd897aaf5fe2de34f434a574cd",
+        "bytes": 66296
+      },
+      "base_blob": null,
+      "action": "ADD",
+      "original": {
+        "sha256": "7919a2efeb6b377b006423189b1b1fe061dbbf0b5069fc41b90fcabac8265283",
+        "git_blob": "0ba0eedca4a5f43388855d41d069857275fff588",
+        "bytes": 6809
+      }
+    }
+  ],
+  "archive": {
+    "library_file_id": "libfile_d607d6cb535c81919d2fe79318d5fe0c",
+    "sha256": "c298b3ce8131031f7507e2344c0d18a37f6a98a98be342e79b145c11488fbad5"
+  }
+}
