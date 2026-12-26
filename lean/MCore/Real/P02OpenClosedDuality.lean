@@ -16,7 +16,7 @@ theorem open_eq_neg_closed :
     OpenMath ↔ ¬ ClosedMath := by
   unfold ClosedMath
   classical
-  exact not_not
+  exact not_not.symm
 
 /-- "closed math = - open math" is definitionally the chosen dual. -/
 theorem closed_eq_neg_open :
