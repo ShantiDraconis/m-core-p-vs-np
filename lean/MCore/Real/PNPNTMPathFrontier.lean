@@ -1,5 +1,6 @@
 
-import MCore.Real.PNPNTMTableauFrontier
+import MCore.Real.CanonicalCircuitBits
+import MCore.Real.CNFStructure
 
 namespace MCore
 namespace Real
@@ -88,7 +89,7 @@ theorem runBranches_halted_singleton
     (h : NTMHalted M c) :
     M.machine.runBranches fuel [c] = [c] := by
   have hhalt :
-      M.machine.accepting c.state || M.machine.rejecting c.state = true := by
+      (M.machine.accepting c.state || M.machine.rejecting c.state) = true := by
     rcases h with ha | hr
     · simp [ha]
     · simp [hr]
@@ -96,7 +97,7 @@ theorem runBranches_halted_singleton
   | zero =>
       rfl
   | succ fuel ih =>
-      simp [NTM.runBranches, hhalt, ih]
+      cases ha : M.machine.accepting c.state <;> cases hr : M.machine.rejecting c.state <;> simp_all [NTM.runBranches]
 
 theorem mem_runBranches_flatMap
     {State Symbol : Type}
@@ -109,7 +110,9 @@ theorem mem_runBranches_flatMap
       ∃ x ∈ xs, z ∈ M.runBranches fuel (f x) := by
   induction xs with
   | nil =>
-      simp [NTM.runBranches]
+      induction fuel with
+      | zero => simp [NTM.runBranches]
+      | succ fuel ih => simpa [NTM.runBranches] using ih
   | cons x xs ih =>
       simp only [List.flatMap_cons]
       rw [mem_runBranches_append M fuel (f x) (xs.flatMap f) z]
@@ -157,11 +160,11 @@ theorem runBranches_singleton_succ_halted
     M.machine.runBranches (fuel + 1) [c] =
       M.machine.runBranches fuel [c] := by
   have hhalt :
-      M.machine.accepting c.state || M.machine.rejecting c.state = true := by
+      (M.machine.accepting c.state || M.machine.rejecting c.state) = true := by
     rcases h with ha | hr
     · simp [ha]
     · simp [hr]
-  simp [NTM.runBranches, hhalt]
+  cases ha : M.machine.accepting c.state <;> cases hr : M.machine.rejecting c.state <;> simp_all [NTM.runBranches]
 
 theorem runBranches_singleton_succ_active
     (M : PolyNTMCandidate)
@@ -171,15 +174,15 @@ theorem runBranches_singleton_succ_active
     M.machine.runBranches (fuel + 1) [c] =
       M.machine.runBranches fuel (M.machine.successors c) := by
   have hnot :
-      M.machine.accepting c.state || M.machine.rejecting c.state = false := by
+      (M.machine.accepting c.state || M.machine.rejecting c.state) = false := by
     apply Bool.eq_false_iff.mpr
     intro htrue
     have hor :
         M.machine.accepting c.state = true \/
           M.machine.rejecting c.state = true := by
-      exact Bool.or_eq_true.mp htrue
+      cases ha : M.machine.accepting c.state <;> cases hr : M.machine.rejecting c.state <;> simp_all
     exact h hor
-  simp [NTM.runBranches, hnot]
+  cases ha : M.machine.accepting c.state <;> cases hr : M.machine.rejecting c.state <;> simp_all [NTM.runBranches]
 
 def RunBranchesPathEquivalence : Prop :=
   ∀ (M : PolyNTMCandidate) (fuel : Nat) (c z : NTMConfig M),
@@ -201,8 +204,9 @@ theorem mem_runBranches_list_iff_exists_singleton
     | nil => rfl
     | cons x xs ih =>
         simp [ih]
-  rw [← hflat]
-  exact mem_runBranches_flatMap M fuel xs (fun x => [x]) z
+  have h := mem_runBranches_flatMap M fuel xs (fun x => [x]) z
+  rw [hflat] at h
+  exact h
 
 theorem runBranches_iff_runPath
     (M : PolyNTMCandidate)
@@ -321,7 +325,8 @@ theorem runPath_to_finPath
           refine Fin.cases ?_ (fun j => ?_) i
           · left
             refine ⟨hhalt, ?_⟩
-            simp [path', prependFinPath, hpath.1]
+            change path 0 = c
+            exact hpath.1
           · simpa [path', prependFinPath] using hpath.2 j
       · simpa [path', prependFinPath] using hlast
   | @active fuel c c1 z hactive hstep tail ih =>
@@ -335,7 +340,9 @@ theorem runPath_to_finPath
           refine Fin.cases ?_ (fun j => ?_) i
           · right
             refine ⟨hactive, ?_⟩
-            simpa [path', prependFinPath, hpath.1] using hstep
+            change path 0 ∈ M.machine.successors c
+            rw [hpath.1]
+            exact hstep
           · simpa [path', prependFinPath] using hpath.2 j
       · simpa [path', prependFinPath] using hlast
 
@@ -367,7 +374,7 @@ theorem finPath_to_runPath
     (path : Fin (t + 1) -> NTMConfig M)
     (h : NTMTableauPath M t c path) :
     NTMRunPath M t c (path (Fin.last t)) := by
-  induction t generalizing c path with
+  induction t generalizing c with
   | zero =>
       have h0 : path 0 = c := h.1
       simpa [h0] using NTMRunPath.zero c
@@ -388,7 +395,7 @@ theorem finPath_to_runPath
         simpa [c1, h.1] using hs
       rcases hfirst with hhalt | hactive
       · rcases hhalt with ⟨hcHalt, hc1⟩
-        subst c1
+        rw [hc1] at hrun
         have hout :
             NTMRunPath M (fuel + 1) c
               (tail (Fin.last fuel)) :=
