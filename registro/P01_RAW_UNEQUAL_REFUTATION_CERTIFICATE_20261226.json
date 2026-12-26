@@ -1,0 +1,776 @@
+{
+  "lean": "4.19.0",
+  "base_repository": "ShantiDraconis/m-core-p-vs-np",
+  "base_commit": "e98cd5a27a2f63103c0a075dddeecf3e980702e1",
+  "status": "KERNEL_OK_LOCAL_CONSUMER_EXACT_REFUTATION",
+  "row": 2158,
+  "source_commit": "6106cbb6a1724512eeb808edeffa8a455e43fced",
+  "source_blob": "e4a72fc2466405f518c2445e5a3352fd0fa5f0ea",
+  "target": "MCore.Real.P01RawGlobalMinCut.P01RawMechanicalMinCut",
+  "proof": "MCore.Real.P01RawUnequalWitnessRefutation.row2158_refuted",
+  "type": "\u00ac MCore.Real.P01RawGlobalMinCut.P01RawMechanicalMinCut",
+  "consumer": "MCore.Real.P01RawGlobalMinCut.raw_mincut_closes_p01",
+  "scope": "Original all-witness-length proposition refuted by empty witness and malformed source 1000000. Exact physical reachability at 100 steps proved by kernel reduction, then infinite blank-left loop via symbolic induction for arbitrary n. Original structure/alias unchanged; full consumer compiled after fixing missing open, constructor proof and False.elim. No effect on equal-length P01 closure; no P\u2260NP.",
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "prohibited_axioms": 0,
+  "artifacts": [
+    {
+      "path": "lean/MCore/Real/P01RawGlobalMinCut.lean",
+      "source": {
+        "sha256": "21ad9df9ad2b2b0c4a1476374b2c76149dc1295bf98b2282cfc080613a8a3d0b",
+        "git_blob": "73ba089f506fd69f620b225fbde298c164052bfd",
+        "bytes": 4226
+      },
+      "olean": {
+        "sha256": "b511cb36384b05bb295f8fbe7775dd4c2a4070441c7b3f5bd1743603554043da",
+        "git_blob": "4fbb36b461441cdb8f5be9504d137b42726b0281",
+        "bytes": 86072
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawUnequalWitnessRefutation.lean",
+      "source": {
+        "sha256": "45720a3a5a8cf07e168761c2529e42506e2aa3893a6762c8859704e68101225b",
+        "git_blob": "593de05f0e0900ecd5bb0be8447d75520079401b",
+        "bytes": 3061
+      },
+      "olean": {
+        "sha256": "8089590bb88eb53f4932e284d85c96623f61b1abb13246cff97bf5d723a291c9",
+        "git_blob": "bf9410b2544d54fcbd9cb4d8a47292f5f9acb317",
+        "bytes": 1191536
+      },
+      "base_blob": null,
+      "action": "ADD"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawCubicRelabelTransfer.lean",
+      "source": {
+        "sha256": "7c74b0cec18de1bc1c7ff19afbf815e6eda9eafcd3441f41c47b923744ffc426",
+        "git_blob": "e2968eec7a619647810d9fe82abf640aaa89bfed",
+        "bytes": 1964
+      },
+      "olean": {
+        "sha256": "bff9539452c787896d2205c44d823fba61548847e4669e131b46a0948ce641f7",
+        "git_blob": "ebea40d4816889bf2e3c196d9e6f92912853094c",
+        "bytes": 31640
+      },
+      "base_blob": null,
+      "action": "ADD"
+    }
+  ],
+  "definition_identity": {
+    "matched": 99,
+    "total": 99,
+    "files": [
+      {
+        "path": "lean/MCore/Boundary.lean",
+        "archive": "81c103d10e50cde61d167d54155dc3acad5c3790",
+        "historical": "81c103d10e50cde61d167d54155dc3acad5c3790",
+        "base": "81c103d10e50cde61d167d54155dc3acad5c3790",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/C10/RestrictionProgress.lean",
+        "archive": "733213f20a7b72a8a188e2c86364df9f6affe20d",
+        "historical": "733213f20a7b72a8a188e2c86364df9f6affe20d",
+        "base": "733213f20a7b72a8a188e2c86364df9f6affe20d",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/C11/BranchingCost.lean",
+        "archive": "1a8b6946363359f52b3a5e919a6d0995d1e82c51",
+        "historical": "1a8b6946363359f52b3a5e919a6d0995d1e82c51",
+        "base": "1a8b6946363359f52b3a5e919a6d0995d1e82c51",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/C12/Families.lean",
+        "archive": "a6721c6b908fb732fa40c3d13bf2ab61146f62d4",
+        "historical": "a6721c6b908fb732fa40c3d13bf2ab61146f62d4",
+        "base": "a6721c6b908fb732fa40c3d13bf2ab61146f62d4",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/C9/Good.lean",
+        "archive": "333925d8dd873114dbdba8f1f20289a12932aa9c",
+        "historical": "333925d8dd873114dbdba8f1f20289a12932aa9c",
+        "base": "333925d8dd873114dbdba8f1f20289a12932aa9c",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/C9/Mu.lean",
+        "archive": "c3bf0695fef67fb58e93867eb5cb89cf649ccd6d",
+        "historical": "c3bf0695fef67fb58e93867eb5cb89cf649ccd6d",
+        "base": "c3bf0695fef67fb58e93867eb5cb89cf649ccd6d",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/C9/Reuse.lean",
+        "archive": "e9267529ea913a17a37ce4c2049b385daf6c987b",
+        "historical": "e9267529ea913a17a37ce4c2049b385daf6c987b",
+        "base": "e9267529ea913a17a37ce4c2049b385daf6c987b",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/C9/Step.lean",
+        "archive": "da4b443cfd833a4c7972184b75c44c3fe53bf97d",
+        "historical": "da4b443cfd833a4c7972184b75c44c3fe53bf97d",
+        "base": "da4b443cfd833a4c7972184b75c44c3fe53bf97d",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/C9/Vars.lean",
+        "archive": "0211585c8b379dbd26215a40cf4c454a13aea580",
+        "historical": "0211585c8b379dbd26215a40cf4c454a13aea580",
+        "base": "0211585c8b379dbd26215a40cf4c454a13aea580",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/CircuitC2.lean",
+        "archive": "020f076895c67a6dda1c43e48d61502d9b5fcdec",
+        "historical": "020f076895c67a6dda1c43e48d61502d9b5fcdec",
+        "base": "020f076895c67a6dda1c43e48d61502d9b5fcdec",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/CircuitC3.lean",
+        "archive": "6bd3f0603261a165e6b0a1d1a333cb4e20be2672",
+        "historical": "6bd3f0603261a165e6b0a1d1a333cb4e20be2672",
+        "base": "6bd3f0603261a165e6b0a1d1a333cb4e20be2672",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/CircuitC4.lean",
+        "archive": "072a0a98322995d13c81733019e4b932ace7495f",
+        "historical": "072a0a98322995d13c81733019e4b932ace7495f",
+        "base": "072a0a98322995d13c81733019e4b932ace7495f",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/CircuitC5.lean",
+        "archive": "71d1269574bebe91423b59c22b282b3334dbfb8f",
+        "historical": "71d1269574bebe91423b59c22b282b3334dbfb8f",
+        "base": "71d1269574bebe91423b59c22b282b3334dbfb8f",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/CircuitC6.lean",
+        "archive": "cb4ad10d3fa88cb768fdef15fcbd144856e05da5",
+        "historical": "cb4ad10d3fa88cb768fdef15fcbd144856e05da5",
+        "base": "cb4ad10d3fa88cb768fdef15fcbd144856e05da5",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/CircuitC7.lean",
+        "archive": "296c0e06955e342626af86b55e0ee1e13c3ffe7c",
+        "historical": "296c0e06955e342626af86b55e0ee1e13c3ffe7c",
+        "base": "296c0e06955e342626af86b55e0ee1e13c3ffe7c",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/CircuitC8.lean",
+        "archive": "5821544dcb31e44c0a868c7999273591b39ec794",
+        "historical": "5821544dcb31e44c0a868c7999273591b39ec794",
+        "base": "5821544dcb31e44c0a868c7999273591b39ec794",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/CircuitK1.lean",
+        "archive": "e2f05e6f6eb0ee404da29a14ce59ea4ebe1a6af4",
+        "historical": "e2f05e6f6eb0ee404da29a14ce59ea4ebe1a6af4",
+        "base": "e2f05e6f6eb0ee404da29a14ce59ea4ebe1a6af4",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/K0.lean",
+        "archive": "372d87d51023b49d9c8b3fd4b45fb6295643f7ba",
+        "historical": "372d87d51023b49d9c8b3fd4b45fb6295643f7ba",
+        "base": "372d87d51023b49d9c8b3fd4b45fb6295643f7ba",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/K1.lean",
+        "archive": "5988caba47954281b4e9e796bee6b55126653e8c",
+        "historical": "5988caba47954281b4e9e796bee6b55126653e8c",
+        "base": "5988caba47954281b4e9e796bee6b55126653e8c",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/K10.lean",
+        "archive": "774363116907b7087a87a3661eb7cabb13f153d5",
+        "historical": "774363116907b7087a87a3661eb7cabb13f153d5",
+        "base": "774363116907b7087a87a3661eb7cabb13f153d5",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/K2.lean",
+        "archive": "1e5562570dbe34ee22175b85a649238133cc194d",
+        "historical": "1e5562570dbe34ee22175b85a649238133cc194d",
+        "base": "1e5562570dbe34ee22175b85a649238133cc194d",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/K3.lean",
+        "archive": "74bb65fe99a4abe3d1fb816e13a5f35231efd639",
+        "historical": "74bb65fe99a4abe3d1fb816e13a5f35231efd639",
+        "base": "74bb65fe99a4abe3d1fb816e13a5f35231efd639",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/K4.lean",
+        "archive": "659695de1a7fe4fb16be61bb763d4df58261d453",
+        "historical": "659695de1a7fe4fb16be61bb763d4df58261d453",
+        "base": "659695de1a7fe4fb16be61bb763d4df58261d453",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/K5.lean",
+        "archive": "7ba8d242e6af4b0c7422af6c72173c67b065b317",
+        "historical": "7ba8d242e6af4b0c7422af6c72173c67b065b317",
+        "base": "7ba8d242e6af4b0c7422af6c72173c67b065b317",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/K6.lean",
+        "archive": "512391b96e7aee294a76e139bb130d5cce693cd7",
+        "historical": "512391b96e7aee294a76e139bb130d5cce693cd7",
+        "base": "512391b96e7aee294a76e139bb130d5cce693cd7",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/K7.lean",
+        "archive": "c22304d49c515a23dcb665771351b47397065722",
+        "historical": "c22304d49c515a23dcb665771351b47397065722",
+        "base": "c22304d49c515a23dcb665771351b47397065722",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/K8.lean",
+        "archive": "22155018e0f447fc4ac167b3a41bbff428ad2f8c",
+        "historical": "22155018e0f447fc4ac167b3a41bbff428ad2f8c",
+        "base": "22155018e0f447fc4ac167b3a41bbff428ad2f8c",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/K9.lean",
+        "archive": "1dcac221b48cce833c14f5e68a29131f22517572",
+        "historical": "1dcac221b48cce833c14f5e68a29131f22517572",
+        "base": "1dcac221b48cce833c14f5e68a29131f22517572",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/PrizeK0.lean",
+        "archive": "981d0212d839bac712ac132134d937c89f355179",
+        "historical": "981d0212d839bac712ac132134d937c89f355179",
+        "base": "981d0212d839bac712ac132134d937c89f355179",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/CNFStructure.lean",
+        "archive": "83bfd6b26efc506c97f9f2328e0f7996fb44e434",
+        "historical": "83bfd6b26efc506c97f9f2328e0f7996fb44e434",
+        "base": "83bfd6b26efc506c97f9f2328e0f7996fb44e434",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/CanonicalCircuitBits.lean",
+        "archive": "95db8597b479638fc0c035e951054d3043782272",
+        "historical": "95db8597b479638fc0c035e951054d3043782272",
+        "base": "95db8597b479638fc0c035e951054d3043782272",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/CanonicalFinalProof.lean",
+        "archive": "247f0e5cef8314c3a3cf3fd6bab87f48eb867c43",
+        "historical": "247f0e5cef8314c3a3cf3fd6bab87f48eb867c43",
+        "base": "247f0e5cef8314c3a3cf3fd6bab87f48eb867c43",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/CanonicalSATBoundary.lean",
+        "archive": "10df41e32aaa8b08f650b8d76b8a85db0ef7afc4",
+        "historical": "10df41e32aaa8b08f650b8d76b8a85db0ef7afc4",
+        "base": "10df41e32aaa8b08f650b8d76b8a85db0ef7afc4",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/CanonicalSATFrameAttack.lean",
+        "archive": "ec413cf6554179a25eb3b3d5d4d99b1c4fd13842",
+        "historical": "ec413cf6554179a25eb3b3d5d4d99b1c4fd13842",
+        "base": "ec413cf6554179a25eb3b3d5d4d99b1c4fd13842",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/CanonicalSATFrameMachineV2.lean",
+        "archive": "829e02aef78a7f49b7b09c4a66c95b513bd60c06",
+        "historical": "829e02aef78a7f49b7b09c4a66c95b513bd60c06",
+        "base": "829e02aef78a7f49b7b09c4a66c95b513bd60c06",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/CanonicalSATNTMAttack.lean",
+        "archive": "aafdb20728f951879a4b8286b7e2557264bd8575",
+        "historical": "aafdb20728f951879a4b8286b7e2557264bd8575",
+        "base": "aafdb20728f951879a4b8286b7e2557264bd8575",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/CanonicalSATNatParserAttack.lean",
+        "archive": "04bd08e97f24e76cab6403b7bc8753c7f751f5d1",
+        "historical": "04bd08e97f24e76cab6403b7bc8753c7f751f5d1",
+        "base": "04bd08e97f24e76cab6403b7bc8753c7f751f5d1",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/CanonicalSATParserAttack.lean",
+        "archive": "1b631109f1a2e5f217320fc38dd70cdce6f37c0a",
+        "historical": "1b631109f1a2e5f217320fc38dd70cdce6f37c0a",
+        "base": "1b631109f1a2e5f217320fc38dd70cdce6f37c0a",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/CanonicalSATVerifier.lean",
+        "archive": "286211091577d66ca401c618fcac6ee91c02f9d0",
+        "historical": "286211091577d66ca401c618fcac6ee91c02f9d0",
+        "base": "286211091577d66ca401c618fcac6ee91c02f9d0",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/CanonicalSATWitness.lean",
+        "archive": "0585a266c7722e98b06296fadec948dfbed2763e",
+        "historical": "0585a266c7722e98b06296fadec948dfbed2763e",
+        "base": "0585a266c7722e98b06296fadec948dfbed2763e",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/CanonicalSATWitnessGuessNTM.lean",
+        "archive": "48ab49c6059d87231347e3335f5d9dbd87d013cf",
+        "historical": "48ab49c6059d87231347e3335f5d9dbd87d013cf",
+        "base": "48ab49c6059d87231347e3335f5d9dbd87d013cf",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/FailProofAllGaps.lean",
+        "archive": "e2c29e2b8311b64b34b4531ee3c425d9c1f0d091",
+        "historical": "e2c29e2b8311b64b34b4531ee3c425d9c1f0d091",
+        "base": "e2c29e2b8311b64b34b4531ee3c425d9c1f0d091",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/MachineRunLemmas.lean",
+        "archive": "b6caca8af8fbe7962c38c8bf64d4871d69d9cca7",
+        "historical": "b6caca8af8fbe7962c38c8bf64d4871d69d9cca7",
+        "base": "b6caca8af8fbe7962c38c8bf64d4871d69d9cca7",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/Model.lean",
+        "archive": "75dc88485cb60edab758528d9c573b906bcd3c65",
+        "historical": "75dc88485cb60edab758528d9c573b906bcd3c65",
+        "base": "75dc88485cb60edab758528d9c573b906bcd3c65",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01CNFMode.lean",
+        "archive": "1fd40613b36a4c21d2265e160d9b26a801eec210",
+        "historical": "1fd40613b36a4c21d2265e160d9b26a801eec210",
+        "base": "1fd40613b36a4c21d2265e160d9b26a801eec210",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01CheckedEvalRunBaseCases.lean",
+        "archive": "e54260282ad0c0ae50894eb202f8d8ca260ed25f",
+        "historical": "e54260282ad0c0ae50894eb202f8d8ca260ed25f",
+        "base": "e54260282ad0c0ae50894eb202f8d8ca260ed25f",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01CheckedEvalRunLoopNTM.lean",
+        "archive": "2614d3977486b6b468e894ae8182265170880a19",
+        "historical": "2614d3977486b6b468e894ae8182265170880a19",
+        "base": "2614d3977486b6b468e894ae8182265170880a19",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01CheckedEvalRunPhaseLift.lean",
+        "archive": "97bd2814375b28fd92d399f9bd4be9cb2c66a012",
+        "historical": "97bd2814375b28fd92d399f9bd4be9cb2c66a012",
+        "base": "97bd2814375b28fd92d399f9bd4be9cb2c66a012",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01CheckedEvalRunTagPrefix.lean",
+        "archive": "9e7ed4714ab27fcb4b74af4ccbdeddfce79e1943",
+        "historical": "9e7ed4714ab27fcb4b74af4ccbdeddfce79e1943",
+        "base": "9e7ed4714ab27fcb4b74af4ccbdeddfce79e1943",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01CheckedVerifierCompositeNTM.lean",
+        "archive": "3f63fc750b5729809647bb5acf47ead3b2e8b0eb",
+        "historical": "3f63fc750b5729809647bb5acf47ead3b2e8b0eb",
+        "base": "3f63fc750b5729809647bb5acf47ead3b2e8b0eb",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EncodedEvaluator.lean",
+        "archive": "381f07e7b70003d8163d54edc5c5d1caaba7020e",
+        "historical": "381f07e7b70003d8163d54edc5c5d1caaba7020e",
+        "base": "381f07e7b70003d8163d54edc5c5d1caaba7020e",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EncodedFrameTape.lean",
+        "archive": "6119e11fd5589699e63ab15a872a761734e2c0aa",
+        "historical": "6119e11fd5589699e63ab15a872a761734e2c0aa",
+        "base": "6119e11fd5589699e63ab15a872a761734e2c0aa",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EncodedStackEvaluator.lean",
+        "archive": "7bf30bbe3489cf801d314635ab10072721f63691",
+        "historical": "7bf30bbe3489cf801d314635ab10072721f63691",
+        "base": "7bf30bbe3489cf801d314635ab10072721f63691",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EvalCursorConsume.lean",
+        "archive": "730b493a49e2729a2130311ba4f889c2fa4a5b75",
+        "historical": "730b493a49e2729a2130311ba4f889c2fa4a5b75",
+        "base": "730b493a49e2729a2130311ba4f889c2fa4a5b75",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EvalCursorFramePop.lean",
+        "archive": "f0f32021792331bfdfa843d3f000dd7fc6d25494",
+        "historical": "f0f32021792331bfdfa843d3f000dd7fc6d25494",
+        "base": "f0f32021792331bfdfa843d3f000dd7fc6d25494",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EvalCursorFramePush.lean",
+        "archive": "2140faab3fd1e7aae0624eae9a3f20b25ea1e0f6",
+        "historical": "2140faab3fd1e7aae0624eae9a3f20b25ea1e0f6",
+        "base": "2140faab3fd1e7aae0624eae9a3f20b25ea1e0f6",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EvalCursorMachine.lean",
+        "archive": "ad4c242831748514b78cddd6ba5c3e5d066cebb0",
+        "historical": "ad4c242831748514b78cddd6ba5c3e5d066cebb0",
+        "base": "ad4c242831748514b78cddd6ba5c3e5d066cebb0",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EvalCursorRoundTrip.lean",
+        "archive": "be62e9b0bd492aff2bb1c8ce2f18b7c7a51daf91",
+        "historical": "be62e9b0bd492aff2bb1c8ce2f18b7c7a51daf91",
+        "base": "be62e9b0bd492aff2bb1c8ce2f18b7c7a51daf91",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EvalFramePopMachineV2.lean",
+        "archive": "4cde6cb928a3541960d74c272880653fceeffa2c",
+        "historical": "4cde6cb928a3541960d74c272880653fceeffa2c",
+        "base": "4cde6cb928a3541960d74c272880653fceeffa2c",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EvalFramePushMachine.lean",
+        "archive": "63bba08487b03636194b45fffea80a6fd863233e",
+        "historical": "63bba08487b03636194b45fffea80a6fd863233e",
+        "base": "63bba08487b03636194b45fffea80a6fd863233e",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EvalInputNodePhysicalRefinement.lean",
+        "archive": "62b3c06e7f77db2bd68f14da0091a590672d2702",
+        "historical": "62b3c06e7f77db2bd68f14da0091a590672d2702",
+        "base": "62b3c06e7f77db2bd68f14da0091a590672d2702",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EvalRunLoopNTM.lean",
+        "archive": "6b72d260d96ec480ac2eb499162677a1505509dd",
+        "historical": "6b72d260d96ec480ac2eb499162677a1505509dd",
+        "base": "6b72d260d96ec480ac2eb499162677a1505509dd",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EvalStepCompositeNTM.lean",
+        "archive": "cf6c2ec7f8a7ce148266e6d181a477ba8431f0e4",
+        "historical": "cf6c2ec7f8a7ce148266e6d181a477ba8431f0e4",
+        "base": "cf6c2ec7f8a7ce148266e6d181a477ba8431f0e4",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EvalStepCompositeRun.lean",
+        "archive": "7ccf6e40bcce8b8324b684592caab6187e4e8e7c",
+        "historical": "7ccf6e40bcce8b8324b684592caab6187e4e8e7c",
+        "base": "7ccf6e40bcce8b8324b684592caab6187e4e8e7c",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EvalStepSemanticRefinement.lean",
+        "archive": "cfa237ef11081b33d1c1caffb34e122bcddaf691",
+        "historical": "cfa237ef11081b33d1c1caffb34e122bcddaf691",
+        "base": "cfa237ef11081b33d1c1caffb34e122bcddaf691",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01EvalTagPhysicalRefinement.lean",
+        "archive": "140f16c6b576417e68f53759e48bc31e91b032f1",
+        "historical": "140f16c6b576417e68f53759e48bc31e91b032f1",
+        "base": "140f16c6b576417e68f53759e48bc31e91b032f1",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01FullVerifierInputShuttleV2.lean",
+        "archive": "a2d1aad399907e802230c27e1b8e930b7ad3d737",
+        "historical": "a2d1aad399907e802230c27e1b8e930b7ad3d737",
+        "base": "a2d1aad399907e802230c27e1b8e930b7ad3d737",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01FullVerifierMachine.lean",
+        "archive": "215a6820b4d355e31ee0cf57c7af87f86c6f85fb",
+        "historical": "215a6820b4d355e31ee0cf57c7af87f86c6f85fb",
+        "base": "215a6820b4d355e31ee0cf57c7af87f86c6f85fb",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01FullVerifierPhysical.lean",
+        "archive": "5821e734a9b964ff4d139cc2e9629647599b3ccc",
+        "historical": "5821e734a9b964ff4d139cc2e9629647599b3ccc",
+        "base": "5821e734a9b964ff4d139cc2e9629647599b3ccc",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01FullVerifierPhysicalControl.lean",
+        "archive": "f5fe8753b49dd2e33517f2a6851de84d119273dd",
+        "historical": "f5fe8753b49dd2e33517f2a6851de84d119273dd",
+        "base": "f5fe8753b49dd2e33517f2a6851de84d119273dd",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01FullVerifierPhysicalMoves.lean",
+        "archive": "e9c1531ce0a5890886c54e569fdafa1e50430b98",
+        "historical": "e9c1531ce0a5890886c54e569fdafa1e50430b98",
+        "base": "e9c1531ce0a5890886c54e569fdafa1e50430b98",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01FullVerifierPhysicalShuttles.lean",
+        "archive": "fb2773657bc59121ceacc128b3fc50ebc5f0085a",
+        "historical": "fb2773657bc59121ceacc128b3fc50ebc5f0085a",
+        "base": "fb2773657bc59121ceacc128b3fc50ebc5f0085a",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01FullVerifierPhysicalStackV2.lean",
+        "archive": "1edb7adfa93c26e74d7a44ee3f9a2ec4c54bc242",
+        "historical": "1edb7adfa93c26e74d7a44ee3f9a2ec4c54bc242",
+        "base": "1edb7adfa93c26e74d7a44ee3f9a2ec4c54bc242",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01FullVerifierStackSemantics.lean",
+        "archive": "cdc739642dedc169d5ad612accaa869e60f029a6",
+        "historical": "cdc739642dedc169d5ad612accaa869e60f029a6",
+        "base": "cdc739642dedc169d5ad612accaa869e60f029a6",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01FullVerifierTraversal.lean",
+        "archive": "28570be12da504b64e29a49c927ab0b4ba2acfbb",
+        "historical": "28570be12da504b64e29a49c927ab0b4ba2acfbb",
+        "base": "28570be12da504b64e29a49c927ab0b4ba2acfbb",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01GuessedWitnessRelation.lean",
+        "archive": "55db3939ea4372ea10944e3d83b95c1c31c14b19",
+        "historical": "55db3939ea4372ea10944e3d83b95c1c31c14b19",
+        "base": "55db3939ea4372ea10944e3d83b95c1c31c14b19",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01HaveValueCompositeNTM.lean",
+        "archive": "9d23a231b941c5ed7c886c80325e407d4d34695d",
+        "historical": "9d23a231b941c5ed7c886c80325e407d4d34695d",
+        "base": "9d23a231b941c5ed7c886c80325e407d4d34695d",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01HaveValueCompositeRun.lean",
+        "archive": "5f234e5d9781562d87355d906eb886072cfba9ee",
+        "historical": "5f234e5d9781562d87355d906eb886072cfba9ee",
+        "base": "5f234e5d9781562d87355d906eb886072cfba9ee",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01InputAfterReadReturn.lean",
+        "archive": "392af47a48d674b7e6cec4a5ccfde32f9c68e5c8",
+        "historical": "392af47a48d674b7e6cec4a5ccfde32f9c68e5c8",
+        "base": "392af47a48d674b7e6cec4a5ccfde32f9c68e5c8",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01InputIndexLookahead.lean",
+        "archive": "f64a89f1593bf8264e79d7e991172879b586b780",
+        "historical": "f64a89f1593bf8264e79d7e991172879b586b780",
+        "base": "f64a89f1593bf8264e79d7e991172879b586b780",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01InputNodeCompositeNTM.lean",
+        "archive": "b4f60d45c6417f07fc0a47ebf6c598b8c3144fb9",
+        "historical": "b4f60d45c6417f07fc0a47ebf6c598b8c3144fb9",
+        "base": "b4f60d45c6417f07fc0a47ebf6c598b8c3144fb9",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01InputNodeCompositeRun.lean",
+        "archive": "ead39aeb61388336405561d6b38d7929657913a1",
+        "historical": "ead39aeb61388336405561d6b38d7929657913a1",
+        "base": "ead39aeb61388336405561d6b38d7929657913a1",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01InputNodeRoundTrip.lean",
+        "archive": "8f0d662828565389f14e7632dd0c18e30d737226",
+        "historical": "8f0d662828565389f14e7632dd0c18e30d737226",
+        "base": "8f0d662828565389f14e7632dd0c18e30d737226",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01InputReturnMode.lean",
+        "archive": "18e02a4575620b6f300ac8b2a510f25bbd7e60f1",
+        "historical": "18e02a4575620b6f300ac8b2a510f25bbd7e60f1",
+        "base": "18e02a4575620b6f300ac8b2a510f25bbd7e60f1",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01NTMRunLaws.lean",
+        "archive": "e05de87ff0bbbc1b89ec57abd83187dc2ddd3735",
+        "historical": "e05de87ff0bbbc1b89ec57abd83187dc2ddd3735",
+        "base": "e05de87ff0bbbc1b89ec57abd83187dc2ddd3735",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01NeedExprCompositeNTM.lean",
+        "archive": "c2d4648ce6132bc9a191e1d33547e96f340cd79f",
+        "historical": "c2d4648ce6132bc9a191e1d33547e96f340cd79f",
+        "base": "c2d4648ce6132bc9a191e1d33547e96f340cd79f",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01NeedExprCompositeRun.lean",
+        "archive": "9f7f50ed9d59752ddb56545b420b355a218b2ee2",
+        "historical": "9f7f50ed9d59752ddb56545b420b355a218b2ee2",
+        "base": "9f7f50ed9d59752ddb56545b420b355a218b2ee2",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01NeedExprTagDecode.lean",
+        "archive": "4f4abe1f5ccfcdc1277617c8b29257db68f288ad",
+        "historical": "4f4abe1f5ccfcdc1277617c8b29257db68f288ad",
+        "base": "4f4abe1f5ccfcdc1277617c8b29257db68f288ad",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01VerifiedRelation.lean",
+        "archive": "2e00ee3becc3e385a7a2fb2dd22697a5bf187af4",
+        "historical": "2e00ee3becc3e385a7a2fb2dd22697a5bf187af4",
+        "base": "2e00ee3becc3e385a7a2fb2dd22697a5bf187af4",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01VerifierComposition.lean",
+        "archive": "29b357d7045d0bfefc6640becd58ac1de6db0b06",
+        "historical": "29b357d7045d0bfefc6640becd58ac1de6db0b06",
+        "base": "29b357d7045d0bfefc6640becd58ac1de6db0b06",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01VerifierGateMachine.lean",
+        "archive": "bf2701414ae29c64e49682e49d5eb582b3a12739",
+        "historical": "bf2701414ae29c64e49682e49d5eb582b3a12739",
+        "base": "bf2701414ae29c64e49682e49d5eb582b3a12739",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01WitnessIndexedRead.lean",
+        "archive": "1fc227d2fa894e7852bec04dd713e597d79242c2",
+        "historical": "1fc227d2fa894e7852bec04dd713e597d79242c2",
+        "base": "1fc227d2fa894e7852bec04dd713e597d79242c2",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01WitnessIndexedReadGap.lean",
+        "archive": "d4299d5315003e7fe8756d349b3de361b61dcf85",
+        "historical": "d4299d5315003e7fe8756d349b3de361b61dcf85",
+        "base": "d4299d5315003e7fe8756d349b3de361b61dcf85",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01WitnessIndexedReadGapRaw.lean",
+        "archive": "4fc831dfe573006f4d89ba847da6b8d9540ef9fd",
+        "historical": "4fc831dfe573006f4d89ba847da6b8d9540ef9fd",
+        "base": "4fc831dfe573006f4d89ba847da6b8d9540ef9fd",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01WitnessIndexedReadPreserving.lean",
+        "archive": "25e610a4ba1ce2418ccb0615f4e3e327ba8c7189",
+        "historical": "25e610a4ba1ce2418ccb0615f4e3e327ba8c7189",
+        "base": "25e610a4ba1ce2418ccb0615f4e3e327ba8c7189",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/P01WitnessPreservingPrep.lean",
+        "archive": "6d15fbe67348d7dedc4a14b99b745b68af55d7d8",
+        "historical": "6d15fbe67348d7dedc4a14b99b745b68af55d7d8",
+        "base": "6d15fbe67348d7dedc4a14b99b745b68af55d7d8",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/SATMachine.lean",
+        "archive": "60ef613c09ed2f31e6962ab04cddb63ae66adbf5",
+        "historical": "60ef613c09ed2f31e6962ab04cddb63ae66adbf5",
+        "base": "60ef613c09ed2f31e6962ab04cddb63ae66adbf5",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Real/Semantics.lean",
+        "archive": "528558d1f2314c09b41aeddf1dca8209722362cc",
+        "historical": "528558d1f2314c09b41aeddf1dca8209722362cc",
+        "base": "528558d1f2314c09b41aeddf1dca8209722362cc",
+        "match": true
+      },
+      {
+        "path": "lean/MCore/Signature.lean",
+        "archive": "c66256d1d90dc459aa596215b7928606f0ad3fdd",
+        "historical": "c66256d1d90dc459aa596215b7928606f0ad3fdd",
+        "base": "c66256d1d90dc459aa596215b7928606f0ad3fdd",
+        "match": true
+      }
+    ]
+  },
+  "separate_transfer": {
+    "row": 1569,
+    "status": "KERNEL_OK_RELABEL_GENERIC_ONLY_NOT_HISTORICAL_EXACT",
+    "proof": "MCore.Real.P01RawCubicConsumer.total_for_any_relabel",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope": "Any inverse encoding preserves exact cubic semantics, but historical Fintype.equivFin module unavailable. Do not count row1569."
+  }
+}
