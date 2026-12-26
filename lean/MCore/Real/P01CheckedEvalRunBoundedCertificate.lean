@@ -151,7 +151,7 @@ theorem input_bounded_certificate
         · exact Or.inr ⟨
             P01InputNodeRoundTrip.consumedAfterInputIndex (consumed + 3) i,
             padding, by
-              simp [cfg, inputCheckedConfig, inputCheckedEmbed,
+              simp [cfg, inputCheckedConfig, inputCheckedEmbed, exitMode, circuitTag, childMode,
                 P01InputNodeCompositeRun.inputNodeFinalMode,
                 P01InputNodeRoundTrip.inputAfterReadTarget],
             hLayoutAfterInput⟩
@@ -207,10 +207,11 @@ theorem input_bounded_certificate
                 P01InputNodeRoundTrip.consumedAfterInputIndex (consumed + 3) i,
                 padding, by
                   cases f <;>
-                    simp [cfg, inputCheckedConfig, inputCheckedEmbed,
+                    simp [cfg, inputCheckedConfig, inputCheckedEmbed, exitMode, circuitTag, childMode,
                       P01InputNodeCompositeRun.inputNodeFinalMode,
                       P01InputNodeRoundTrip.inputAfterReadTarget,
-                      encodeEvalFrames, encodeEvalFrame],
+                      encodeEvalFrames, encodeEvalFrame] <;>
+                    rename_i a <;> cases a <;> constructor <;> rfl,
                 hLayoutAfterInput⟩
 
 /-- Constant leaf: the generic bounded constant run inhabits the same bounded
@@ -361,6 +362,7 @@ theorem neg_bounded_certificate
               (encodeEvalFrames (.neg :: frames)) padding1 } := by
     rcases hchildInput with ⟨i, rfl⟩
     simpa [exitMode, childMode, circuitTag] using hcfg1Raw
+  rw [hcfg1] at h01
   subst cfg1
 
   have hLayoutNeg :
