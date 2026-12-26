@@ -1,0 +1,475 @@
+{
+  "base_commit": "e215a2cc98aff9b3325aaa8df9526fbd4d90a288",
+  "archive_commit": "8e72bc6e03300380d287b009909d3f7dcd3abe71",
+  "p01_closure": {
+    "total": 151,
+    "identical": 118,
+    "new": 30,
+    "different": 3
+  },
+  "patch_files": [
+    {
+      "path": "lean/MCore/Real/P01RawTotalizationProducer.lean",
+      "archive_source_blob": "3def7199613ba95598749139ea1e6ce3ed4d6d1b",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01RawTotalizationMinCut",
+        "MCore.Real.P01RawDecodeInduction",
+        "MCore.Real.P01RawDecoderSound",
+        "MCore.Real.P01RawResidualReject",
+        "MCore.Real.P01ExactBoundedReject",
+        "MCore.Real.P01RawVerifierLift",
+        "MCore.Real.P01CheckedVerifierDeterminism"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawTotalizationProducer",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawTotalizationMinCut.lean",
+      "archive_source_blob": "8e00c56eed2e34e4221e37dd3f32455f7a21ee5e",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01RawSourceSplit",
+        "MCore.Real.P01RawGlobalBudgetLift",
+        "MCore.Real.P01CheckedVerifierGlobalCoreV2"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawTotalizationMinCut",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawSourceSplit.lean",
+      "archive_source_blob": "39fbfef41c64722402270f902c307f101dc7bb34",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01GuessedWitnessRelation"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawSourceSplit",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawGlobalBudgetLift.lean",
+      "archive_source_blob": "d71979d09f0fc13c596aafd784793c005c4933c5",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01RawRecursiveBudget",
+        "MCore.Real.P01ExactVerifierCanonicalRun"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawGlobalBudgetLift",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawRecursiveBudget.lean",
+      "archive_source_blob": "b20f1383a52bf191d107d5b11c884b2a7347381b",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01ExactVerifierGlobalBudget"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawRecursiveBudget",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01ExactVerifierGlobalBudget.lean",
+      "archive_source_blob": "18a7765aef1a70352417af9e7b1d391ec9516d47",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01ExactBoundedCircuitProducer",
+        "MCore.Real.P01CheckedVerifierGlobalBudget"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01ExactVerifierGlobalBudget",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01ExactBoundedCircuitProducer.lean",
+      "archive_source_blob": "eae8ee15f8175e3f34cd5fb9fa6a61e6aa734e09",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01CheckedEvalRunBoundedCertificate"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01ExactBoundedCircuitProducer",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01CheckedEvalRunBoundedCertificate.lean",
+      "archive_source_blob": "2726ae98566611afee19c90458324df9670bed5c",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01CheckedEvalRunBoundedInput",
+        "MCore.Real.P01CheckedEvalRunBoundedConst",
+        "MCore.Real.P01CheckedEvalRunBoundedHelpers",
+        "MCore.Real.P01CheckedVerifierInvariant",
+        "MCore.Real.P01CheckedVerifierGlobalBudget"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01CheckedEvalRunBoundedCertificate",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01CheckedEvalRunBoundedInput.lean",
+      "archive_source_blob": "2401c9ee8426a7955dc67eebbfa751b3a5caa27a",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01CheckedEvalRunInputTag",
+        "MCore.Real.P01CheckedVerifierInvariant",
+        "MCore.Real.P01CheckedVerifierGlobalBudget"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01CheckedEvalRunBoundedInput",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01CheckedVerifierInvariant.lean",
+      "archive_source_blob": "1950650b2de99c2b98191d48f27e1e4e67361985",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01CheckedVerifierBudget",
+        "MCore.Real.P01EncodedFrameTape",
+        "MCore.Real.P01InputNodeRoundTrip"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01CheckedVerifierInvariant",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01CheckedVerifierBudget.lean",
+      "archive_source_blob": "abd848b4c1a498f165c95b6eb188cb96a6f84aa3",
+      "historical_source_blob": "f65e1357ecda5522afe6f5dd446511c5c01a0241",
+      "imports": [
+        "MCore.Real.P01EvalStepSemanticRefinement",
+        "MCore.Real.P01InputNodeCompositeRun",
+        "MCore.Real.P01EncodedStackEvaluator",
+        "MCore.Real.P01CheckedEvalRunTagPrefix",
+        "MCore.Real.P01CheckedEvalRunNeedTags",
+        "MCore.Real.P01CheckedEvalRunInputTag"
+      ],
+      "classification": "different",
+      "module": "MCore.Real.P01CheckedVerifierBudget",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01CheckedVerifierGlobalBudget.lean",
+      "archive_source_blob": "9b64f8cf9c2adccba469a124975bbf5e6acf6360",
+      "historical_source_blob": "9e68fbd2e51454184bd10f95ae8d18976708b72a",
+      "imports": [
+        "MCore.Real.P01CheckedVerifierBudget",
+        "MCore.Real.P01EncodedStackEvaluator"
+      ],
+      "classification": "different",
+      "module": "MCore.Real.P01CheckedVerifierGlobalBudget",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01CheckedEvalRunBoundedConst.lean",
+      "archive_source_blob": "4437800f84873da6cf63a4053e35629a6c29cbbb",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01CheckedEvalRunBaseCases",
+        "MCore.Real.P01CheckedVerifierInvariant",
+        "MCore.Real.P01CheckedVerifierGlobalBudget"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01CheckedEvalRunBoundedConst",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01CheckedEvalRunBoundedHelpers.lean",
+      "archive_source_blob": "40d8dc50d444e8b81063e4230d1b049fcbceb69f",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01CheckedVerifierBudget",
+        "MCore.Real.P01CheckedVerifierGlobalBudget",
+        "MCore.Real.P01CheckedEvalRunBaseCases",
+        "MCore.Real.P01CheckedEvalRunNeedTags",
+        "MCore.Real.P01CheckedEvalRunHaveValue",
+        "MCore.Real.P01CheckedEvalRunInputTag"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01CheckedEvalRunBoundedHelpers",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01ExactVerifierCanonicalRun.lean",
+      "archive_source_blob": "5e0abe4d4f419b9c21b57ebc9e368fc18c681eb3",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01ExactBoundedCircuitProducer",
+        "MCore.Real.P01ExactVerifierGlobalBudget",
+        "MCore.Real.P01CheckedVerifierCompositeNTM",
+        "MCore.Real.P01CheckedVerifierRun",
+        "MCore.Real.P01CheckedVerifierDeterminism",
+        "MCore.Real.P01ExactBoundedReject",
+        "MCore.Real.P01DirectVerifierInhabitant"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01ExactVerifierCanonicalRun",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01ExactBoundedReject.lean",
+      "archive_source_blob": "8f1b9763c1391516736ec76bca7a1618ec2e8bbf",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01ExactBoundedCircuitProducer",
+        "MCore.Real.P01CheckedEvalReject"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01ExactBoundedReject",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01CheckedVerifierGlobalCoreV2.lean",
+      "archive_source_blob": "faa2e688a37773e6d3fde70cb39f96822bf8e5e6",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01CheckedVerifierManualFiniteState",
+        "MCore.Real.P01WitnessPrepGlobal"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01CheckedVerifierGlobalCoreV2",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01CheckedVerifierManualFiniteState.lean",
+      "archive_source_blob": "79c1293f43365689e1524e9885cc1d5372edca3f",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01ManualStateCodecComposite",
+        "MCore.Real.P01IntegratedAssembly"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01CheckedVerifierManualFiniteState",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01ManualStateCodecComposite.lean",
+      "archive_source_blob": "5c1df7a09dde9054524ff58fc22810bad4ee7455",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01ManualStateCodecBase",
+        "MCore.Real.P01CheckedVerifierCompositeNTM"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01ManualStateCodecComposite",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01ManualStateCodecBase.lean",
+      "archive_source_blob": "a9f70e44c6eeaf11a34cdfae27673f769dbb0449",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01VerifierStateCode",
+        "MCore.Real.P01CheckedVerifierCompositeNTM"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01ManualStateCodecBase",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01VerifierStateCode.lean",
+      "archive_source_blob": "a03b96d663f9642d86acaa2c0add2b3052a08a32",
+      "historical_source_blob": "4c0b2f301012f68e0c23294253cfac7ea0dac3fb",
+      "imports": [
+        "MCore.Real.P01VerifierEvalCompositeNTM"
+      ],
+      "classification": "different",
+      "module": "MCore.Real.P01VerifierStateCode",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawDecodeInduction.lean",
+      "archive_source_blob": "543465f18dffce52253455f574c6a20f0b5a110f",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01RawRecursiveSteps",
+        "MCore.Real.P01RawDecodeFailureShape",
+        "MCore.Real.P01RawDecoderSound"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawDecodeInduction",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawRecursiveSteps.lean",
+      "archive_source_blob": "ed6e1b860ee2c719c40f1b38f4c60fafc2ac5c92",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01RawEvalSink",
+        "MCore.Real.P01ExactBoundedCircuitProducer",
+        "MCore.Real.P01ExactBoundedReject",
+        "MCore.Real.P01CheckedEvalRunBoundedHelpers",
+        "MCore.Real.CanonicalSATWitness"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawRecursiveSteps",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawEvalSink.lean",
+      "archive_source_blob": "2de2f18d53e2daa5b110fae78e0661f885c7396f",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01RawBaseExact",
+        "MCore.Real.P01RawRecursiveBudget",
+        "MCore.Real.P01ExactBoundedReject"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawEvalSink",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawBaseExact.lean",
+      "archive_source_blob": "8d2c59a83edb3aee4a4b74e6e40737a833bae839",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01RawMalformedTag",
+        "MCore.Real.P01RawMalformedUnary",
+        "MCore.Real.P01RawVerifierLift",
+        "MCore.Real.P01RawDecodeFailureShape",
+        "MCore.Real.P01RawDecodeFailureDescent",
+        "MCore.Real.P01ExactVerifierGlobalBudget",
+        "MCore.Real.P01CheckedEvalRunTagPrefix"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawBaseExact",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawMalformedTag.lean",
+      "archive_source_blob": "bc0242a2df413d350321c6f6e00fcd7d12f66a32",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01CheckedEvalRunPhaseLift",
+        "MCore.Real.P01CheckedVerifierRun",
+        "MCore.Real.P01RawDeadEnd",
+        "MCore.Real.P01RawVerifierLift"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawMalformedTag",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawDeadEnd.lean",
+      "archive_source_blob": "9e5a28548366f636c51de2f84157da67d3f45b7d",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01CheckedVerifierDeterminism"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawDeadEnd",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawVerifierLift.lean",
+      "archive_source_blob": "97268e9fe12ea781a4a7aa91f99005569e7c5cf9",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01CheckedVerifierRun",
+        "MCore.Real.P01RawDeadEnd"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawVerifierLift",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawMalformedUnary.lean",
+      "archive_source_blob": "52d31f10e410c4a53f98fea9530a578d6a19cb9b",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01InputIndexLookahead",
+        "MCore.Real.P01CheckedEvalRunInputTag",
+        "MCore.Real.P01RawDeadEnd",
+        "MCore.Real.P01CheckedEvalRunTagPrefix",
+        "MCore.Real.P01RawVerifierLift"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawMalformedUnary",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawDecodeFailureShape.lean",
+      "archive_source_blob": "d0f39b3e86e98be645d43e55d6c2c45426feee86",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.CanonicalCircuitBits"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawDecodeFailureShape",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawDecodeFailureDescent.lean",
+      "archive_source_blob": "224b4751ddcdbe4d2d5f96ed124257d025649d67",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01RawDecodeFailureShape",
+        "MCore.Real.P01RawDecoderSound"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawDecodeFailureDescent",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawDecoderSound.lean",
+      "archive_source_blob": "3c98174af32a3db58f7a3d0550dcf175b80f8915",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.CanonicalCircuitBits"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawDecoderSound",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/P01RawResidualReject.lean",
+      "archive_source_blob": "84d014c632afb8976574c6485997bea59cf52780",
+      "historical_source_blob": null,
+      "imports": [
+        "MCore.Real.P01ExactBoundedCircuitProducer",
+        "MCore.Real.P01RawVerifierLift",
+        "MCore.Real.P01ExactVerifierGlobalBudget"
+      ],
+      "classification": "new",
+      "module": "MCore.Real.P01RawResidualReject",
+      "source_origin": "8e72bc6e03300380d287b009909d3f7dcd3abe71"
+    },
+    {
+      "path": "lean/MCore/Real/FinalExternalCanonical.lean",
+      "module": "MCore.Real.FinalExternalCanonical",
+      "archive_source_blob": "392311fe9c5037149dd0171bb8472fc237b11860",
+      "historical_source_blob": "e6ef3eeddae12d104801e627dae80a21ab50164d",
+      "classification": "different",
+      "source_origin": "local source repair or new proof"
+    },
+    {
+      "path": "lean/MCore/Real/ASTClockLocality.lean",
+      "module": "MCore.Real.ASTClockLocality",
+      "archive_source_blob": "0d17209b47f3d997d1bc74d2cc4acabe6199765b",
+      "historical_source_blob": null,
+      "classification": "new",
+      "source_origin": "local source repair or new proof"
+    },
+    {
+      "path": "lean/MCore/Real/ASTClockLowerBound.lean",
+      "module": "MCore.Real.ASTClockLowerBound",
+      "archive_source_blob": "bb9caa8c3f61c656152262e5054d68f8c122f984",
+      "historical_source_blob": null,
+      "classification": "new",
+      "source_origin": "local source repair or new proof"
+    },
+    {
+      "path": "lean/MCore/Real/ASTClockFinalExternal.lean",
+      "module": "MCore.Real.ASTClockFinalExternal",
+      "archive_source_blob": "b0ee51ae6ee60abc0d51184f697b2235f0be9c67",
+      "historical_source_blob": null,
+      "classification": "new",
+      "source_origin": "local source repair or new proof"
+    }
+  ],
+  "scope": "Historical reproduction only; direct consumer closure certified, reverse dependents outside this closure not recompiled. Three historical modules differ and may affect other modules. Main must not be changed."
+}

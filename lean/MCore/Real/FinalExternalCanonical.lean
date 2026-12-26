@@ -25,7 +25,7 @@ def CanonicalPolyDTMCandidate.encode
     (candidate : CanonicalPolyDTMCandidate)
     (φ : Circuit) :
     Configuration candidate.State (Option Bool) :=
-  initialTMConfig candidate.machine (encodeCircuit φ)
+  { state := candidate.machine.initial, tape := inputTape (encodeCircuit φ) }
 
 def CanonicalPolyDTMCandidate.CorrectAt
     (candidate : CanonicalPolyDTMCandidate)
