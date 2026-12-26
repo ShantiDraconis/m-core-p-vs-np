@@ -49,7 +49,7 @@ theorem loopEdge_wellFounded
     {LoopEdge : ReaderSearchState → ReaderSearchState → Prop}
     (M : LoopMeasure LoopEdge) :
     WellFounded (fun b a => LoopEdge a b) := by
-  exact WellFounded.onFun M.measure Nat.lt_wfRel.wf
+  exact Subrelation.wf (fun h => M.decreases h) (measure M.measure).wf
 
 /-- A detected repetition carries only the structural loop evidence.
 It deliberately does NOT contain a closure witness. -/
@@ -99,19 +99,19 @@ structure TruncationLaw
 
 /-- Material producer needed to resolve a genuine minimal blocker. -/
 def FoundBlockClosureProducer
-    {IsBlocking : ReaderSearchState → Prop} : Prop :=
+    {IsBlocking : ReaderSearchState → Prop} : Type :=
   ∀ _m : MinimalBlock IsBlocking, ConcreteClosureWitness
 
 /-- Material theorem required before proven exhaustion may close the reader. -/
 def ExhaustionClosureProducer
-    {IsBlocking : ReaderSearchState → Prop} : Prop :=
+    {IsBlocking : ReaderSearchState → Prop} : Type :=
   ∀ _e : ExhaustionCertificate IsBlocking, ConcreteClosureWitness
 
 /-- Material theorem required before loop detection may close the reader.
 This is the exact fail-closed replacement for "loop means proved". -/
 def LoopClosureProducer
     {LoopEdge : ReaderSearchState → ReaderSearchState → Prop}
-    {M : LoopMeasure LoopEdge} : Prop :=
+    {M : LoopMeasure LoopEdge} : Type :=
   ∀ _l : LoopInvariant LoopEdge M, ConcreteClosureWitness
 
 /-- Exact producer package for turning a total search classification into closure.
@@ -185,3 +185,4 @@ theorem exact_truncation_closure_producer_closes
 end P01PreservingUnaryTruncationLaw
 end Real
 end MCore
+
