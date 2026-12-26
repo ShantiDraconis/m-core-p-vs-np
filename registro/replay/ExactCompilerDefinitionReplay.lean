@@ -155,3 +155,56 @@ theorem uniformCompilerValueComputable_false :
 end P02CompilerHaltingCounterexample
 end Real
 end MCore
+
+namespace MCore.Real.P02KleeneBridge
+open CanonicalFinalProof
+structure EffectiveDiagonalCompiler (M : PolyDTMCandidate) where
+  f : Nat.Partrec.Code → ℕ →. ℕ
+  partrec : Partrec₂ f
+end MCore.Real.P02KleeneBridge
+
+namespace MCore.Real.P02ExactCompilerSemantics
+open CanonicalFinalProof CanonicalCircuitBits P02KleeneBridge P02BitStringNatCoding P02CodeSemanticInput P02CookLevinFromBoundedExec
+def CompilerSemantics
+    (M : PolyDTMCandidate)
+    (K : EffectiveDiagonalCompiler M) : Prop :=
+  ∀ c : Nat.Partrec.Code,
+    encodeBitsNat
+      (encodeCircuit (rejectCircuit M (selfInput c))) ∈
+        K.f c 0
+def UniformExactCompilerSemantics : Prop :=
+  ∀ M : PolyDTMCandidate,
+    ∃ K : EffectiveDiagonalCompiler M,
+      CompilerSemantics M K
+end MCore.Real.P02ExactCompilerSemantics
+
+namespace MCore.Real.P02EffectiveCompilerConstruction
+open CanonicalFinalProof CanonicalCircuitBits P02KleeneBridge P02ExactCompilerSemantics P02BitStringNatCoding P02CodeSemanticInput P02CookLevinFromBoundedExec
+theorem exact_implies_compilerValueComputable
+    (M : PolyDTMCandidate)
+    (K : EffectiveDiagonalCompiler M)
+    (hSem : CompilerSemantics M K) :
+    Computable (compilerValue M) := by
+  have hAtZero :
+      Partrec (fun c : Nat.Partrec.Code => K.f c 0) := by
+    exact K.partrec.comp
+      Computable.id
+      (Computable.const 0)
+  have hEq :
+      (fun c : Nat.Partrec.Code => K.f c 0) =
+        (fun c : Nat.Partrec.Code => Part.some (compilerValue M c)) := by
+    funext c
+    apply (Part.eq_some_iff).2
+    simpa [CompilerSemantics, compilerValue] using hSem c
+  rw [hEq] at hAtZero
+  change Partrec (fun c : Nat.Partrec.Code =>
+    Part.some (compilerValue M c))
+  exact hAtZero
+theorem uniformExactCompilerSemantics_refuted : ¬ UniformExactCompilerSemantics := by
+  intro h
+  apply P02CompilerHaltingCounterexample.uniformCompilerValueComputable_false
+  intro M
+  rcases h M with ⟨K,hSem⟩
+  exact exact_implies_compilerValueComputable M K hSem
+#print axioms uniformExactCompilerSemantics_refuted
+end MCore.Real.P02EffectiveCompilerConstruction
