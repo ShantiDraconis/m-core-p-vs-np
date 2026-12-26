@@ -639,30 +639,43 @@ def ToDigitsFoldRoundtrip : Prop :=
 theorem toDigitsFoldRoundtrip_target :
     ToDigitsFoldRoundtrip := by
   intro n
-  unfold Nat.toDigits
-  have hdigits :
-      ∀ fuel n acc,
-        fuel > n →
-        (Nat.toDigitsCore 10 fuel n []).foldl
-          (fun a ch =>
-            match charToDigit? ch with
-            | some d => 10 * a + d
-            | none => a) acc =
-          acc * 10 ^ (Nat.toDigitsCore 10 fuel n []).length + n := by
+  let step := fun (a : Nat) (ch : Char) =>
+    match charToDigit? ch with
+    | some d => 10 * a + d
+    | none => a
+  have happ : ∀ fuel m (tail : List Char),
+      Nat.toDigitsCore 10 fuel m tail =
+        Nat.toDigitsCore 10 fuel m [] ++ tail := by
     intro fuel
     induction fuel with
-    | zero =>
-        intro n acc hf
-        omega
+    | zero => intro m tail; rfl
     | succ fuel ih =>
-        intro n acc hf
-        rw [Nat.toDigitsCore]
-        by_cases hq : n / 10 = 0
-        · simp [hq, charToDigit_digitChar_decimal, Nat.mod_lt n (by decide)]
-          omega
+        intro m tail
+        simp only [Nat.toDigitsCore]
+        by_cases hq : m / 10 = 0
         · simp [hq]
-          omega
-  simpa using hdigits (n + 1) n 0 (by omega)
+        · simp only [hq, if_false]
+          rw [ih (m / 10) (_ :: tail), ih (m / 10) [_]]
+          simp [List.append_assoc]
+  have hdigits : ∀ fuel m, m < fuel →
+      (Nat.toDigitsCore 10 fuel m []).foldl step 0 = m := by
+    intro fuel
+    induction fuel with
+    | zero => intro m hm; omega
+    | succ fuel ih =>
+        intro m hm
+        simp only [Nat.toDigitsCore]
+        have hmod : m % 10 < 10 := Nat.mod_lt _ (by decide)
+        have hd : charToDigit? (Nat.digitChar (m % 10)) = some (m % 10) :=
+          charToDigit_digitChar_decimal _ hmod
+        by_cases hq : m / 10 = 0
+        · simp [hq, step, hd]
+          simpa [hq] using Nat.mod_add_div m 10
+        · simp only [hq, if_false]
+          rw [happ fuel (m / 10) [_], List.foldl_append, ih (m / 10) (by omega)]
+          simp [step, hd]
+          simpa [Nat.add_comm] using Nat.mod_add_div m 10
+  exact hdigits (n + 1) n (by omega)
 
 /-- Fuelled parser for the frozen renderCNF prefix language. -/
 def parseCircuitChars : Nat → List Char → Option (Circuit × List Char)
